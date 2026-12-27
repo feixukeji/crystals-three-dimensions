@@ -1,0 +1,225 @@
+\section{From lattice coordinates to physical displacements}\label{frames}
+
+\subsection{Choice of frames}
+The local rotations used for \eqref{pert} suffice for bounded lists.
+For a fluctuating field we also need them to vary slowly far from
+fixed particles. At a deep vertex $i$ average the gradient of the inverse
+chart of $Y$ in spacing units with a smooth radial probability kernel
+of radius $c d_i$. Use the transpose of its polar rotation for $Q_i$.
+Near the fixed set use the star fits, including at fixed endpoints
+where needed. Always use common chart coordinates in comparisons.
+Let $\eta_i$ be the maximum error of $Q_i^T(Y_h-Y_i)/\ell$ relative to
+its unit steps, and $\theta_e=|Q_i^TQ_h-I|$ on such an edge.
+
+For each group in Section~\ref{coupling} let $e_P$ be the integral of
+the squared distance of the inverse gradient to $\SO$ on a slightly
+enlarged patch. For depth $r$ in a deep group we have
+\begin{equation}\label{framesum}
+ \sum_P e_P\le CD_*,\quad
+ \theta_e\le C\sqrt{e_P}\,r^{-5/2},\quad
+ \sum_i\eta_i^2+\sum_e(1+\max(d_i,d_h))^2\theta_e^2\le C(D_*+k).
+\end{equation}
+Indeed subtract the single rotation from \eqref{rig} on the enlargement.
+The averaging kernel has $L^2$ norm $Cr^{-3/2}$ and neighboring kernels
+differ by $O(r^{-5/2})$ in that norm, since center and radius change
+by bounded amounts. Each average differs from the rotation by at most
+$C\sqrt{e_P}r^{-3/2}\le Cq_*$, within the smooth polar neighborhood.
+Comparison of the cell gradients to the same rotation, then to these
+frames, proves the last bound by bounded overlap. The shallow region
+has $O(k)$ vertices.
+
+Express physical displacements in these frames, so
+$D^1_{ih}v=Q_i^T Q_h v_h-v_i$, $D^0_{ih}v=v_h-v_i$,
+$\Delta D=D^1-D^0$. For a deep list write
+$a_{it,p}=Q_i^T(Y_{i+p}-Y_i)-\ell p$,
+$\theta_{it}=\max_p|Q_i^T Q_{i+p}-I|$. Paths of length $Ct$ give
+\begin{equation}\label{listframes}
+ \sum_i(|a_{it}|_\infty^2+\theta_{it}^2)
+ \le C(1+t)^8(D_*+k).
+\end{equation}
+Each maximum is at most $Ct$ times the sum of $\eta_i,\theta_e$ on
+the patch, and squaring and summing cost $Ct^3$ each for Cauchy and
+overlap. There are $\le Ckt^3$ shallow roots at scale $t$, also enough
+to count omissions above the cutoff. At a deep wall the physical
+argument becomes $b_\nu+(L_\nu+E_\nu)u$, with
+$b_\nu=s^\alpha Q_i^TC_\nu Y/b$ and each column of $E_\nu$ given
+by the corresponding column of $L_\nu$ times $Q_i^TQ_h-I$.
+By affine cancellation and \eqref{fit}, \eqref{listframes},
+\begin{equation}\label{wallframes}
+ \sum_{\nu\ {\rm at}\ s}(|b_\nu|^2+\|E_\nu\|_1^2)
+       \le C(1+s)^{12}(D_*+k).
+\end{equation}
+
+\subsection{An entropy tangent}
+Put $u_i=\sqrt\beta Q_i^T(X_i-Y_i)$ and take $v$ from the centered
+intrinsic law of mass $m$. Initially use extended walls. There is a
+coupling such that
+\begin{equation}\label{tangententropy}
+ \HH(u)-\HH(v)\le\E\langle\nabla K_0(v)+m^2 v,u-v\rangle.
+\end{equation}
+Use quadratic optimal transport. Entropy is concave along the segment
+of the coupling, as proved in Lemma~\ref{transport} below. By nonnegative
+relative entropy to the tilted law, the entropy increase to any point
+of the segment is bounded by the expected tilted energy increase.
+Divide by the segment parameter and let it decrease to zero; bounded
+Hessian and finite second moments suffice. Both means vanish.
+
+Write $\Delta K=K_1^{\rm sm}-K_0^{\rm sm}$ and $\Pa'=\D\setminus\M$.
+With forces evaluated at $v$ put
+\[
+ l(v)=-\nabla\Delta K(v)+\sum_{\M}L_\nu^TF_\nu
+                                   -\sum_{\Pa'}E_\nu^TF_\nu .
+\]
+Apply the strong convex tangent to the physical smooth energy at $v$,
+and the wall tangent at the \emph{intrinsic argument} $L_\nu v$.
+By \eqref{tangententropy}, $\HH(u)$ minus the expected physical
+remainder, present walls and mass energy, less $\log Z(m)$, is at most
+\begin{align}
+ &-\E\Delta K(v)-\sum_{\Pa'}\E F_\nu\cdot(b_\nu+E_\nu v)
+                      +\sum_\M\E\psi(L_\nu v)\nonumber\\
+ &\quad+\E\langle l(v)-\E l(v),u-v\rangle
+                   -c\E\|u-v\|_{M_1+m^2I}^2 .\label{tangentcost}
+\end{align}
+In particular a sample of the intrinsic law need never satisfy a
+physical wall.
+
+We give details of the quadratic errors. Young's inequality bounds
+the last line by a constant times the expected squared dual norm of
+the centered force. On deep lists split its smooth part into
+\[
+ (D^1)^T(\Psi^1-\Psi)+(\Delta D)^T\Psi .
+\]
+By \eqref{smoothbound} the first force difference in list $1$-norm
+is bounded by $Cw_t(|\Delta Dv|_\infty+|a|_\infty|D^0v|_\infty)$.
+For offsets outside a common small neighborhood bound both endpoints
+separately, since $|a|_\infty$ is then bounded below.
+By \eqref{point}, $\E|\Delta Dv|_\infty^2\le Ct^3\theta_{it}^2$.
+Testing against $z$ and using $\sum t^{-8}|D^1_{it}z|_\infty^2\le
+CM_1(z)$ bounds the cost by
+$C\sum t^8w_t^2(t^3\theta_{it}^2+t^4|a_{it}|_\infty^2)$.
+For the second term take an independent centered Gaussian $Z'$ with
+covariance $(M_1+m^2I)^{-1}$. The expected squared dual norm equals
+$\E_{Z'}\Var_v\sum(\Delta D Z')\cdot\Psi$. Use \eqref{forcevar} and
+the point bound on $Z'$ to obtain $C\sum t^{-137}\theta_{it}^2$.
+Shallow physical lists alone are handled by the first bound using the
+physical differences of $v$ (point moments suffice), at most $Ct^{-130}$
+per list. The wall terms use the same Gaussian test in \eqref{forcevar}
+with coefficients $E_\nu Z'$ or $L_\nu Z'$. The former cost
+$C\sum\epsilon_s\|E_\nu\|_1^2$ and each missing wall costs at most $C$.
+These sums are $O(D_*+k+|\M|)$ by \eqref{listframes}--\eqref{wallframes}.
+
+Complete the first line's wall sum to all of $\D$ at the same cost by
+\eqref{wallmom}, Cauchy and \eqref{wallframes}. Expand the smooth
+terms first in differences, then in offsets. The expected second-order
+error per deep list is $\le Ct^{-140}(|a|_\infty^2+\theta_{it}^2)$
+by \eqref{smoothbound} and the point and list moments, using separate
+endpoint bounds for large $a$. Shallow expectations cost $O(k)$.
+Up to the indicated errors the remaining expression is the negative of
+\begin{equation}\label{firstvar}
+ \sum_{\rm deep}\E[\partial_zR_{\ell p}^t(D^0v)\cdot a_{it}
+                   +\Psi_{it}\cdot\Delta D_{it}v]
+             +\sum_\D\E F_\nu\cdot(b_\nu+E_\nu v).
+\end{equation}
+For a list, $\ell p$ denotes the entire list of offsets.
+
+\subsection{Comparing the linear terms with the complete lattice}
+Use a complete period of side $L\ge M$ and set $m=L^{-3/2}$ in
+both laws. Point variances are bounded by \eqref{point} for the pinned
+system and by Fourier summation for the complete one. In each group
+couple the fields $U,V$ as in \eqref{couple}. Then $G\le C$,
+$F_c\le Cr^2$ on the common box containing the deep supports.
+The difference of offset derivative expectations is bounded by
+$Ct^{-150}(\E|D^0_{it}(U-V)|_\infty^2)^{1/2}$ by \eqref{smoothbound}.
+The wall force bound is
+$C\epsilon_s(\E|L_\nu(U-V)|^2)^{1/2}$ by Cauchy and the endpoint
+Hessian majorants. The sums of the squared bounds, even with a factor
+$t^{12}$ or $s^{16}$, are $O(1)$ per group by the local form of
+\eqref{point} and \eqref{fit}. Thus \eqref{listframes} and
+\eqref{wallframes} allow the replacement at cost $C(D_*+\J)$.
+
+There is an additional issue for the terms involving a rotation times
+a displacement. On a group write each such term as
+$\E A_i(U)\cdot B_i U$, with $A_i$ the force and $B_i=\Delta D_{it}$
+or $E_\nu$. By \eqref{framesum}, summing along paths,
+\[
+ \|B_i\|_{\infty\to\infty}\le C(1+t)^3\sqrt{e_P}\,r^{-5/2}
+\]
+with $s$ in place of $t$ for walls. Taking absolute values immediately
+would cost a factor $r^{1/2}$ too much. Put $W'=U-V$ and use
+\begin{align*}
+ \E[A_i(U)\cdot B_iU-A_i(V)\cdot B_iV]
+ &=\E[(A_i(U)-A_i(V))\cdot B_iV]\\
+ &\quad+\E[(A_i(U)-\E A_i(U))\cdot B_iW'] .
+\end{align*}
+The first term is bounded for smooth lists by
+$Ct^{-150}\sqrt{e_P}\,r^{-5/2}(\E|D^0_{it}W'|_\infty^2)^{1/2}$
+using the maximum point norm on a list, $\le Ct^{3/2}$ in $L^2$.
+For walls use $\epsilon_s,L_\nu W'$ instead, taking fourth moments
+of the endpoint Hessian bounds and $V$ and only second moments of
+$L_\nu W'$. Sum over $Cr^3$ roots by Cauchy and the local gradient
+estimate to get $C\sqrt{e_P}r^{-5/2}r^{3/2}$.
+In the last term first subtract the common box average from $W'$.
+The force moments and $F_c$ give
+$C\sqrt{e_P}r^{-5/2}r^{3/2}r=C\sqrt{e_P}$.
+Indeed a maximum over a list can be bounded by its square sum, costing
+at most $Ct^3$ in overlap, absorbed by the force decay. For the average
+itself use its bounded second moment and apply \eqref{forcevar} to
+the force sum with $B_i$ acting on each of three constant basis vectors.
+The cost is $C\sqrt{e_P}r^{-5/2}r^{3/2}$. Since
+$\sum_P\sqrt{e_P}\le C(D_*+\J)$, and shallow groups cost $O(k)$,
+all expectations in \eqref{firstvar} may now be taken on the complete
+lattice.
+
+\subsection{Identification of the stress}
+In the complete law all roots have the same coefficients. Distribute
+the wall columns using affine cancellation. The result for
+\eqref{firstvar} has the form
+\[
+ \sum_{i,t,p}\left[s_{t,p}\cdot a_{it,p}
+             +B_{t,p}:(Q_i^TQ_{i+p}-I)\right].
+\]
+For example a pair contributes half the expected offset derivative
+of \eqref{pair} and half the expected tensor product of its force with
+$v_{i+p}$. This includes shells with nonzero force. The lists and
+complete law are invariant under $G$, so $s_{t,gp}=g s_{t,p}$ and
+$B_{t,gp}=g B_{t,p}g^T$. The sum of absolute coefficients per scale is
+$\le Ct^{-120}$ by the list and wall moments. Differentiation gives
+\begin{equation}\label{stress}
+ \sum_{t,p}s_{t,p}\cdot p=-f_L'(\ell):
+\end{equation}
+the walls kill the uniform dilation and $e$ has already been removed.
+Use \eqref{pathsum} with these smoothed frames. Its error is controlled
+by the path sum of $\eta_i$ and $\theta_e$ in place of the original
+star fits. The squared sum over roots for paths of length $Ct$ is
+at most $Ct^8(D_*+k)$ as in \eqref{listframes}; the extra factor
+$Ct$ is harmless. At every directed edge of depth $>Ct$ (with $C$
+including the deep thresholds) all path contributions at this scale
+are present. The two transverse reflections of Section~\ref{path}
+annihilate every skew coefficient, including those from $B_{t,p}$.
+There are $\le Ckt^3$ exceptional edges per scale with absolute
+coefficient sum $\le Ct^{-110}$ per edge, by counting possible roots
+and path positions. This also covers scales above the smaller cutoff.
+
+By dilation and \eqref{stress}, the common longitudinal coefficient,
+summed over scales, is $-\ell f'_L/12$. The sum of $d\cdot b_e$ from
+free roots is $4(J_F-n_F)+O(D_*+k)$ by \eqref{volume} and
+\eqref{framesum}; cells incident to fixed vertices cost $O(k)$.
+The minus sign in \eqref{tangentcost} therefore gives
+$\ell f'_L(J_F-n_F)/3$. The same expansion for the static lists
+\eqref{local}, with coefficient sum $u_*'$ and no displacement, gives
+\[
+ U_j(Y)=n_Fu_*+\ell u_*'(J_F-n_F)/3+O(D_*+k+1).
+\]
+Here we used the volume comparison in \eqref{local} and bounded the
+omitted shallow lists by their count times $C\delta t^{-197}$.
+
+First remove the wall extensions at fixed sizes, using monotone
+convergence for input penalties and \eqref{wallmom} for uniform
+integrability of the complete coefficients. Then let $L\to\infty$,
+so the input mass vanishes. Use \eqref{massresult} and the $C^1$
+convergence. In restoring Taylor constants every displacement term
+linear at $Y$ has expectation zero, since $Y=\E X$; this includes
+$\sqrt\beta\sum w'(z^1)\cdot D^1 u$. Returning from $u$ to positions
+subtracts $\frac32 n_F\log\beta$ from entropy. This proves
+\eqref{comparison} and Proposition~\ref{compare}. With no free sites
+the assertion follows directly from $|U_j|\le Ck$.

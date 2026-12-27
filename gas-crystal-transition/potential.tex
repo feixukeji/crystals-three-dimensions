@@ -1,0 +1,29 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[xshift=-9.75cm,x=10cm,y=2.55cm]
+\draw[->] (.96,0)--(1.8,0) node[right] {$r$};
+\draw[->] (.975,-1.1)--(.975,.37) node[above] {$V$};
+\foreach \y in {-0.5,-1}{\draw (.98,\y)--(.97,\y) node[left] {$\y$};}
+\draw[gray,dashed] (1,-1)--(.975,-1);
+\draw[ink,very thick] plot file {well.dat};
+\foreach \x in {1.25,1.48,1.72}{\draw (\x,.022)--(\x,-.022) node[below] {$\x$};}
+\node[above right] at (1.001,.04) {$1$};
+\draw[rust,thin] (1.45,-.05) rectangle (1.75,.07);
+\end{scope}
+\begin{scope}[xshift=9.72cm,yshift=-2.45cm,x=11.5cm,y=2.5cm]
+\begin{scope}[shift={(-1.45,0)}]
+\draw[->] (1.44,0)--(1.79,0) node[right] {$r$};
+\draw[->] (1.45,-.07)--(1.45,1.25) node[above] {$100V$};
+\draw[gray,dashed] (1.45,1) node[left] {$1$} -- (1.6,1);
+\draw[rust,very thick] plot file {peak.dat};
+\draw[densely dotted] (1.633,0) node[below] {$\sqrt{8/3}$} --(1.633,.92);
+\draw (1.48,.02)--(1.48,-.02) node[below] {$1.48$};
+\draw (1.72,.02)--(1.72,-.02) node[below] {$1.72$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{The potential \eqref{explicit}. The right panel magnifies the
+repulsive peak. The dotted line marks the vertical separation between
+two aligned layers with one intervening layer.}
+\end{figure}

@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,mathtools,booktabs,array,microtype}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{16,64,94}
+\definecolor{rust}{RGB}{166,61,21}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={Xulei Sun},pdftitle={A first-order gas-crystal transition for a radial pair potential in three dimensions}]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\J}{\mathcal J}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\skw}{\operatorname{skew}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\pol}{\operatorname{polar}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\avg}[2]{\overline{#1}_{#2}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/abs/#1}{Hexagon #1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}
+\title{\bfseries A first-order gas--crystal transition for a\\
+radial pair potential in three dimensions}
+\author{Xulei Sun\\[2pt]\small Yale University\\[-1pt]\small\texttt{xulei.sun@yale.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove first-order freezing for classical particles in $\R^3$ with
+a finite-range radial pair potential. At low positive temperature we
+classify all translation-invariant and lattice-periodic Gibbs states
+up to a chemical potential above freezing. Below $\mu_c$ the gas is
+unique, the pressure is real analytic and truncated correlations
+decay exponentially at every fixed order. At $\mu_c$ the gas coexists
+with a crystal whose density peaks precisely on a face-centered cubic
+lattice. The translation-ergodic states there are the gas and the
+rotations of the crystal averaged over a cell. Above $\mu_c$ only
+the latter remain. Every periodic state has a unique distribution
+of phases and orientations. The coexistence densities give the
+one-sided pressure derivatives. We compute $\mu_c$ through order $T$
+from the phonon determinant.
+\end{abstract}
+{\small\tableofcontents}
+
+\section{Freezing in the continuum}\label{intro}
+
+Consider a gas of particles interacting only through their pairwise
+distances. As the chemical potential increases at fixed low temperature,
+can one prove that the density jumps and the particles form a crystal?
+We give examples in three dimensions for which both changes occur at
+the same chemical potential. We follow the gas all the way to this
+point from below and the crystal down to it from above.
+
+Does this leave room for another homogeneous phase, or for a different
+periodic crystal? We determine the entire low-temperature phase diagram
+in these two classes over the range of chemical potentials studied here.
+The particles move in continuous space and all defects consistent with
+the hard core are allowed. Even after a uniform translation has hidden
+the density peaks, the orientation can be recovered from correlations.
+For a periodic state we can also recover how the crystal is translated
+within its cell. At and above coexistence the classification leaves open
+the possibility of nonperiodic states, for example states with an
+interface.
+
+For a crystal at positive temperature one expects to be able to predict
+where the peaks of the particle density will be arbitrarily far from the
+origin. There are two difficulties even when the optimal arrangement at
+zero temperature is known. A smooth displacement over a long distance
+can change the phase of the crystal at very little cost per unit volume.
+And a finite piece can lose particles, slip, or change orientation. In
+particular there need be no way to follow lattice coordinates around a
+closed curve through the sample.
+
+Problem 11 in Simon's 1984 list \cite{Simon} asks for a proof of existence
+of crystals for some interaction. One version of the problem is to find
+a Gibbs state of a homogeneous gas with a periodic one-particle density
+whose periods are exactly a full-rank lattice. Averages over all translates
+of such a state would hide its density peaks. We construct the state with
+the origin fixed and also compute a correlation that detects the order at
+large separations.
+
+There is a separate history of rigorous first-order transitions in
+the continuum. Ruelle \cite{Ruelle} proved demixing in the two-species
+model of Widom and Rowlinson \cite{WR}. Integrating out one species
+in that model gives a weight depending on the volume of a union of
+balls. Lebowitz, Mazel and Presutti \cite{LMP} proved liquid--vapor
+coexistence for a one-component system with attractive pair and
+repulsive four-body Kac interactions of long finite range.
+He, Jauslin, Lebowitz and Peled \cite{HJLP} proved a liquid--vapor
+transition for a modified Kac pair potential. For hard spheres with
+long-range attraction see also the recent preprints \cite{HeK,GoelK}.
+A density jump alone leaves the spatial order of the dense phase
+open. Here the attraction acts on the scale of the particle spacing,
+and the proof identifies the lattice of the dense phase.
+
+The zero-temperature problem has a long history; see Blanc and Lewin
+\cite{Blanc}. Theil \cite{Theil} proved triangular crystallization for
+a class of planar pair potentials. Flatley and Theil \cite{FT} obtained
+the face-centered cubic (FCC) energy per particle in the large-system
+limit for a class of two- and three-body interactions. Recent preprints
+on radial interactions in three dimensions include Yates \cite{Yates}
+on steep repulsions and Goel \cite{Goel} on the competition between
+hexagonal close packing (HCP) and FCC for steep Lennard--Jones potentials.
+Here the static estimate must distinguish occupied from empty volume
+even as the mechanical pressure changes sign. We will use it at the
+conditional mean positions of the particles.
+
+At positive temperature there are results on translation symmetry breaking
+in Coulomb systems of bounded cross section \cite{AJJ}. In three dimensions
+the role of dislocations has been studied in models of elasticity
+\cite{BCHMR,GT}, including positional order in the Ariza--Ortiz model.
+The distinction between orientational and positional order is particularly
+important in two dimensions \cite{Mermin}. Recent continuum results on
+orientation include He's hard-disk preprint \cite{He} and the construction
+by Sun and Hu \cite{SH} of translation-invariant Gibbs measures with
+long-range sixfold bond order for planar Lennard--Jones systems.
+He \cite{He3} has proposed a proof
+of translation symmetry breaking for parallel hard rhombic dodecahedra in
+three dimensions. For hard spheres, preprints by Jenssen and Michelen
+\cite{JM} in dimension four and He \cite{He8,He24} in dimensions eight
+and twenty-four report periodic states with the symmetries of dilates of
+$D_4$, $E_8$ and the Leech lattice, respectively. The bibliography of
+\cite{He24} also lists working drafts on a gas with an attractive well
+and on stacking in three-dimensional hard spheres.
+
+We treat a three-dimensional gas with full Euclidean symmetry and a
+radial well. The freedom to stack close-packed layers in this dimension
+is important: even the number of nearest neighbors and all their distances
+to the center leave a choice of stacking. We show how a weak interaction
+at a larger distance resolves this ambiguity. At positive temperature we
+control the absolute position, including the constant displacement mode,
+and allow the equilibrium spacing to change with temperature.
+
+\subsection{The state and the potentials}
+Write
+\[
+ \Lambda=2^{-1/2}\{n\in\Z^3:\textstyle\sum n_i\in2\Z\},\qquad
+ a=1/\sqrt2,\quad D=\{p\in\Lambda:|p|=1\}.
+\]
+Here $a$ is the volume per site. Put $\Pa=\{p\in\Lambda:0<|p|\le2\}$.
+For a spacing $\ell$ close to one let
+\begin{equation}\label{thermo}
+ e(\ell)=\tfrac12\sum_{p\in\Pa}V(\ell|p|),\qquad
+ g(\ell)=-\ell e'(\ell)/3,\qquad \mu_0(\ell)=e(\ell)+g(\ell).
+\end{equation}
+Thus $g$ is the pressure times $a\ell^3$ along the zero-temperature FCC
+branch. The activity will be $e^{\beta\mu}$.
+On a bounded Borel set $B'$ use the unordered measure
+$\pi_{B'}=\sum_{n\ge0}\prod_{i=1}^n dx_i/n!$ on finite point sets.
+The Gibbs specification given the exterior $\xi$ has density
+\begin{equation}\label{DLR}
+ \frac1{Z_{B'}(\xi)}
+ \exp\left\{\beta\left(\mu |X|-\sum_{\{x,y\}\subset X}V(|x-y|)
+                -\sum_{x\in X,\,y\in\xi} V(|x-y|)\right)\right\}
+\end{equation}
+with respect to $\pi_{B'}$. We write $N_A$ for the number in $A$.
+
+Set $L(t)=e^{-1/t}$ for $t>0$, zero otherwise, and define
+\[
+ S(t)=\frac{L(t)}{L(t)+L(1-t)},\qquad
+ C(v)=1-S((v-.6)/.4),\qquad
+ H_0(z)=
+ \begin{cases}e^{-z^2/(1-z^2)}& |z|<1,\\0&|z|\ge1.\end{cases}
+\]
+One explicit potential, infinite for $r\le .99965$, is
+\begin{equation}\label{explicit}
+ V(r)=\left[-1+\frac{4(r-1)^2}{r-.99965}\right] C(4(r-1))
+            +.01 H_0((r-1.60)/.12).
+\end{equation}
+More generally take $p\ge1$, $d,s>0$, $\eta=1-d$ and assume
+\begin{equation}\label{slack}
+ \sigma=s[.26(1-d)-13d(1+1/p)]-1>0 .
+\end{equation}
+All the potentials are infinite on $r\le\eta$. For $t=r-1$ and $x=t+d>0$ put
+\begin{align}
+ U(r)&=C(st)\left[-1+s\left(t-\frac dp+\frac{d^{p+1}}{p x^p}\right)\right],\label{well}\\
+ V_+(r)&=U(r)+\gamma H_0((r-1.60)/.12),\quad \gamma>0,\label{tailsplus}\\
+ V_-(r)&=U(r)-\eps P(r),\qquad P(r)=1-S((r-1.77)/.09).\label{tails}
+\end{align}
+
+\input{potential}
+
+The bracket in \eqref{well} has derivative $s[1-(d/x)^{p+1}]$.
+It is strictly below $-1+st$ for $t>0$. Thus the decreasing cutoff
+preserves strict increase up to $1+1/s$. In \eqref{explicit},
+$(p,d,s)=(1,.00035,4)$ gives $\sigma=.003236$. The inner zero is
+$1-u$ with $4u^2+u=d$, so $.000349<u<.00035$. The full width at
+half depth is $\sqrt{h^2+4hd}\in(.12569,.12570)$, $h=1/8$, by solving
+$t^2=h(t+d)$ before the cutoff starts. Another choice is $(4,.005,6)$,
+with $\sigma=.0647$. In \eqref{explicit} the attraction thus extends
+over an interval of length greater than $0.250349$.
+
+Let $\ell_{\rm e}$ be the zero of $e'$ near one,
+$e_0=e(\ell_{\rm e})$, $r_{\rm s}(\ell)=1/(a\ell^3)$ and $T=1/\beta$.
+Before perturbation $\ell_{\rm e}=1$ and $e_0=-6$ or $-6-21\eps$,
+respectively. Write $p(\beta,\mu)$ for $T$ times the limiting log
+grand partition function per volume, using \eqref{DLR} with no
+thermal wavelength factor. With $w(z)=V(|z|)$ near the shells, put
+\begin{equation}\label{phonon}
+ H_\ell(k)=\sum_{p\in\Pa}(1-\cos(k\cdot p))w''(\ell p),\qquad
+ \vartheta=-\tfrac32\log(2\pi)
+     +\tfrac12\langle\log\det H_{\ell_{\rm e}}(k)\rangle_k .
+\end{equation}
+The double prime is the vector Hessian; brackets denote normalized
+integration on a fundamental domain of $2\pi\Lambda^*$, with the
+integer-pairing dual.
+
+\begin{theorem}[Gas--crystal transition]\label{main}
+Under \eqref{slack}, take $V_+$ in \eqref{tailsplus} with any fixed
+$\gamma>0$, including \eqref{explicit}, or $V_-$ in \eqref{tails} with
+$0<\eps\le\eps_0(p,d,s)$ for some $\eps_0>0$.
+For each such potential the statement below also holds after adding
+any sufficiently small $C^2$-norm perturbation in the space
+\[
+ \{u\in C^7([\eta,\infty)):\ u(r)=0\text{ for }r\ge2.1\},
+\]
+with the core fixed. In particular this gives a $C^7$-open neighborhood.
+One may take $V_-(r)-\nu H_0((r-1)/.86)$ for all sufficiently small
+$\nu>0$. This last potential decreases strictly to its minimum at one
+and increases strictly from there to zero at $1.86$.
+
+Fix the potential. There are $K>e_0$, $\beta_0<\infty$ and $c,C>0$
+such that for every $\beta\ge\beta_0$ there is a
+$\mu_c=\mu_c(\beta)\in(e_0,K)$ with the following properties.
+\begin{enumerate}
+\item For $\mu\le\mu_c$ there is a translation and rotation invariant
+Gibbs state of intensity $\rho_g\le Ce^{-c\beta}$. For $\mu<\mu_c$
+it is the unique Gibbs state for \eqref{DLR}.
+\item For $\mu_c\le\mu\le K$ there is a crystalline Gibbs state
+$P_\beta$. Write $\mu_0(\ell^\circ)=\mu$ on the branch near $\ell_{\rm e}$.
+For some $\ell_\infty=\ell^\circ+O(T\log\beta)$, both
+this state and its continuous intensity $\rho_\beta$ have translation
+period group exactly $\LL=\ell_\infty\Lambda$. The state is mixing
+under translations in $\LL$, has mean density
+$\rho_s=r_{\rm s}(\ell_\infty)+O(e^{-c\beta})$, and the set of
+maximizers of $\rho_\beta$ is exactly $\LL$.
+If $C_0$ is the Voronoi cell at zero, then for every $v\in\LL$,
+\[
+ P_\beta\{N_{B(v,\beta^{-1/4})}=N_{v+C_0}=1\}
+ \ge1-Ce^{-c\sqrt\beta}.
+\]
+For fixed $0\ne k_0\in 2\pi\Lambda^*$ set $k=k_0/\ell_\infty$. Then
+\begin{equation}\label{corr}
+ \lim_{\substack{v\in\LL\\ |v|\to\infty}}
+ \E\!\sum_{\substack{x\in X\cap C_0\\x'\in X\cap(C_0+v)}}
+ \cos(k\cdot(x-x'))
+ =\left|\E\sum_{x\in X\cap C_0} e^{ik\cdot x}\right|^2
+ =1+O_{k_0}(\beta^{-1}).
+\end{equation}
+The limit is positive simultaneously for a reciprocal basis. The same
+limit holds as $|y|\to\infty$ in $\R^3$ for the sum over all pairs with
+weights $\varphi(x)\varphi(x'-y)$, whenever $\varphi\ge0$ is smooth,
+compactly supported and $\sum_{v\in\LL}\varphi(\cdot-v)=1$.
+\item At coexistence the one-sided derivatives in $\mu$ satisfy
+\[
+ 0\le p'_-(\beta,\mu_c)\le\rho_g<\rho_s\le p'_+(\beta,\mu_c).
+\]
+As $T\downarrow0$,
+\begin{equation}\label{expansion}
+ \mu_c=e_0+\tfrac32 T\log\beta+T\vartheta+o(T).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
+\draw[-{Stealth}] (0,0)--(10,0) node[right] {$\mu$};
+\draw[-{Stealth}] (0,0)--(0,3.15) node[above] {mean density};
+\draw[dashed,gray] (4.5,0) node[below,black] {$\mu_c$}--(4.5,2.2)
+ --(0,2.2) node[left,black] {$\rho_s$};
+\draw[dashed,gray] (0,.48) node[left,black] {$\rho_g$}--(4.5,.48);
+\draw[dashed,gray] (9,0) node[below,black] {$K$}--(9,2.75);
+\draw[very thick,ink] (.15,.09) to[out=1,in=190] (4.5,.48);
+\draw[very thick,rust] (4.5,2.2) to[out=9,in=185] (9,2.75);
+\fill[ink] (4.5,.48) circle (2.5pt);
+\fill[rust] (4.5,2.2) circle (2.5pt);
+\node[ink] at (2.1,.93) {unique gas};
+\node[rust] at (6.95,2.98) {FCC crystal};
+\node[anchor=west] at (4.65,1.32) {coexistence};
+\end{tikzpicture}
+\caption{Mean densities at fixed low temperature, schematically.
+The dilute branch is magnified. At coexistence the two endpoints
+give the left and right slopes of the pressure.}
+\end{figure}
+
+\subsection{Which states occur?}
+Write $\tau_t X=X+t$ and $QX=\{Qx:x\in X\}$, using the same symbols
+for pushforwards. Denote the gas of Theorem~\ref{main} by $P_g$.
+We suppress the dependence of both states on $\mu$. For the crystal set
+\begin{equation}\label{phases}
+\begin{gathered}
+ G^+=\{Q\in\SO:Q\Lambda=\Lambda\},\qquad
+ \mathbb T_Q=\R^3/Q\LL,\\
+ P_{Q,t}=\tau_t QP_\beta,\qquad
+ \bar P_Q=\int_{\mathbb T_Q}P_{Q,t}\,dt .
+\end{gathered}
+\end{equation}
+We use Haar probability on compact groups. The group $G^+$ consists
+of the 24 rotations of the cube. An orientation is a coset $QG^+$;
+the translation $t$ is in physical coordinates.
+
+\begin{theorem}[Classification of Gibbs states]\label{classification}
+The constants $K,\beta_0$ in Theorem~\ref{main} can be chosen so
+that the following hold for $\beta\ge\beta_0$ and $\mu\le K$.
+\begin{enumerate}
+\item The Gibbs states ergodic under the full translation group are exactly
+\[
+ \begin{array}{c|l}
+ \mu<\mu_c & P_g\\
+ \mu=\mu_c & P_g,\quad \bar P_Q\quad(QG^+\in\SO/G^+)\\
+ \mu_c<\mu\le K & \bar P_Q\quad(QG^+\in\SO/G^+).
+ \end{array}
+\]
+Each translation-invariant Gibbs state is a unique probability mixture
+of the states in its row.
+\item For any full-rank lattice $H$, the $H$-invariant Gibbs states are
+exactly the probability mixtures allowed by the same row with $\bar P_Q$
+replaced by $P_{Q,t}$, subject to the following condition. Given the
+orientation, the conditional law of $t$ must be invariant under
+\begin{equation}\label{closedphases}
+ D_Q=\overline{\{h\bmod Q\LL:h\in H\}}\ \subset\mathbb T_Q .
+\end{equation}
+Equivalently, it is a mixture of Haar probabilities on cosets of $D_Q$.
+The mixing measure, including the phase, is unique with the parameters
+of \eqref{phases}. For full translation invariance the phase is uniform
+on $\mathbb T_Q$.
+\item For $\mu\ne\mu_c$ every Gibbs state has the same density in
+expanding centered cubes, almost surely and in mean. The pressure is
+$C^1$ on $(\mu_c,K)$ and real analytic on $(-\infty,\mu_c)$. Its only
+jump in slope on $(-\infty,K)$ is given by
+\begin{equation}\label{slopes}
+ p'_-(\beta,\mu_c)=\rho_g,\qquad p'_+(\beta,\mu_c)=\rho_s .
+\end{equation}
+\item For $\mu<\mu_c$ the truncated factorial correlation densities
+have continuous versions off the diagonals satisfying, for $q\ge2$,
+\begin{equation}\label{clustering}
+ |u^{(q)}(x_1,\ldots,x_q)|
+ \le C_{q,\beta,\mu}\exp[-c_{\beta,\mu}\diam\{x_1,\ldots,x_q\}] .
+\end{equation}
+The same bound holds for the joint cumulant of bounded local functions
+of norm at most one supported in balls of fixed radius about the $x_a$,
+with the prefactor also depending on that radius.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{compressed}
+For the examples above there is a $\zeta>0$ such that every
+$\ell^\circ\in[1-2\zeta,1-\zeta]$ gives the crystalline conclusions
+at $\mu=\mu_0(\ell^\circ)$ for all sufficiently large $\beta$.
+\end{corollary}
+\begin{proof}
+Before perturbation, choose $\zeta$ so this compact spacing interval
+maps strictly inside $(e_0,K)$, using $\mu_0'(1)<0$. The strict
+margins persist upon sufficiently small perturbations, as shown in
+Sections~\ref{criterion}--\ref{static}. Now apply \eqref{expansion}.
+\end{proof}
+The specification imposes no restriction on the type or size of a defect
+apart from the core. For example any open neighborhood of a strictly
+separated finite pattern in an open box has positive conditional
+probability together with an empty surrounding collar wider than the
+interaction range, given the configuration beyond the collar.
+
+\subsection{How the proof works}
+The ideas of isolating defects by annuli and of making two exchanges
+across an annulus are due to He \cite{He}; see in particular
+\cite[\S9.4, Table 5]{He} for the exchanges. Our use of auxiliary binary variables,
+continuous-time changes of density and integration in a mass parameter
+follows the planar approach of Sun and Hu \cite{SH}. We give the estimates
+needed here in three dimensions. No positive-temperature crystallization
+result is used as an input.
+
+At zero pressure a large hole and a large crystal in vacuum each cost
+only surface energy. We count the volume of the actual crystal cells,
+and keep the first variation in this same volume when comparing the
+vibrational entropy with that of a complete lattice. Choosing the
+spacing cancels the particle count. The resulting coefficient of
+covered volume compares the two phases, including thermal expansion.
+
+At scale $R$ a finite-volume Markov evolution can fill a defect inside
+a crystalline annulus or remove a cluster inside an empty annulus.
+Both replacements are available while the two bulk log weights differ
+by less than a small multiple of $\beta$ in the comparison box. Beyond
+this threshold the bulk difference itself pays for a surrounding
+annulus of the disfavored phase. A periodic integral estimate, followed
+in the crystalline case by two exchanges, bounds the reverse rates.
+This makes the change in the bulk coefficient smaller than the next
+scale requires. Nested intervals of chemical potentials then select a
+point where both replacements remain available forever.
+
+We reverse the evolutions starting either from vacuum or from a
+complete crystal with specified origin and orientation. A relative
+entropy estimate recovers the original conditional probabilities.
+Convexity of the pressure identifies the coexistence point uniquely.
+Strictly below it, we also run the evolutions far inside an arbitrary
+boundary. A bound for connected sets of occupied blocks, cut at a
+suitable layer if they reach the boundary, makes every specified
+interior block empty with high probability. The reverse evolutions
+then give the same local law for all boundaries.
+
+For the classification we start with an arbitrary translation-invariant
+Gibbs state and run the replacements forward. In every bounded window
+the points eventually stop changing. We show that the law of these
+points determines the initial state. To compare two such limits we add
+a local observable at each particle to the vibrational estimate, keeping
+part of the quadratic cost of changing the displacements. This determines
+the distribution seen from a particle up to a common rotation.
+Translation averages then distinguish the different orientations and
+recover the phase distribution for an arbitrary period lattice.
+Finally, below coexistence, we integrate out the remaining occupied
+components and follow complex changes of activity and local insertions
+through the same equations.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.27\linewidth}p{.65\linewidth}@{}}
+\toprule
+Notation & Meaning\\\midrule
+$a,D,\Pa,G$ & volume per site, unit steps, first four shells, cubic group\\
+$E,e,g,\mu_0$ & smooth energy, crystal energy per site, pressure times site volume, chemical potential\\
+$\delta_x,b_*,D_*,J$ & star error, bad count, squared good errors, covered volume in site units\\
+$j,R_j,m_j,M$ & step, replacement scale, largest installed test scale, period length in lattice units\\
+$h_j^*,P_j^*,c_{j,\Gamma}$ & bulk log weight per cell, corresponding value for the standard box, common log weight per volume\\
+$U_j,S_j,F_j$ & log correction, exit rate, vibrational log integral per site including the static correction\\
+$K_f,k,n_F,d_i$ & fixed vertices, their count, free count, distance to the fixed set\\
+$K_0,K_1^{\rm sm},m$ & intrinsic energy, smooth physical energy, mass parameter\\
+$\HH,\Ent$ & entropy relative to the specified integration measure, relative entropy of probabilities\\
+\bottomrule
+\end{tabular}
+\end{center}
+\input{static}
+\input{scales}
+\input{vibrations}
+\input{frames}
+\input{records}
+\input{exchange}
+\input{evolution}
+\input{balance}
+\input{limit}
+\input{unique}
+\input{terminal}
+\input{states}
+\input{analytic}
+\input{references}
+\end{document}

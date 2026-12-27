@@ -1,0 +1,510 @@
+\section{Local geometry and a sufficient criterion}\label{criterion}
+Use the lattice basis $e_1,e_2,e_3$ given by $(0,1,1),(1,0,1),(1,1,0)$
+divided by $\sqrt2$. Write $r(v)$ for the maximum of the absolute basis
+coordinates. This norm, graph distance using $D$, and Euclidean distance
+are comparable. The group $G$ of signed coordinate permutations in
+Cartesian coordinates preserves $\Lambda$; write $G^+=G\cap\SO$.
+Constants $c,C$ may change from line to line. They are independent of
+temperature, scale, and period unless a dependence is indicated.
+
+\subsection{Charts and cells}
+At each particle $x$ take the other particles at distance at most $1.25\ell$.
+If there are twelve, match them to $D$ and match $x$ to zero. The star
+error $\delta_x$ is the smallest, over these matchings, of the maximum
+error in \emph{all} pairwise distances of the thirteen points, in units
+of $\ell$. Otherwise set $\delta_x=\infty$. A star is good at tolerance
+$q$ if $\delta_x\le q$. Throughout, $\eta\ge.98$, $\eta<\ell\le1.01$,
+and distances between particles exceed $\eta$. The geometric estimates
+also hold with weak separation.
+
+Three independent steps and their Gram matrix give an orthogonal fit
+to accuracy $Cq$ by polar decomposition; inner products with these steps
+give the same accuracy for the other nine. Inversion allows a positive
+orientation. The symmetries of $D$ are exactly $G$: the shortest nonzero
+vectors of the dual are the eight vertices of a cube, and $D$ generates
+the lattice. In any direction some step has projection at least
+$1/\sqrt2$ (add the two largest absolute components of a unit vector).
+An extra point at radius $1.25\le u\le1.32$ in lattice units would
+therefore have squared distance to a step endpoint at most
+$\ell^2(1+u^2-\sqrt2 u+O(q))<.98^2$. This gives an outer gap.
+
+Two adjacent good stars share the bond and four common neighbors:
+the steps with scalar product $1/2$ with the bond must be in the other
+star, and conversely. Projected normal to the bond the four points form
+two opposite pairs with absolute cosine $1/3$ between their axes.
+Their four symmetries are exactly the stabilizer of the step in $G$.
+Thus a choice of coordinates on one star determines the next. All
+choices here are separated by fixed gaps, so this rule persists for
+small $q$. For paths of any \emph{fixed} bounded length, successive
+frames differ by $O(q)$ in common coordinates, by comparing three
+independent shared vectors. The two endpoints agree in ideal coordinates
+if and only if they agree physically, by the minimum spacing in each
+space. This gives the entire ideal patch in a fixed good neighborhood.
+
+To see that it accounts for every particle, tile by regular tetrahedra
+and octahedra of side one. Before division by $\sqrt2$ each unit cube
+contains the tetrahedron on its four even-sum corners. The remaining
+corners assemble in eights into octahedra about odd-sum sites. The
+circumradii are at most $1/\sqrt2$. For a convex combination of vertices
+the same weighted average of its squared distances to them is at most
+the squared circumradius. Hence the covering radius excludes extra
+particles. Subdivide octahedra from the vertex average and interpolate
+affinely on the resulting simplices. In a fixed patch, after rotation,
+this is the identity plus a perturbation of Lipschitz constant $Cq$.
+Cells constructed in overlapping patches agree. Two cells that meet
+have vertices within a fixed distance and hence are recognized together
+if built with a fixed buffer of good stars. Their interiors are disjoint.
+
+Consequently in a ball or a shell free of bad centers, after removal of
+a fixed boundary layer, each connected interior is either empty or
+tiled: every interior point of the union, including a point of a lower
+dimensional face away from the boundary layer, has a full neighborhood
+covered by the incident cells. The union is relatively closed there.
+The inverse coordinates on the tiles continue by lattice isometries.
+Continuation around a contractible loop is trivial, by subdividing a
+contraction into pieces each in a chart. This applies to three-dimensional
+shells as well as balls.
+
+We record why these continuations give usable coordinates on large
+sets. For a bounded connected Lipschitz domain $\Omega$ and
+$f\in W^{1,2}(\Omega;\R^3)$ the rigidity theorem
+\cite[Theorem 3.1]{FJM} gives
+\begin{equation}\label{rig}
+ \min_{Q\in\SO}\int_\Omega|\nabla f-Q|^2
+ \le C_\Omega\int_\Omega\dist^2(\nabla f,\SO).
+\end{equation}
+The constant is unchanged by dilation. Apply this first to the inverse
+map in physical space, in spacing units, and also to the forward map
+on available coordinate patches. The right side is at most $C$ times
+the sum of squared star errors in cells meeting the domain. On a fixed
+shape of diameter $u$ it is $O(q^2u^3)$. Poincar\'e gives squared error
+from a rigid motion at most $Cq^2u^5$. A pointwise error $hu$ in the
+interior persists at half size on volume $\ge c(hu)^3$, by the uniform
+local gradient bound (first truncate $h$ at a small constant). Thus the
+interior error is $\le Cq^{2/5}u$. Two interior points farther apart than
+twice this error have different images; for closer points apply the
+same estimate on a ball of diameter four times their separation.
+The image contains the rigid image with a boundary strip of width
+$Cq^{2/5}u$ removed: after undoing the rigid motion apply the fixed
+point theorem on the error ball to $x\mapsto y-(f(x)-x)$.
+We use fixed proportional margins throughout. This argument avoids
+accumulating the errors of long paths. On lattice boxes one can also
+use the translation-invariant triangulation of basis cubes by ordering
+the three fractional coordinates; the vertex and gradient comparisons
+change by bounded factors, by fitting on each fixed patch.
+
+\subsection{Four hypotheses}
+Fix a compact interval $I\subset(.98,1.01)$ about one.
+The bounds below hold uniformly on a slightly larger interval.
+
+\paragraph{A. Separation and regularity.}
+$V=B+W$ is radial. The core $B$ is infinite through $\eta\in[.98,1)$,
+nonnegative and locally $C^7$ beyond $\eta$, diverges at $\eta$ from
+the right and vanishes from some $r_B<\inf I$ onwards.
+$W\in C^7([\eta,\infty))$ vanishes from $2.1$ onwards.
+$h=e^{-\beta B}$ extends by zero with seven continuous derivatives and
+for $1\le k\le7$, $h>0$, $\beta\ge1$ satisfies
+\begin{equation}\label{core}
+ |h^{(k)}|\le C(1+\beta)^{b_h} h(1+|\log h|)^{b_h}
+\end{equation}
+for some finite $b_h$. In what follows $E(X)=\sum_{\{x,y\}\subset X}W(|x-y|)$.
+The bound $(1+2r/\eta)^3$ on the number in a ball of radius $r$ gives
+stability and finiteness of all bounded-volume integrals.
+
+\paragraph{B. Equilibrium spacing.}
+Require $e'(\ell_{\rm e})=0$ at an interior point of $I$,
+$e''\ge c$, $g'\le-c$, and $\mu_0'\le-c$. Choose $K>e_0=e(\ell_{\rm e})$
+so that $[e_0,K]\subset\operatorname{int}\mu_0(I)$.
+The squared lengths in $\Pa$ are $1,2,3,4$ with multiplicities
+$12,6,24,12$, by enumeration of the even-sum triples. Thus
+\[
+ e=6W(\ell)+3W(\sqrt2\ell)+12W(\sqrt3\ell)+6W(2\ell).
+\]
+
+\paragraph{C. Energy gap.}
+In a flat torus with sufficiently large shortest period, use periodic
+images for the geometry and interactions. Write its volume as
+$a\ell^3 n_0$ and the point count as $n$. Fix a sufficiently small
+geometric tolerance $q_*>0$, let $b_*=\#\{x:\delta_x>q_*\}$,
+$D_*=\sum_{\delta_x\le q_*}\delta_x^2$. Use cells for which all centers
+within distance 30 of any vertex are good at $q_*$.
+Let $J$ be their total physical volume divided by $a\ell^3$.
+Require, for every separated configuration including the empty one,
+\begin{equation}\label{gap}
+ 0\le J\le n_0,\qquad
+ \Delta_\ell=E-\mu_0(\ell)n+g(\ell)J
+ \ \ge\ c_*(D_*+b_*),\qquad c_*>0.
+\end{equation}
+Every exposed face lies within bounded distance of a bad center.
+Thus their total area is at most $Cb_*$, even for a region winding
+around the torus. A large cavity can cost only its surface area at
+zero pressure. The use of the actual covered volume in \eqref{gap}
+will allow the vibrational contribution to determine the sign of the
+remaining volume term.
+
+\paragraph{D. Elasticity with fixed particles.}
+Allow arbitrary free vertices with complete good patches of a fixed large
+radius about them, and fix all other displacements to zero. The patches
+are taken sufficiently close to the ideal lattice. Interactions with a
+free endpoint are listed by $\Pa$ in a common chart, with a fixed margin
+for small changes of the edge vectors; $h=1$ there. This follows from
+the next shell at $\sqrt5$ and the gap to $r_B$. In intrinsic coordinates
+vectors change by the linear part of a chart transition. Physical vectors
+are compared in space. Write $D^b_{ih}v$ for the differences in these two
+conventions ($b=0,1$, respectively), and $z^0_{ih}=\ell p$,
+$z^1_{ih}=Y_h-Y_i$ for the ideal and actual bond in a patch $Y$.
+For $w(z)=W(|z|)$ require
+\begin{equation}\label{korn}
+ c M_b(v)\le \sum_{\{i,h\}\ {\rm listed}}
+  (D^b_{ih}v)^T w''(z^b_{ih}) D^b_{ih}v\le C M_b(v),\qquad
+ M_b(v)=\sum_{\{i,h\}\ {\rm first}} |D^b_{ih}v|^2 .
+\end{equation}
+Both sums count unordered pairs with a free endpoint. The bounds must
+hold on complete periods and uniformly for all such local patches and
+choices of fixed vertices, including variations supported in the interior
+of a shell. Full periods allow the translation kernel.
+
+\begin{theorem}[General criterion]\label{general}
+For every radial potential satisfying A--D the conclusions of
+Theorems~\ref{main} and~\ref{classification} hold with $K$ as in B.
+\end{theorem}
+The proof occupies Sections~\ref{scales}--\ref{analytic}. We first verify
+the hypotheses and state the static conclusion separately.
+
+\section{Selection of cubic stacking at zero temperature}\label{static}
+\begin{theorem}[Static comparison]\label{zero}
+For every potential in Theorem~\ref{main}, including the perturbations,
+there is a decomposition as in A and an interval $I$ as above on which
+\eqref{gap} holds. At $\mu_0(\ell)$ the periodic minimizers of grand
+energy per volume are the empty configuration for $g<0$, the rigid
+images of $\ell\Lambda$ for $g>0$, and both for $g=0$.
+\end{theorem}
+
+\subsection{A bounded well and a weighted contact count}
+Assumption \eqref{slack} gives $d<.02$ and $R_A=1+1/s<1.26\eta$.
+In the denominator of \eqref{well} replace $x$ by
+\[
+ m(x)=x+(d/3-x)\,[1-S((x-d/6)/(d/6))]
+\]
+to obtain $W_A$. Add the tail in \eqref{tailsplus} or \eqref{tails} to get $W$.
+Then $B=sd^{p+1}(x^{-p}-m(x)^{-p})/p$ for $x>0$ and $r_B=1-2d/3$.
+Indeed $x\le m\le d/3$ in the modified part and $C(st)=1$ there.
+Near zero $B=c x^{-p}-c'$, so $x^{-1}\le C(1+B)^{1/p}$ and
+$|B^{(k)}|\le C_k x^{-p-k}$. The chain rule proves \eqref{core} and
+flatness through order seven. Away from zero the derivatives are bounded.
+The expression multiplying $s$ in the modified part is bounded below by
+$d[(3^p-1)/p-1]>0$. On the cutoff interval the bracket is negative.
+Thus
+\begin{equation}\label{WA}
+ W_A\ge-1,\quad W_A=-1\ \Longleftrightarrow\ r=1,\quad
+ W_A\ge-1+s(r-1-d/p)\quad(\eta\le r<R_A).
+\end{equation}
+Near $\ell=1$ we have $e_+=6W_A(\ell)$, $e_-=6W_A(\ell)-21\eps$,
+$g=-2\ell W_A'(\ell)$ and $\mu_0'=4W_A'-2\ell W_A''$.
+Since $W_A''(1)=s(p+1)/d$, B follows on a neighborhood of one.
+
+Here are the precise packing results we use, rescaled to contact
+distance one. The theorem numbers refer to the arXiv PDFs.
+\begin{enumerate}
+\item Hales \cite[Lemma 1]{H2}, also \cite[Remark 4, $(L_{12})$]{H1}:
+for a finite set of mutual separation at least one in $1\le|z|\le1.26$,
+\begin{equation}\label{Hales}
+ \sum_z(1.26-|z|)/.26\le12.
+\end{equation}
+\item For twelve points on the unit sphere whose distinct pair distances
+belong to $\{1\}\cup[1.26,2]$, the configuration is congruent to the FCC
+or HCP star. Indeed in the class of \cite[Definition 1]{H2}, Theorem 3
+(Theorem 6.1 in HTML) gives tame contact, Lemma 9 classifies the hypermap and Lemma 10
+gives congruence. Theorem 1 there assumes twelve contacts at every center.
+\item Hales \cite[Theorem 3, \S4]{H1} (Theorem 4.1 in the HTML version):
+a packing of equal balls in three-space with every ball touched by
+twelve others consists of hexagonal layers.
+\end{enumerate}
+
+Write $A_i=\{j\ne i:r_{ij}<R_A\}$, $k_i=|A_i|$, and let $\A$ be the
+unordered edge set. Applying \eqref{Hales} after division by $\eta$ gives
+$\sum_{A_i}(r_{ij}-1)\ge .26\eta(k_i-12)-k_i d$.
+For $k_i\ge13$ we get
+\begin{align*}
+ 12+\sum_{A_i}W_A(r_{ij})
+ &\ge (.26s\eta-1)(k_i-12)-sd(1+1/p)k_i\\
+ &\ge \sigma(k_i-12),
+\end{align*}
+since $k_i\le13(k_i-12)$. For $k_i<12$ the loss is at least $12-k_i$.
+For $k_i=12$ it bounds $c\sum_{A_i}(r_{ij}-1)^2$ by \eqref{WA} and
+strict curvature at one. Half of this loss, $a_i^1$, is continuous
+even at $R_A$ since $W_A(R_A)=0$.
+
+Put $d_{ij}=r_{ij}/\ell-1$, $Z=\sum_{e\in\A}d_e^2$ and set
+\[
+ a_i^\ell=\tfrac12\left(\sum_{A_i}W_A(r_{ij})-12W_A(\ell)
+                     -\ell W_A'(\ell)\sum_{A_i}d_{ij}\right).
+\]
+Uniformly for $\ell$ close to one,
+\begin{equation}\label{tangent}
+ |a_i^\ell-a_i^1|\le C|\ell-1|,\qquad
+ a_i^\ell\ge c\left(\one_{k_i\ne12}+\sum_{A_i}d_{ij}^2\right).
+\end{equation}
+The point count proves the first estimate and transfers the fixed loss
+for $k_i\ne12$. For twelve neighbors subtract the tangent separately
+on each bond. Near the minimum use strict convexity; on the rest of
+$[\eta,R_A]$ the strict gap at $\ell=1$ persists by compactness.
+
+\subsection{Two ways to penalize a stacking fault}
+Fix a small coarse tolerance $q_c\ll\min(d,1/s)$ at unit spacing and
+write $b_c$ for the number failing it. For $V_+$ put
+$h_i^+=\frac\gamma2\sum_{j\ne i}H_0((r_{ij}-1.60)/.12)$. At every
+coarse failure $i$,
+\begin{equation}\label{coarse}
+ \sum_{|y-i|\le3}(a_y^1+h_y^+)\ge\lambda_c>0 .
+\end{equation}
+Otherwise center a sequence there and take a locally convergent
+subsequence, using separation and diagonal extraction on balls.
+Every limit center strictly inside radius three has zero loss, hence
+twelve unit contacts. Points within radius $2.5$ are mutually separated
+by at least one, because a shorter bond would count in $A_y$. At each
+of the twelve neighbors of zero the twelve contacts are within radius
+two of zero. Applying \eqref{Hales} there to these contacts and any
+additional point closer than $1.26$ shows that the twelve neighbors of
+zero satisfy the distance gap of the local classification. In the HCP
+star the three upper and three lower contacts have coinciding projections
+in pairs, giving three distances $\sqrt{8/3}$ and positive loss at their
+endpoints. In the FCC case \eqref{Hales} at zero gives a strict gap
+beyond $1.25$, so the sequence eventually passes the coarse test.
+Both alternatives contradict the construction. By \eqref{tangent} the
+same local bound with half the constant holds for small $|\ell-1|$.
+Bounded overlap and \eqref{tangent} give
+\begin{equation}\label{loss}
+ \sum_i(a_i^\ell+h_i^+)\ge c(b_c+Z).
+\end{equation}
+
+For $V_-$ the corresponding term is $\eps T_i/2$, where
+$T_i=42-\sum_{j\ne i}P(r_{ij})$ can have either sign. First consider a
+nonempty limit with every $a_i^1=0$. It has separation one and twelve
+contacts everywhere. By the layer theorem its centers lie in complete
+triangular layers. For clarity, a layer of unit triangles has covering
+radius $1/\sqrt3$, so other points have height at least $h_0=\sqrt{2/3}$.
+Write the layer as $T=\Z u+\Z v$, $|u|=|v|=1$, $u\cdot v=1/2$,
+and $z=(u+v)/3$. In the decomposition into disjoint complete layers,
+any two layers are parallel: a site of the first within $1/\sqrt3$ of a
+point on the line of intersection would violate the height bound for
+the second. There is at most one contacting layer per side, by the
+same height bound. Projected contacts on that side lie on a circle
+of radius at most $1/\sqrt3$ with mutual chords at least one. There
+are at most three, with equality forcing height $h_0$ and projections
+at triangular holes. Thus both sides attain equality. All sites of the
+next layer project to the same coset $\pm z+T$: squared distances
+between opposite cosets are $1/3$ modulo one. Connectivity and the
+six unit neighbors in that plane give the whole coset. Iterate on both
+sides. The three layers about a site form an FCC star for opposite
+adjacent offsets and an HCP star for equal offsets.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.94,font=\small]
+\foreach \x/\name/\a in {0/FCC/1,7/HCP/0}{
+\begin{scope}[xshift=\x cm]
+\node at (0,1.95) {\name};
+\foreach \i in {-2,...,2}\foreach \j in {-2,...,2}{
+ \pgfmathsetmacro{\xx}{1.05*(\i+.5*\j+.5*\a)}
+ \pgfmathsetmacro{\yy}{.90933*(\j+\a/3)}
+ \ifdim\xx pt<2.52pt\ifdim\xx pt>-2.52pt\ifdim\yy pt<1.62pt\ifdim\yy pt>-1.62pt
+ \fill[ink!38] (\xx,\yy) circle (2pt);
+ \fi\fi\fi\fi}
+\draw[gray,dashed] (0,0) circle (.795);
+\draw[rust,thick] (0,0) circle (4pt);
+\ifnum\a=1
+ \foreach \xx/\yy in {.525/.303,-.525/.303,0/-.606}{
+ \draw[ink] (0,0)--(\xx,\yy);\fill[ink] (\xx,\yy) circle (2.7pt);}
+ \node at (0,-1.85) {three at $\sqrt3$};
+\else
+ \fill[ink] (0,0) circle (2.7pt);
+ \node at (0,-1.85) {one at $\sqrt{8/3}$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{Projection of the layer two steps above the circled site.
+The dashed circle is the planar section of the radius-$1.80$ ball at
+height $2h_0$. The count is constant throughout the cutoff interval of $P$.}
+\end{figure}
+
+For height $mh_0$ and offset $lz$, $l=0,\pm1$, the squared distance is
+$(i+l/3)^2+(i+l/3)(j+l/3)+(j+l/3)^2+2m^2/3$. Since the planar form is
+at least half the sum of squares, $|i|,|j|\le3$ suffice up to four.
+Substitution gives the nonzero entries below, per side away from $m=0$.
+\[
+\begin{array}{c|l}
+ \text{layer}&\text{squared distance (multiplicity)}\\\hline
+ 0&1(6),\ 3(6),\ 4(6)\\
+ |m|=1&1(3),\ 2(3),\ 3(6)\\
+ |m|=2,\ l=0&8/3(1),\ 11/3(6)\\
+ |m|=2,\ |l|=1&3(3),\ 4(3)
+\end{array}
+\]
+Since $3<1.77^2<1.86^2<11/3$, a site having $m_i$ aligned second
+layers sees $36+3(2-m_i)+m_i=42-2m_i$ particles under $P$.
+If its star is HCP, each upper unit neighbor has at least one aligned
+second layer, so $T_y\ge2$ there. The central $T_i$ itself can be zero.
+
+It follows that there are $L<\infty$ and $\lambda>0$ such that if
+$\sum_{|y-i|\le L}a_y^1<\lambda$, then $T_i\ge0$, and a coarse failure
+at $i$ implies $T_y\ge1$ somewhere within distance two. Indeed take
+counterexamples with $L\to\infty$, $\lambda\downarrow0$ and pass to
+a centered limit. All its $a^1$ vanish. The distances just enumerated
+avoid the \emph{closed} transition interval, so the counts at zero and
+its contacts eventually equal their limiting values. An FCC center
+eventually passes the test, while an HCP center has the indicated witness.
+This proves the assertion including the sign when the limit is zero.
+
+By \eqref{tangent} it remains true with $a^\ell$ and $\lambda/2$.
+There are at most $C_L\sum_i a_i^\ell$ exceptional centers by overlap.
+Only these can have negative $T_i$, bounded below by $-C$. Assign every
+other coarse failure to a positive witness, with bounded multiplicity.
+Thus $\sum T_i\ge c b_c-C'\sum a_i^\ell$. For $0<\eps\le1/(1+C')$,
+\begin{equation}\label{lossminus}
+ \sum_i(a_i^\ell+\eps T_i/2)\ge\tfrac12\sum_i a_i^\ell+c\eps b_c/2
+ \ge c_\eps (b_c+Z).
+\end{equation}
+This compactness step determines the allowed tail strength. The height
+in \eqref{explicit} is independent of it.
+
+\subsection{The actual volume of the cells}
+Edge lengths are smooth local coordinates modulo rigid motions for each
+of the two cells. For a tetrahedron use its Gram matrix. For the
+octahedron at the signed Cartesian unit vectors write velocities as
+$a_i\pm b_i$. Vanishing edge differentials for the four sign choices
+on axes $i,j$ give
+\[
+ (a_i-a_j)_i=(a_i-a_j)_j=0,\quad
+ (b_i)_i+(b_j)_j=0,\qquad (b_i)_j+(b_j)_i=0 .
+\]
+Thus the $a_i$ agree and the $b_i$ are columns of a skew matrix.
+The twelve edges give the remaining twelve coordinates by the inverse
+function theorem. On a fixed patch the fits agree to the size of the
+errors across each common triangular face since three noncollinear
+vertices determine a direct isometry. After a single rigid motion the
+sum of squared vertex errors is bounded by $C\sum d_e^2$ on a slightly
+larger patch.
+
+Let $J_c$ use the coarse cells, still dividing by $a\ell^3$. For an
+ideal unit cell of volume $v_P$ and $m_P$ edges, edge transitivity and
+uniform dilation determine the linear part:
+\begin{equation}\label{volume}
+ \frac{|P|}{\ell^3 v_P}=1+\frac3{m_P}\sum_{e\subset P}d_e+
+                              O\left(\sum_{e\subset P}d_e^2\right).
+\end{equation}
+With the ideal volumes shared equally among vertices each interior
+vertex receives $a$. All interior unoriented edges have the same
+coefficient after normalization, namely $3/6=1/2$ by dilation.
+Coarse good centers have exactly their twelve steps in $A_i$, by
+the outer gap and $q_c\ll 1/s$. Exceptional incidences are within
+bounded distance of coarse failures. Hence
+\[
+ J_c-n=\tfrac12\sum_{\A}d_e+O(b_c+Z),\qquad J_c\le n_0 .
+\]
+Writing $L_\ell$ for the left side of \eqref{loss} or \eqref{lossminus},
+we have exactly $E-ne=L_\ell+\ell W_A'(\ell)\sum_\A d_e$. Therefore
+\[
+ \Delta_\ell=L_\ell+(\ell W_A'+g/2)\sum_\A d_e+
+ O(|g|(b_c+Z))+g(J-J_c).
+\]
+The coefficient in parentheses vanishes.
+For any sufficiently small finer $q_*$, away from coarse failures the
+local inverse gives $\delta_i^2\le C\sum_{\rm nearby}d_e^2$ at spacing
+$\ell$. Thus $D_*+b_*\le C_{q_*}(b_c+Z)$ and
+$|J_c-J|\le C(b_c+b_*)$: outside the two fixed buffers the same
+physical cells are used in both counts. Fix $q_*$ and the buffers
+first, then shrink $I$ about one so that $C_{q_*}|g|$ is smaller
+than half the constant in \eqref{loss} or \eqref{lossminus}. This
+proves \eqref{gap} on both sides of zero pressure. If $\Delta_\ell=0$
+and there is a particle, the full tiling has exact stars. Continuation
+on the universal cover gives a single lattice. Thus minimizing
+$\Delta_\ell-gJ+\sum B$ per volume gives the stated alternatives;
+smaller periods can be repeated.
+
+\subsection{Pinned displacements}
+Interpolate a displacement in each ideal cell as above. By equivalence
+of quadratic forms with the same kernel, the squared longitudinal
+edge differences control $\int|\sym\nabla v|^2$ by cell rigidity, and
+all squared edge differences are comparable to $\int|\nabla v|^2$.
+Sum over the complete fans incident to free vertices, counting a cell
+once. We have
+\[
+ 2\int|\sym\nabla v|^2=\int|\nabla v|^2+\int|\operatorname{div}v|^2.
+\]
+Indeed the normal flux of $v\operatorname{div}v-(v\cdot\nabla)v$
+uses only the trace and tangential derivatives, so cancels on shared
+faces and vanishes on fixed boundary faces. In intrinsic charts domain
+and vector rotate together. For physical vectors use the actual cells;
+pulling each cell back by its fitted similarity incurs an error
+$O(q_* M_1)$ in the comparison with longitudinal differences by uniform
+shape regularity. The same argument works for smaller patch tolerances.
+For $z=r\omega$,
+$w''(z)=W''(r)\omega\omega^T+(W'(r)/r)(I-\omega\omega^T)$.
+The first longitudinal coefficient is close to $s(p+1)/d$, the
+transverse one is $O(q_*+|\ell-1|)$ and the other shells are locally
+constant. Taking the tolerances and $|\ell-1|$ sufficiently small
+proves \eqref{korn}.
+
+\subsection{First variations on a patch and stability}\label{path}
+Write $E_u,e_u$ for the energies from a radial perturbation $u$.
+We prove
+\begin{equation}\label{pert}
+ \left|E_u-ne_u-\frac{\ell e_u'}3(J-n)\right|
+ \le C\|u\|_{C^2}(D_*+b_*).
+\end{equation}
+The following calculation will also identify the vibrational stress.
+Use frames $Q_i$ from the polar factors of the star fits, mapping
+intrinsic to physical vectors. In common coordinates put
+\[
+ a_{i,p}=Q_i^T(Y_{i+p}-Y_i)-\ell p,\quad
+ b_e=Q_j^T(Y_h-Y_j)/\ell-d,\quad
+ A_e=\skw(Q_j^TQ_h-I)
+\]
+for a unit step $e:j\to h$ in direction $d$. At good neighbors
+$|b_e|+\theta_e\le C(\delta_j+\delta_h)$, $\theta_e=|Q_j^TQ_h-I|$.
+For a path of $l$ steps $e_q$ to offset $p$ let
+$P'=\sum_{\rm path}(|b_e|+\theta_e)$. Then
+\begin{align}
+ a_{i,p}/\ell
+ &=\sum_{q=1}^l\left(b_{e_q}+\sum_{h<q}A_{e_h}d_q\right)+O(l(P')^2),
+ \label{pathsum}\\
+ Q_i^TQ_{i+p}-I&=\sum_q A_{e_q}+O((P')^2).\nonumber
+\end{align}
+Indeed the symmetric part of each rotation increment is quadratic,
+and the norm of a prefix product minus identity is bounded by the sum
+of its increments. Telescoping the product gives the second estimate
+and applying it to each transported step gives the first.
+
+Discard roots within a large fixed distance of failures at cost
+$C\|u\|_{C^2} b_*$. Taylor expansion in $a_{i,p}$ gives linear
+coefficients $s_p=\tfrac12 u'(\ell|p|)p/|p|$, with
+$\sum s_p\cdot p=e_u'$. Average \eqref{pathsum} over all shortest
+paths. The errors sum to $O(\|u\|_{C^2}D_*)$ by bounded overlap.
+At a directed edge far from omissions the collection of contributions
+is exactly that on the full lattice: path and position on it determine
+the root. It is invariant under the stabilizer of $d$ in $G$. For
+$d=(1,1,0)/\sqrt2$ the swap of the first two axes and reversal of the
+third independently reverse the two transverse axes. An invariant
+vector is longitudinal and an invariant skew matrix is zero. Thus all
+coefficients of $A_e$ vanish and the remaining term is a common
+multiple of $d\cdot b_e$. Reflections here act on the ideal coefficient
+lists, so do not require a choice of global frame. Dilation gives the
+multiple $\ell e_u'/12$. Since $d\cdot b_e=|Y_h-Y_j|/\ell-1+O(|b_e|^2)$,
+the directed sum is $4(J-n)+O(D_*+b_*)$ by \eqref{volume}. This proves
+\eqref{pert}.
+
+Since $g_u=-\ell e_u'/3$, the change of $\Delta_\ell$ is exactly
+the expression inside the absolute value in \eqref{pert}. It is absorbed
+by decreasing the perturbation radius, independently of the size of
+the uncovered region. In \eqref{korn}
+each new bond difference is controlled along a bounded path of unit
+steps, with bounded overlap, so the change is $O(\|u\|_{C^2}M_b)$.
+B persists by continuity, with the new zero of $e'$ still inside $I$.
+This proves Theorem~\ref{zero} and A--D
+for all the claimed perturbations. The added negative bump in the
+strictly attractive example has negative derivative left of one and
+positive derivative from one to $1.86$; the second and third shells
+then exert nonzero forces. The smallness thresholds for this example
+are existential. Uniform positive-temperature estimates over a family
+also require bounds on the higher derivatives.

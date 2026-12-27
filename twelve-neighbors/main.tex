@@ -1,0 +1,730 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{18,69,101}
+\definecolor{ochre}{RGB}{163,65,25}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Xulei Sun},
+ pdftitle={Twelve neighbors in a sphere packing and FCC ground states in Lean}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathop{\rm dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\bfseries Twelve neighbors in a sphere packing\\ and FCC ground states in Lean}
+\author{Xulei Sun\\[-1pt]\small Yale University\\[-2pt]\small\texttt{xulei.sun@yale.edu}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Twelve points on the unit sphere with all chord lengths either one or at
+least $1.26$ form one of two configurations. We give a new proof of this
+classification. A cubic polynomial selects a point with four contacts.
+An integer calculation for the seven remaining points determines the
+contact graph. An identity for two common neighbors then determines all
+the coordinates. We formalize the proof in Lean~4, including the finite
+calculation. Combining it with Hales's annulus inequality gives a formal
+proof of the twelve-neighbor conjecture of L.~Fejes T\'oth. We also
+verify the ground-state energy and the uniqueness of the periodic
+minimizer for two families of radial pair potentials in three dimensions.
+\end{abstract}
+
+\section{The two configurations}
+Use the distance between touching centers as the unit of length. A
+packing is a set $X\subset\R^3$ with mutual distances at least one.
+We call two points at distance one contacts. The \emph{star} at $x\in X$
+is the set of vectors $y-x$ to its contacts. A hexagonal layer is a
+rigid image of the complete triangular lattice of spacing one.
+
+Let $e,f$ be unit vectors with $e\cdot f=1/2$, let $n$ be a unit normal
+to their plane, and put
+\[
+ T=\Z e+\Z f,\qquad q=(e+f)/3,\qquad h=\sqrt{2/3},\qquad g=q+hn.
+\]
+The face-centered cubic lattice is $\Lambda=T+\Z g$.
+The six planar directions are $\pm e,\pm f,\pm(e-f)$. Add the three
+vectors $g,g-e,g-f$. To complete the \emph{FCC star}, add their
+negatives. To complete the \emph{HCP star}, add their reflections in the
+plane of $T$. These are the two local arrangements in cubic and
+hexagonal close packing.
+
+\begin{theorem}[Local classification]\label{local}
+Let $V\subset S^2$ have twelve elements. If each chord between distinct
+points has length one or at least $1.26$, then $V$ is an orthogonal
+image of the FCC or HCP star.
+\end{theorem}
+\begin{theorem}[Fejes T\'oth's conjecture]\label{layers}
+If every point of a packing in $\R^3$ has exactly twelve contacts,
+the packing is a disjoint union of hexagonal layers.
+\end{theorem}
+Theorem~\ref{local} concerns a single set of directions. Our proof
+uses no thirteen-point theorem, spherical triangulation or enumeration
+of planar graphs. To obtain the gap in Theorem~\ref{layers} we
+apply the annulus inequality at each center. This is where the
+proof uses the formalization of the Kepler conjecture.
+\newpage
+\section{Previous proofs and the choice of a pole}
+Fejes T\'oth~\cite[p.~444]{Fejes} proposed comparing two distances, the
+least possible distance of a thirteenth ball from the central ball and
+the least distance between noncontacting neighbors. He reported
+R.~M. Robinson's upper bound $2.54$ for the latter outside the two
+standard arrangements, in units of ball radius. The threshold in
+Theorem~\ref{local} is $2.52$ in those units.
+
+Hales~\cite{survey,Hales} proved Theorem~\ref{layers}. His local
+problem~\cite[Definition~1]{Hales} is exactly Theorem~\ref{local}
+after rescaling. He uses spherical area estimates to restrict the
+contact hypermap. Of eight possibilities up to reversal, geometry
+excludes one and linear programming excludes five
+\cite[Theorem~3 and Lemmas~8--10]{Hales}. The passage from local
+patterns to layers is described in \cite[\S1.3]{Book}.
+
+B\"or\"oczky and Szab\'o~\cite{BS} obtain separation and covering
+bounds from the solution of the thirteen-point Tammes problem by
+Musin and Tarasov~\cite{MT}. Their Theorem~4 assumes angular distances
+of $60^\circ$ or at least $78.04071344^\circ$ and an empty-circle
+radius less than $50.97964328^\circ$. They analyze a spherical Delone
+triangulation and then use the Voronoi cells in space. The reflection
+argument for the empty-circle bound in their Corollary~2(ii) uses
+only the central ball and its twelve neighbors.
+
+Robinson Mart\'inez~\cite[Sections~14--16]{RM} gives another argument
+for a 12-regular contact component, using a qualitative gap, local
+triangulations and propagation of triangular layers.
+
+Flatley, Tarasov, Taylor and Theil~\cite{FT} prove that at most 24
+pairs among the twelve outer balls touch, with equality only for
+these two stars.
+Their short proof uses graph enumeration, linear programming and
+coordinate tests. Lu~\cite{Lu} uses rational enumeration when the
+squared distances belong to $\{1,2,8/3,3,11/3,4\}$. Here both the
+contact count and the distance set are initially unknown.
+
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35, line join=round]
+\foreach \a/\model in {0/FCC,4.2/HCP}{
+ \begin{scope}[xshift=\a cm]
+ \draw[black!55] (0:1) \foreach \t in {60,120,...,300}{--(\t:1)} --cycle;
+ \foreach \t in {0,60,...,300} \fill (\t:1) circle(1.55pt);
+ \draw[ink,thick] (30:.57735)--(150:.57735)--(270:.57735)--cycle;
+ \foreach \t in {30,150,270} \fill[ink] (\t:.57735) circle(1.85pt);
+ \ifdim \a pt=0pt
+  \draw[ochre,densely dashed,thick] (90:.57735)--(210:.57735)--(330:.57735)--cycle;
+  \foreach \t in {90,210,330} \draw[ochre,thick] (\t:.57735) circle(2.35pt);
+ \else
+  \foreach \t in {30,150,270} \draw[ochre,thick] (\t:.57735) circle(3.25pt);
+ \fi
+ \node[font=\small\bfseries,anchor=east] at (-1.15,0){\model};
+ \end{scope}
+}
+\end{tikzpicture}\\[-2pt]
+\small Projection to the plane of the six black points.
+The three upper points (\textcolor{ink}{disks}) and three lower
+points (\textcolor{ochre}{rings}) project to opposite triples in FCC
+and coincide in projection in HCP.
+\end{center}
+\subsection*{A point with four contacts}
+Write $uv=u\cdot v$ and $c=1-1.26^2/2=1031/5000$. Distinct points
+satisfy $uv=1/2$ or $uv\le c$. Put $F(t)=(t+2/3)^2(t-c)$.
+Sum over ordered pairs, including the diagonal. For $k=1,3$ the
+sum of $(uv)^k$ is $\|\sum_u u^{\otimes k}\|^2\ge0$. For $k=2$
+it is $\operatorname{tr}(M^2)\ge(\operatorname{tr}M)^2/3=48$,
+where $M=\sum_u uu^{\mathsf T}$. All nonconstant coefficients of
+$F$ are positive. If each point had at most three contacts, then
+\[
+ 4(4/3-c)-12(4/9)c\ \le\ \tfrac1{12}\sum_{u,v}F(uv)
+ \ \le\ F(1)+3F(1/2).
+\]
+The left endpoint exceeds the right by $247/60000$.
+
+Take a point $p$ with at least four contacts as north pole.
+Its contacts have latitude $30^\circ$. At longitude difference $a$
+their inner product is $(1+3\cos a)/4$. Each successive gap is at least
+$A=\arccos(1/3)$, so even the largest is at most $360^\circ-3A<180^\circ$.
+Each gap thus equals $A$ or is at least $B=\arccos((4c-1)/3)$.
+The bounds
+\[
+ 70.5287^\circ<A<70.5288^\circ,\qquad 93.34^\circ<B<93.35^\circ
+\]
+follow by the cosine estimates below. Six gaps exceed a turn.
+Five give either $5A<360^\circ$ or at least $4A+B>360^\circ$.
+Of the four gaps, one, two or three equal $A$.
+\newpage
+\section{A finite test for the contact graph}\label{grid}
+The test below will replace the unknown directions by a finite
+list of boxes. Its output is the entire graph, including the
+absence of edges. This is important in Section~\ref{rigid}, where
+the gap will control the sign of a root of a quadratic.
+
+Measure angles in units of $0.01^\circ$ throughout this section,
+including $A,B$. Write $I(x,w)=[x,x+w]$. Use angular distance from
+the south pole and longitude as coordinates. The pole $p$ has
+coordinates $(18000,0)$. Its four contacts have first coordinate
+$12000$. Rotate and, if necessary, reflect so that the first two
+longitudes are $0,A$. Enclose $A$ in $I(7052,1)$.
+
+\subsection*{The 25 windows}
+The following pairs of intervals cover the third and fourth longitudes.
+In the last two rows put $i=16386+150j$, $0\le j\le10$ integral.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Gaps equal to $A$ & Third longitude & Fourth longitude \\
+\midrule
+Three & $I(14105,1)$ & $I(21158,1)$\\
+One & $I(16386,480)$ & $I(25719,947)$\\
+One & $I(16866,466)$ & $I(26200,466)$\\
+Two, alternating & $I(i,150)$ & $I(i+7052,151)$\\
+Two, consecutive & $I(14105,1)$ & $I(i+7052,151)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For three short gaps start with all three. For one, the third longitude
+lies between $A+B$ and $36000-2B$, the fourth between $A+2B$ and
+$36000-B$. If the third exceeds $16866$, the fourth exceeds $26200$.
+For two, put the smaller long gap $D$ between the short gaps or
+immediately after both. Then $16386\le A+D\le18000$, and the last
+longitude is $2A+D$. This proves coverage.
+
+For each remaining point the first coordinate is at most $10200$,
+since its inner product with $p$ is at most $c<\cos 78^\circ$.
+Use rows of width 200 starting at $0,200,\ldots,10000$. Partition a
+turn from zero in steps of 800 for rows starting below 1500, 400 for
+the remaining rows starting below 3000, and 200 thereafter. Split
+the box starting at $(7000,10600)$ at first coordinate 7100. This
+gives $8\cdot45+7\cdot90+36\cdot180+1=7471$ closed boxes.
+A meridian arc followed by a parallel arc has length at most
+$10\pi/180<1$ within one box. Thus the seven points use distinct boxes.
+
+\subsection*{Testing a pair of boxes}
+For a longitude interval $I(y,b)$ take center $y+\lfloor b/2\rfloor$
+and radius $\lceil b/2\rceil$. Expand the smaller circular distance
+of the centers by both radii, clipping to $[0,18000]$, to obtain
+$[d_-,d_+]$. For first coordinates $a,a'$ the inner product is
+\[
+ H(a,a',d)=\cos a\cos a'+\sin a\sin a'\cos d.
+\]
+Here and below, trigonometric arguments in grid units are multiplied
+by $\pi/18000$. Take the minimum at the four corners in $a,a'$ with
+$d=d_+$ and the maximum at those corners with $d=d_-$. Use the
+rational table below. Subtract from the minimum and add to the maximum
+\begin{equation}\label{err}
+  2\cdot10^{-7}+4\cdot10^{-8}(w^2+{w'}^2),
+\end{equation}
+where $w,w'$ are the first-coordinate widths. Keep the label
+\emph{contact} if the interval contains $1/2$ and \emph{far} if its
+lower end is at most $c$. A pair is compatible if it keeps any label.
+Using closed boxes means that a point on a shared boundary
+can be assigned to either box. At the south pole one can choose
+any longitude.
+\newpage
+\subsection*{Rounding and interpolation}
+For $0\le i\le9000$ set $x=i(3.141592653589)/36000$ and use
+\[
+ P(x)=\sum_{j=0}^6\frac{(-1)^j x^{2j}}{(2j)!},\qquad
+ C_i=10^{-8}\left\lfloor10^8(2P(x)^2-1)\right\rfloor .
+\]
+For $9000<i\le18000$ take $C_i=-C_{18000-i}$.
+Use $C_{|9000-i|}$ for the sine. The error in the half angle is below
+$3\cdot10^{-13}$ since $3.141592653589<\pi<3.141592653590$.
+The alternating remainder is at most $(\pi/4)^{14}/14!<4\cdot10^{-13}$.
+Doubling and rounding give error below $2\cdot10^{-8}$ per entry.
+The same estimates at rational indices verify the angle bounds on page~2
+by comparison with the defining cosines.
+The error in the sum of the two products is below $2\cdot10^{-7}$
+by changing one factor at a time.
+
+The exact $H$ is nonincreasing in $d$ on this half turn. In either of the
+first two variables, measured in radians, its second derivative is
+$-H$, of absolute value at most one. Linear interpolation on an
+interval of length $l$ therefore costs at most $l^2/8$ by the
+two-point remainder formula. Interpolate in succession, using that
+the weights are nonnegative and sum to one. Since
+$(\pi/18000)^2/8<4\cdot10^{-8}$, this proves~\eqref{err}.
+
+\begin{lemma}[Finite check]\label{finite}
+In every window, take the five specified boxes and any seven further
+boxes from the grid. If all pairs are compatible, each pair keeps just
+one label, and the contact graph is isomorphic to one of the two
+model graphs of Section~1.
+\end{lemma}
+\begin{proof}
+Here are the complete search rules. Form the model graphs by joining
+points at unit distance. Reject a window if a specified pair is
+incompatible. Let $S$ contain the grid boxes compatible with all five
+specified boxes, and join compatible distinct boxes in $S$. The
+following recursion lists every clique of size $k$, starting at $k=7$.
+\begin{quote}\small
+If $k=0$, test the chosen boxes and return. Otherwise copy $S$ to $R$.
+Remove $k-1$ independent sets successively from $R$. For each set,
+scan the remaining vertices in grid order, adding a vertex when it
+has no neighbor already in that set. For each vertex $v$ left in $R$,
+in order, delete $v$ from $S$ and recurse with $v$ chosen, candidate
+set $S\cap N(v)$ and target $k-1$. Deletions within the recursive
+call are local to it.
+\end{quote}
+A clique takes at most one vertex from each removed set. Its first
+vertex in the residual $R$ therefore gives exactly one branch.
+At a leaf require a unique label on every pair. Try unused model
+vertices successively, preserving adjacency and nonadjacency to all
+previous images. Require a full match in at least one model.
+
+For implementation, store $10^8 C_i$ as an integer and multiply
+both inner-product bounds by $10^{24}$. The allowance in~\eqref{err}
+then becomes $20\cdot10^{16}+4\cdot10^{16}(w^2+{w'}^2)$.
+The comparison values are $5\cdot10^{23}$ and
+$2062\cdot10^{20}$. Signed 128-bit arithmetic suffices after generating
+the table with arbitrary-precision integers. For example, $10^8 C_i$ at
+$i=7052.87,7052.88,9334,7800$ takes the respective values
+$33333463,33333299,-5826098,20791169$.
+
+The integer implementation gives zero leaves for the first three windows. The alternating windows give
+$2\,258\,190$ leaves and the consecutive windows $1\,739\,727$.
+Classifying the leaves by graph gives
+$1\,846\,263$ FCC and $2\,151\,654$ HCP matches, with no other leaves.
+These count box selections within windows, including possible overlaps.
+Section~\ref{lean} verifies the implication by grouping boxes.
+\end{proof}
+
+To reproduce the counts, run the following in \code{lean/certificates}
+with GNU C++ and Python~3. Each window gives the number of candidates
+including the five specified boxes, the number of calls, and the
+number of leaves.
+\begin{quote}\small
+\verb|g++ -std=c++17 -O3 integer.cpp -o cliques|\\
+\verb+python3 table.py | ./cliques+
+\end{quote}
+\newpage
+\section{Rigidity from common neighbors}\label{rigid}
+Label a configuration by the model supplied by Lemma~\ref{finite}.
+A \emph{diagonal} will mean a pair at squared distance two in the
+model. Its actual length is still unknown. The following table gives
+all data needed for checking the graph. Write
+$[i,j,k]=(ie+jf)/3+khn$ and take $\eta=-1$ for FCC, $+1$ for HCP.
+\[
+\begin{array}{c|rrrrrr}
+\text{index}&0&1&2&3&4&5\\
+(i,j),\ k=0 &(3,0)&(0,3)&(-3,3)&(-3,0)&(0,-3)&(3,-3)\\[2pt]
+\text{index}&6&7&8&9&10&11\\
+(i,j)&(1,1)&(-2,1)&(1,-2)&\eta(1,1)&\eta(-2,1)&\eta(1,-2)\\
+k&1&1&1&-1&-1&-1
+\end{array}
+\]
+For a difference $[i,j,k]$, nine times its squared length is
+$D=i^2+ij+j^2+6k^2$. Join pairs with $D=9$ and mark diagonals
+with $D=18$. Each diagonal has two common neighbors forming another
+diagonal. At every vertex $p$ its four neighbors can be ordered
+$a,b,c,d$ with the following values of $D$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+& $ab$ & $bc$ & $cd$ & $da$ & $ac$ & $bd$ & Vertices \\
+\midrule
+Alternating & 9&18&9&18&27&27& all FCC, HCP $6$--$11$\\
+Consecutive & 9&9&18&18&24&27& HCP $0$--$5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These checks use only subtraction in the first table. For example at
+vertex 0 the orders $(6,1,10,5)$ for FCC and $(6,1,9,5)$ for HCP
+give the respective rows.
+
+Return to actual inner products. If distinct $a,b$ have distinct common
+neighbors $u,v$, then
+\begin{equation}\label{common}
+ (1+ab)(u+v)=a+b,\qquad (1+ab)(1+uv)=1.
+\end{equation}
+Indeed $a,b$ cannot be opposite. Each projection to their span is
+$(a+b)/(2(1+ab))$, as its products with $a,b$ must both be $1/2$.
+The normal components have equal magnitude and are opposite since
+$u\ne v$. Squaring gives the second identity. Thus the inner product on each diagonal
+belongs to $[-1/5,c]$, since its partner has inner product at most
+$c<1/4$.
+
+Let $x,y$ be the inner products on the two diagonals among the four
+neighbors of $p$ in the second table. We claim that
+\begin{equation}\label{rule}
+  4xy=9s^2-8s,\qquad s=x+y .
+\end{equation}
+Put $a'=2a-p$ and similarly for the others. These vectors lie in
+$p^\perp$, have squared length 3 and satisfy $a'b'=4ab-1$.
+If three of them have pairwise products $1,t,z$, the vanishing
+Gram determinant gives
+\begin{equation}\label{gram}
+ 3t^2-2tz+3z^2=24.
+\end{equation}
+Set $t=4x-1$ and $u=4y-1$. We show in both rows that
+$3(t+u)=2z$ for a suitable $z$ satisfying~\eqref{gram}.
+
+\paragraph{Alternating.}
+Take $t=b'c'$, $u=d'a'$, $z=a'c'$ and $z'=b'd'$.
+Both $z,z'$ solve~\eqref{gram} for this $t$ and both are negative
+by the gap. Since $-1.8\le t<0$, the constant term $3t^2-24$ is
+negative, so $z=z'$. It follows that $a'+d'$ and $b'+c'$ are both perpendicular to
+$b'-c'\ne0$ in $p^\perp$. Equality in Cauchy--Schwarz yields
+$(3+t)(3+u)=(1+z)^2$. Using~\eqref{gram} gives
+$(3+t)(3(t+u)-2z)=0$, as required.
+
+\newpage
+\paragraph{Consecutive.}
+Take $t=c'd'$, $u=d'a'$ and $z=b'd'$. The triple $b',c',d'$
+gives~\eqref{gram}. Apply~\eqref{common} to $p,b$ with common
+neighbors $a,c$ to obtain $a'+c'=2b'/3$. Taking the inner product
+with $d'$ gives the desired relation. Now $z=6s-3$ in both rows.
+Substitution into~\eqref{gram} gives~\eqref{rule}.
+
+\paragraph{The largest diagonal inner product.}
+If any diagonal has nonzero inner product, its partner has the
+opposite sign by~\eqref{common}. Choose the largest value $x>0$
+and use either common neighbor as $p$. The chosen pair occurs in that row
+with $D=18$. Write $y$ for the other diagonal product. By~\eqref{rule},
+\[
+ (x-y)^2=8s(1-s).
+\]
+Hence $s\ge0$, and $s=0$ would give $x=y=0$. As
+$s\le2c<4/9$, we obtain
+\[
+  x+y+xy=s(9s/4-1)<0.
+\]
+But the partner of $y$ has inner product $-y/(1+y)\le x$,
+a contradiction. All diagonal inner products are zero.
+
+\paragraph{Recovering the coordinates.}
+Now $z=-3$. The corresponding primed vectors are opposite, so the
+two original vectors sum to $p$. This applies to both entries 27 in
+the alternating row and to the entry 27 in the consecutive row.
+Writing $v_i$ for the actual point of index $i$, the two tables give
+\[
+ v_{i+1}=v_i-v_{i-1}\quad(1\le i\le4),\qquad
+ v_7=v_6-v_0,\qquad v_8=v_6-v_1.
+\]
+For instance the pair $0,2$ among the neighbors of $1$ has $D=27$.
+In FCC use the same rule at $0,1,10$, respectively, to get
+\[
+ v_{10}=v_0-v_6,\quad v_{11}=v_1-v_6,\quad v_9=v_{10}-v_0.
+\]
+In HCP, $6,9$ are common neighbors of $0,1$. By~\eqref{common}
+and the rule at $9$,
+\[
+ v_9=\tfrac23(v_0+v_1)-v_6,\quad
+ v_{10}=v_9-v_0,\quad v_{11}=v_9-v_1.
+\]
+The Gram matrix of $v_0,v_1,v_6$ has diagonal 1 and off-diagonal
+$1/2$. It is positive definite and agrees with that of $e,f,g$.
+The orthogonal map identifying these bases identifies all twelve
+points. This proves Theorem~\ref{local}.\hfill$\square$
+
+\section{From stars to layers}\label{global}
+We use Hales's annulus inequality~\cite[Remark~4]{survey},
+\cite[Lemma~1]{Hales}. For a finite packing $W$ with
+$1\le |w|\le 1.26$ for every $w\in W$ it states
+\begin{equation}\tag{$L_{12}$}\label{annulus}
+ \sum_{w\in W}\frac{1.26-|w|}{0.26}\le12.
+\end{equation}
+Center at any point of $X$. The twelve contacts exhaust the bound.
+Adding one further point at distance strictly between 1 and 1.26
+is impossible. Applying this at every center establishes the gap
+even between neighbors of a given center. Theorem~\ref{local} now applies to every star.
+
+In Lean only \code{Ground.Scale} and \code{Ground.Annulus} import
+\code{kepler-lean4}~\cite{Zhang} directly. The former doubles lengths.
+The latter adapts \code{Kepler.Text.Capstone}, starting with an
+annulus violation. It uses nonlinear estimates, reduction to a fan,
+tame hypermap classification and linear programming from
+\code{Kepler.Assembly} in both orientations to prove \code{Ground.l12}.
+This uses no bound on the density of $X$.
+\newpage
+We give the propagation argument of \cite[\S1.3]{Book} in detail.
+Assume $X$ is nonempty. We first find a complete layer.
+
+\paragraph{All stars cubic.}
+An FCC star is closed under negation and under differences of length
+one. Indeed it is the unit shell of $\Lambda$, since
+\[
+ 2|ie+jf+kg|^2=i^2+j^2+k^2+(i+j+k)^2
+\]
+has value 2 on integer triples precisely for the three basis
+vectors, their pairwise differences and the negatives of these.
+Choose coordinates so that $e,f,g$ are contacts at $x$.
+If $u,v$ are different members of this triple, then at $x+u$
+the contacts $-u,v-u$ have unit difference $v$. Also $u$ is present
+by negation. Thus the whole triple propagates to $x+u$.
+Apply the argument to the negative triple and negate again to
+propagate to $x-u$. Iteration gives $x+\Lambda\subset X$.
+No extra point fits. Rounding the three primitive coefficients
+gives distance at most $\sqrt{6}/2<1.26$ to a lattice point.
+A distinct point this close would be a contact by the gap, and all
+twelve contacts there are already in $x+\Lambda$.
+
+\paragraph{An HCP star occurs.}
+Mark a contact edge if two common neighbors of its endpoints have
+squared distance $8/3$. This condition is symmetric in the endpoints.
+In the first table of Section~\ref{rigid} only an HCP star has
+pairs with $D=24$. They are $6,9$ and $7,10$ and $8,11$. Their
+common neighbors are respectively $0,1$ and $2,3$ and $4,5$.
+Thus precisely the six planar directions are marked there.
+At any center the opposite of a marked direction is marked.
+Also, if a marked $u$ is a sum of two contact directions, both
+summands are marked. Indeed out-of-plane summands would have
+opposite heights, and the sums of two of the three planar
+projections $q,q-e,q-f$ have length $2/\sqrt3$ or $1/\sqrt3$.
+
+Take an HCP star at $x$ with marked $e,f,e-f$. At $x+e$ the
+incoming direction $-e$ is marked. It splits as $(-f)+(f-e)$,
+both contacts since $x+e-f$ and $x+f$ are present. The two
+rules give the original three marked directions at $x+e$.
+Interchange $e,f$ and reverse both signs to move in either direction
+along either generator. Hence $x+T\subset X$.
+
+\paragraph{Filling successive layers.}
+Place a complete layer at $T$. Its covering radius is $1/\sqrt3$,
+with equality only at the centers of the unit equilateral triangles,
+as seen by dividing each triangle into the three regions nearest
+its vertices. Any other point has absolute height at least $h$.
+For any three contact vectors $a,b,c$ above a fixed site,
+\[
+  6=(3h)^2\le|a+b+c|^2\le3+6\cdot\tfrac12=6.
+\]
+All three have height $h$, and all mutual distances are one.
+Their projections must therefore be three of the six nearest
+triangle centers around the site. These form a regular hexagon of
+radius $1/\sqrt3$. Only alternate vertices can be taken, and a
+fourth is impossible. The same holds below. Six contacts remain
+after counting those in the plane, so there are exactly three on
+each side.
+
+The choices above each site are the three incident triangle centers
+of one orientation or the three of the other. A chosen triangle center
+is common to the three sites of its triangle. It forces the same
+choice at all three. Every edge borders one triangle of each
+orientation, so the choice propagates across every edge. This fills
+one translate of $T$ at height $h$, and similarly at $-h$.
+Repeating gives parallel layers at all integer multiples of $h$.
+Every point of space is less than $h$ in height from one of them,
+so the covering-radius bound excludes any extra center. This proves
+Theorem~\ref{layers}.\hfill$\square$
+
+The formal conclusion \code{Ground.Layers} specifies disjoint complete
+layers, with a separate isometry for each. The common orientation
+and heights enter the proof through \code{Sheet.next} and
+\code{Sheet.levels}.
+\newpage
+\section{Application to pair potentials}\label{apps}
+We give the zero-pressure, zero-temperature specialization of the
+static comparison in \cite[\S3]{Sun}. Let $L(t)=\exp(-1/t)$ for
+$t>0$ and zero otherwise. Put $S(t)=L(t)/(L(t)+L(1-t))$ and
+$C(v)=1-S((v-0.6)/0.4)$. Let $H(z)=\exp(-z^2/(1-z^2))$ for
+$|z|<1$ and zero otherwise. Choose $p\ge1$, $d,s>0$ with
+\[
+ \sigma=s\big[0.26(1-d)-13d(1+1/p)\big]-1>0.
+\]
+Allow only distances $r>1-d$. For $t=r-1$ define
+\begin{align*}
+ U(r)&=C(st)\left[-1+s\left(t-\frac dp+
+                      \frac{d^{p+1}}{p(t+d)^p}\right)\right],\\
+ V_+(r)&=U(r)+\gamma H((r-1.60)/0.12),\\
+ V_-(r)&=U(r)-\eps P(r),\qquad P(r)=1-S((r-1.77)/0.09).
+\end{align*}
+For finite $X$, sum over unordered pairs. For periodic $X$ take
+one representative per orbit of a full-rank period group, sum
+interactions from each representative to all other points of $X$,
+and divide by twice the number of representatives.
+
+\begin{theorem}\label{application}
+The sharp lower bound per particle for finite nonempty and periodic
+configurations is $-6$ for $V_+$ with any $\gamma>0$, and
+$-6-21\eps$ for $V_-$ with $0<\eps\le\eps_0(p,d,s)$ for some
+$\eps_0>0$. In each case the periodic minimizers are exactly the
+rigid images of $\Lambda$. There is an increasing sequence of
+finite sets exhausting $\Lambda$ whose energies per particle
+approach the bound.
+\end{theorem}
+For $p=1$, $d=0.00035$, $s=4$, $\gamma=0.01$ the first family gives
+the explicit example
+\[
+ V(r)=\left[-1+\frac{4(r-1)^2}{r-0.99965}\right] C(4(r-1))
+             +0.01H((r-1.60)/0.12).
+\]
+
+\paragraph{The well.}
+Write $\ell(x)=12+\sum_{y\ne x} U(|x-y|)$.
+Put $b=1-d$. The hypothesis gives $b>0.98$ and
+$R=1+1/s<1.26b$. Only the $m$ neighbors with $r<R$ contribute.
+Using $z^p\ge 1+p(z-1)$ at $z=d/(t+d)$ gives
+\[
+ t+\frac dp(z^p-1)\ge t+d(z-1)=\frac{t^2}{t+d}.
+\]
+Since $0\le C\le 1$, $t+d<2$ and $|t|<1$ for these bonds,
+$1+U(r)\ge\min(1,s/2)t^2$.
+This gives $\ell(x)\ge0$ for $m\le12$.
+For $m\ge13$ apply~\eqref{annulus} to those neighbors after
+centering and dividing by $b$. Then $\sum(r-b)\ge0.26b(m-12)$.
+Using $U(r)\ge-1+s(t-d/p)$ on $r<R$ gives
+\[
+ \ell(x)\ge(m-12)(0.26bs-1)-msd(1+1/p)\ge(m-12)\sigma.
+\]
+Thus zero loss everywhere implies a packing with twelve contacts
+at every site. For $V_+$, periodic equality also excludes pairs at
+distance $\sqrt{8/3}$, where the bump is positive. An HCP star
+contains such a pair. The cubic case of Section~\ref{global} now
+gives the conclusion.
+\paragraph{The attractive tail.}
+In a packing with twelve contacts at every site, at most 42 other
+points lie within distance $1.86$ of a given site. Indeed, in the
+layer through it there are 12, in each adjacent layer 12, and in
+each next layer 1 or 3. To check these counts take the site as
+origin and use $[3i+l,3j+l,k]$ from Section~\ref{rigid}. The
+offset $l$ is zero for $k=0$, is $\pm1$ for $|k|=1$, and is
+$0,\pm2$ for $|k|=2$. Count $1\le D\le31$ with
+$-3\le i,j\le3$, which suffices since $a^2+ab+b^2\ge(a^2+b^2)/2$.
+Distance $\sqrt{8/3}$ occurs only for $|k|=2,l=0$, with just one
+point in range in that layer. Thus its presence forces a strict deficit.
+
+\newpage
+For all allowed configurations there exist $R_0,\delta>0$ such that
+43 neighbors within $1.86$ of $x$ imply $\ell(y)\ge\delta$ at some
+site within $R_0$ of $x$. Otherwise translate $x$ to zero and let the
+losses tend uniformly to zero in balls of increasing radius. Uniform
+separation bounds the number of points in each bounded ball, so we
+can take a local limit. More explicitly, list points by increasing
+radius, padding finite lists by infinity, and take a diagonal
+subsequence in the one-point compactification. Finite limits of
+different entries stay distinct. At each bounded site the well
+estimates force exactly twelve neighbors in the well whose distances
+tend to one. Other distances are at least $R$. The limit is therefore
+a packing with twelve contacts everywhere, retaining 43 neighbors
+of the origin in the closed ball, a contradiction.
+
+Set $P_x=\sum_{y\ne x}P(|x-y|)$. Summing over a finite configuration
+or over representatives of a period cell gives
+\[
+ \sum_x(P_x-42)\le M\sum_x\ell(x)
+\]
+for a uniform $M$. Indeed the positive excess at a site is bounded
+by the uniform count within $1.86$ and can be charged to a loss at
+least $\delta$ within $R_0$. Each loss receives at most the uniform
+count in a closed $R_0$-ball, including its center. In the periodic
+case translate each charged site to its representative, translating
+the source with it. Distinct sources remain distinct.
+
+For $\eps\le 1/(M+1)$ the excess in the double sum for $V_-$ is
+$\sum_x[\ell(x)-\eps(P_x-42)]\ge(1-\eps M)\sum_x\ell(x)\ge\eps\sum_x\ell(x)$. Periodic equality forces all
+losses to vanish and then $P_x=42$ everywhere by the layer count.
+Again no HCP star occurs.
+
+Finally the FCC shells at distances $1,\sqrt2,\sqrt3$ contain
+$12,6,24$ points, respectively, by the integer norm formula in
+Section~\ref{global}. The bump misses them all and $P=1$ on them.
+All further shells are outside the range. This gives both claimed
+values. In the primitive cubes $|i|,|j|,|k|\le m$ only a boundary
+of order $m^2$ sites can lose interactions, so the finite energies
+per particle converge as well.\hfill$\square$
+
+\section{What Lean checks}\label{lean}
+The statements are in \code{Ground/Statement.lean}.
+In \code{Ground.Star}, \code{stars\_of\_grid} reduces
+Theorem~\ref{local} to \code{Grid}, the implication of Lemma~\ref{finite}.
+
+\paragraph{Compatibility.}
+Store sets as bits of natural numbers. There are 53 row types
+including the two parts of the split box. The box in row $r$ starting
+at longitude $200j$ uses bit $360r+j$. The extra space accommodates
+shifts in longitude. Five further bits are reserved for the specified
+boxes. For fixed rows and longitude widths the two bounds decrease
+weakly with the circular distance between the integer centers.
+\code{Mono} checks monotonicity of the rounded cosine table, and
+\code{Cuts} verifies the thresholds where the lower bound first
+reaches $1/2$ or less, the upper bound first drops below $1/2$,
+and the lower bound first reaches $c$ or less. Thus two masks per
+row suffice for contact and far possibilities. \code{Rows} and
+\code{RowData} certify their coverage, also for the 31 distinct
+specified boxes used across the windows.
+\paragraph{Seven choices.}
+In each window \code{Window} checks a cover of the candidate boxes
+by 10 to 12 independent sets. Assigning a set to each clique vertex gives seven distinct sets.
+\code{Propagate} checks a binary tree taking or skipping each set.
+For a choice of seven, let $U$ start as their union. If a set $G$
+must be met, put $M=U\cap G$. An empty $M$ ends the branch. Otherwise
+one can replace $U$ by
+\[
+ U\cap\left(M\cup\bigcup_{v\in M}N(v)\right),
+\]
+since one clique vertex is in $M$. One can also split off $B\subset M$,
+applying this rule with $B$ on the branch meeting $B$ and deleting
+$B$ on the other. Neighbor unions need only be upper bounds.
+\newpage
+At a successful leaf, \code{Finish} and \code{Window} check a cover
+of all survivors and the five specified boxes by twelve independent
+sets indexed by a model. Each pair of indices must exclude the wrong
+label. Choosing an index for each point gives an injection, hence a
+bijection. \code{Complete} assembles the 25 proofs in \code{W00}--\code{W24}
+and \code{Check00}--\code{Check24} to give \code{Ground.stars} independently
+of Kepler. With \code{Ground.l12} and propagation this yields
+\code{Ground.layersProved}. We found no earlier formal proof of
+either geometric theorem from these hypotheses.
+
+\paragraph{Ground states.}
+\code{Ground.plusProved}, \code{Ground.explicitProved} and
+\code{Ground.minusProved} verify Theorem~\ref{application} for the
+unperturbed potentials. The last proof takes a pointed limit along a
+free ultrafilter. Goel~\cite{Goel} formalized three-dimensional
+periodic crystallization for other potentials with packing results
+as hypotheses, including the twelve-contact classification.
+Crawford~\cite{Crawford} verified a Coulomb energy theorem for Bravais
+lattices. Here the cell size is arbitrary and all geometric inputs
+are proved in Lean.
+
+\paragraph{Verification.}
+Run \code{lake build} in \code{lean/} of \code{crystals-three-dimensions}.
+Lean and Mathlib are at v4.37.0. Verification relies on the Lean
+kernel and any precompiled imports. The kernel checks the finite
+computations via \code{decide +kernel}. Neither Python nor C++ is
+needed. \code{Audit.lean} checks that the six theorems use only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\begin{thebibliography}{10}
+\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{BS} K. B\"or\"oczky and L. Szab\'o,
+\href{https://people.inf.elte.hu/szabolaszlo/mp.pdf}{12-neighbour packings of unit balls in $\mathbb E^3$},
+\emph{Acta Math. Hungar.} \textbf{146} (2015), 421--448.
+\bibitem{Crawford} C. Crawford,
+\href{https://github.com/ChaseCrawff/bcc-sharp/tree/main/lean}{BCC optimality and sharp stability for two-point periodic Coulomb configurations},
+Lean development (2026).
+\bibitem{Fejes} L. Fejes T\'oth,
+\href{https://real-j.mtak.hu/5455/1/StudScientMath_04.pdf\#page=446}{Remarks on a theorem of R. M. Robinson},
+\emph{Studia Sci. Math. Hungar.} \textbf{4} (1969), 441--445.
+\bibitem{FT} L. Flatley, A. Tarasov, M. Taylor and F. Theil,
+\href{https://doi.org/10.1016/j.cam.2013.03.036}{Packing twelve spherical caps to maximize tangencies},
+\emph{J. Comput. Appl. Math.} \textbf{254} (2013), 220--225.
+\bibitem{Goel} D. Goel, 3D crystallization proved for steep Lennard-Jones potentials, v3 (2026).
+\doi{10.5281/zenodo.25550593}.
+\href{https://github.com/david44hello/paper_3d-steep-lennard-jones-crystallization/blob/v3/lean/RegistryChallenge.lean}{Lean statements}.
+\bibitem{Book} T. C. Hales,
+\href{https://assets.cambridge.org/97805216/17703/excerpt/9780521617703_excerpt.pdf}{\emph{Dense Sphere Packings: A Blueprint for Formal Proofs}},
+Cambridge University Press, 2012.
+\bibitem{survey} T. C. Hales, The strong dodecahedral conjecture and Fejes T\'oth's conjecture
+on sphere packings with kissing number twelve, \arx{1110.0402v2} (2012).
+\bibitem{Hales} T. C. Hales, A proof of Fejes T\'oth's conjecture on sphere packings
+with kissing number twelve, \arx{1209.6043} (2012).
+\bibitem{Lu} L. Lu, Distance-spectral classification of twelve-point kissing shells in three dimensions (2026).
+\doi{10.5281/zenodo.21963604}.
+\bibitem{MT} O. R. Musin and A. S. Tarasov,
+\href{https://arxiv.org/abs/1002.1439}{The strong thirteen spheres problem},
+\emph{Discrete Comput. Geom.} \textbf{48} (2012), 128--141.
+\bibitem{RM} C. A. Robinson Mart\'inez, Selector FCC/FCC quiral en la clase Barlow y entrada rooted al r\'egimen Barlow desde el sticky limit (2026). \doi{10.5281/zenodo.20464920}.
+\bibitem{Sun} X. Sun, A first-order gas--crystal transition for a radial pair potential
+in three dimensions (2026). \doi{10.5281/zenodo.25692425}.
+\bibitem{Zhang} Z. Zhang, \href{https://github.com/lispc/kepler-lean4/tree/4bd3f46f003db3ce6f634c06333988375ddad082}{The Kepler conjecture in Lean 4},
+\code{lispc/kepler-lean4} (2026), revision
+\code{4bd3f46f003db3ce6f634c06333988375ddad082}.
+\end{thebibliography}
+\end{document}

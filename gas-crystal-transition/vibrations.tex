@@ -1,0 +1,506 @@
+\section{Vibrational free energy by integration in the mass}\label{vib}
+
+\subsection{The comparison to be proved}
+Allow any integer $M\ge M_j$ and take period $M\ell Q\Lambda$,
+$\ell=\ell_j$. Consider labeled lifts, a nonempty fixed set
+$K_f$ of $k$ particles, and $n_F=n-k$ free ones. Let $X$ have finite
+entropy in the free coordinates and $Y=\E X$ on the lifts. We use the
+following conditions, which will be enforced by a discrete record.
+Between any two realizations, including the mean, the displacement
+is an $\epsilon$-Lipschitz perturbation in physical distance for every
+choice of periodic images. Here $\epsilon$ is sufficiently small.
+Each free particle has a common complete patch of a fixed large radius
+with star errors $\le\tau$ in the samples and $\le q_*$ at $Y$.
+Write $d_i=\dist(Y_i,K_f)/\ell$. The patches continue in common
+coordinates on balls of radius a small fixed multiple of $d_i$.
+At $d_i\ge A_1s$ include all installed walls rooted at $i$ of scale $s$
+in $\D$; take $A_1$ large enough for their supports with room to spare.
+Let $J_F$ be $J(Y)$ with each cell weighted by its fraction of free
+vertices; $0\le J-J_F\le Ck$. Put
+\[
+ \J=k+\sum_{i\ {\rm free}}(1+d_i)^{-3}.
+\]
+Entropy $\HH$ of a density $p$ means $-\int p\log p$ in the stated
+coordinates. In this section $U_j$ uses all bits zero.
+
+\begin{proposition}\label{compare}
+There is a function $F_j$ satisfying \eqref{Fbound} such that for
+any $\M\subset\D$,
+\begin{align}
+ &\HH(X_F)-\beta\E E(X)+\E U_j(X)
+          -\E\sum_{\D\setminus\M}\psi(s^\alpha C_\nu X/b)\nonumber\\
+ &\quad\le-\beta E(Y)+n_F(F_j-\tfrac32\log\beta)
+ +\frac{\ell F_j'}3(J_F-n_F)
+ +C(D_*+\J+1+\log M+|\M|).\label{comparison}
+\end{align}
+Here and below $D_*=D_*(Y)$ and $F_j,F_j'$ are evaluated at $\ell$.
+On a complete lattice there is a convex energy $K_{0,M}$ and a static
+correction $u_*$ defined below. For any set $P'$ comprising a fixed
+positive fraction of the sites, the integral
+\begin{equation}\label{ideal}
+ Z_{it}=e^{M^3[\beta(\mu-e)+u_*-\frac32\log\beta]}
+     \int e^{-K_{0,M}(v)-M|\avg v{P'}|^2/2}\,dv
+  \quad(\mu\ge e_0).
+\end{equation}
+Then $\log Z_{it}\ge M^3h_j^*-C(1+\log M)$. The estimates hold
+uniformly in $M$ with the installed tests unchanged.
+\end{proposition}
+We prove the complete-lattice assertion and the intrinsic estimates
+first. Section~\ref{frames} passes to the physical displacements. The
+term with $F_j'$ in \eqref{comparison} is essential: a bound by the sum
+of absolute strains would exceed the energy gap for small strains.
+
+\subsection{Local expansion of the smooth correction}
+For a finite Euclidean set add the particles in independent uniform
+random order and sum the increments of $U_j$. Given the rank variable
+$p\in[0,1]$ at a root $x$, the others precede it independently with
+probability $p$. Change their inclusion probabilities to
+$p\chi(|y-x|/t)$, where here $\chi=1$ through $1/2$ and zero from one.
+Integrate the resulting expected insertion over $p$. Denote its difference
+from the expression at $t/2$ by $\phi_t$ for dyadic $t\ge1$, with no
+subtraction at one. These terms telescope. In the list of relative
+coordinates $z=(y-x)$ we have
+\begin{equation}\label{local}
+ \|\partial_z^p\phi_t\|_1\le C\delta t^{-197}\quad(0\le p\le4),\qquad
+ u_*(\ell)=\sum_t\phi_t((\ell v)_{0<|v|\le C_2t,\ v\in\Lambda}).
+\end{equation}
+The norm sums absolute values over all entries. Indeed differentiating
+a probability inserts a presence difference. If a derivative acts also
+on that point's position only the present term survives. After
+differentiation telescope the change in the probabilities one at a time.
+Either a differentiated cutoff is outside $t/4$ or an extra difference
+is there. There are at most six operations including the root. A tree
+therefore has an edge of length at least $t/24$. Sum from the leaves
+towards the root, using the kernel tail on that edge; repeated indices
+only reduce the sums. This proves \eqref{local}, including absolute
+convergence after two spacing derivatives. On a period truncate the
+sum at the largest dyadic $T_*\le cM$ for a sufficiently small constant
+$c$. Dropping more distant particles in the random order and comparing
+the remaining insertion in a common ball by \eqref{ind} costs
+$O(M^{-197})$ per root. Use each complete period's own cutoff.
+This expansion is for $U_j$ with its empty value subtracted; there
+is no comparison of the constants $c_{j,\Gamma}$.
+
+For $d_i\ge A_2t$, use the lattice list of radius $C_2t$ in common
+coordinates, with $A_2\gg C_2$ and $C_2$ large. Elsewhere use all
+particles within $3t$ of the root in $Y$, including fixed roots in the
+construction. The Lipschitz condition prevents omitted particles from
+entering the support. We call the former lists deep and the others
+shallow. Fixed endpoints have zero displacement. Work in displacements
+scaled by $\sqrt\beta$.
+
+For every pair listed in hypothesis D with a free endpoint use the function
+\begin{align}
+ T_z(q)&=\beta[w(z+q/\sqrt\beta)-w(z)-w'(z)\cdot q/\sqrt\beta],\nonumber\\
+ R_z(q)&=\tfrac12 q^Tw''(z)q+
+ \chi_1(|q|/(\epsilon_1\sqrt\beta))
+       [T_z(q)-\tfrac12q^Tw''(z)q],\label{pair}
+\end{align}
+where $\chi_1$ cuts off between one and two. Choose $\epsilon_1$
+small compared to the geometric and core margins, then $\epsilon\ll
+\epsilon_1$. Evaluate the bracket only on the cutoff support.
+For $0\le p,l\le2$,
+\[
+ \|\partial_z^p\partial_q^l R_z\|\le C|q|^{2-l},\qquad
+ \|\partial_q^2 R_z-w''(z)\|\le C\epsilon_1.
+\]
+Indeed $\partial_q^2T_z=w''(z+q/\sqrt\beta)$; integrate from zero for
+the lower derivatives. Each cutoff derivative costs $C/|q|$ where it
+acts. Lipschitz continuity of $w''$ gives the second estimate.
+
+For a correction list use
+\[
+ R_z^t(q)=-\Pi(z,q)\phi_t(z+q/\sqrt\beta)+\phi_t(z)
+                        +\partial_z\phi_t(z)q/\sqrt\beta .
+\]
+Here $q$ is the list of relative displacements, and $\Pi$ is the product
+over all pairs in the list including the root of
+$\chi_1(|q_i-q_h|/(\epsilon_1\sqrt\beta|z_i-z_h|))$, omitting fixed--fixed
+pairs. Every pair with a free endpoint has a uniform core margin. Extend
+the first term by zero off the admissible region. On shallow lists
+differentiate only in displacements with fixed vertices held still:
+if the root moves, the relative displacements of all fixed particles
+are the same, and can be combined into a single variable. Thus even a
+fixed--fixed pair close to the core keeps its distance. By \eqref{local},
+\begin{equation}\label{smoothbound}
+ \|\partial_z^p\partial_q^l R_z^t\|_1
+ \le C(\delta/\beta)t^{-160}|q|_\infty^{2-l},
+ \qquad 0\le p,l\le2 .
+\end{equation}
+Only $p=0$ is needed on shallow lists. Each of at most four derivatives
+has $O(t^6)$ possible cutoff factors, and every $q$ derivative gains
+$\beta^{-1/2}$. Bound the second $q$ derivative first and integrate
+from zero. On deep lists use $z$ derivatives near the ideal offsets
+or at admissible endpoints; a segment with large offset error can be
+estimated at its ends separately. Include all pairs \eqref{pair} as
+half contributions at both roots at $t=1$, with $C$ in place of
+$C\delta/\beta$. Write $w_t=t^{-160}$.
+
+Let $K_0^{\rm sm}$ sum the ideal pair terms and deep corrections on
+intrinsic differences $D^0_{it}v$. Let $K_1^{\rm sm}$ sum the physical
+pair terms and all corrections with offsets at $Y$ on physical
+differences $D^1_{it}v$. A complete period uses the former with all
+lists deep. For each type of list used,
+\begin{equation}\label{point}
+ |D^b_{it}v|_\infty^2\le C\sum_{\rm local}|D^b_ev|^2,\qquad
+ \sum_i |D^b_{it}v|_\infty^2\le Ct^3 M_b(v),\qquad
+ |v_i|^2\le C M_b(v)\quad(k>0).
+\end{equation}
+The local radius is $Ct$. To compare two vertices in a common patch
+double boxes about each to their separation, and compare the last
+averages on a containing box. A change of average at length $l$ is at
+most $Cl^{-1/2}$ times the local gradient norm by Poincar\'e. The sum
+of these factors is bounded in dimension three. For shallow physical
+lists interpolate on the actual cells having a free vertex and extend
+by zero. The boundary trace vanishes. Unit-ball averages can be compared
+to vertex values by the fixed simplex shape bounds and Poincar\'e
+(use first an incident simplex). This works across holes. For an
+intrinsic field interpolate its norm in physical space: its edge
+differences are bounded by the intrinsic ones. Comparing with a nearest
+fixed vertex gives the point bound; at a fixed vertex outside the cell
+union use a small zero ball, available by the full patch about every
+free vertex. Only boundedly many periodic copies are needed. Overlap
+gives the middle inequality.
+
+It follows from \eqref{korn}, \eqref{smoothbound} and \eqref{point}, using the short paths for
+more distant pairs, that
+\begin{equation}\label{strong}
+ cM_b\preceq (K_b^{\rm sm})''\preceq CM_b .
+\end{equation}
+Indeed the Hessian error is $\le C(\epsilon_1+\delta/\beta)M_b$;
+the same holds upon deleting long correction lists. On the true
+samples all cutoffs are one by the displacement condition. On a complete
+lattice small physical edge errors suffice: shortest paths bound the
+relative change of any separation, including across period cuts. Thus
+all pairs are accounted for. For each offset $p$,
+$\sum_i(v_{i+p}-v_i)=0$, so all Taylor terms linear in displacements
+sum to zero, including those of the corrections. Consequently on such
+samples, when gates are one and exits zero, the log weight of the
+all-zero labeled crystal including the Jacobian agrees up to $O(M^{-10})$
+with the exponent in \eqref{ideal} without the pin. Here
+\[
+ L_\nu=s^\alpha C_\nu/(b\sqrt\beta),\qquad
+ K_0=K_0^{\rm sm}+\sum_{\nu\in\D}\psi(L_\nu v)
+\]
+in common intrinsic coordinates, and $K_{0,M}$ includes all installed
+walls. The agreement uses \eqref{local} for the finite-volume error.
+
+\subsection{Centered measures and singular walls}
+For $m>0$ put
+\[
+ Z(m)=\inf_h\int\exp[-K_0(v)-m^2|v|^2/2+h\cdot v]\,dv .
+\]
+Here $h$ denotes a linear tilt. It gives mean zero at each site at the
+minimum. With fixed particles take $m=0$ as well. On a complete
+period of integer side $L$ the minimum is at zero by translation of
+indices and integration of the constant mode; denote the integral by
+$Z_L(m)$. In comparing complete periods keep the installed scales and
+Euclidean rule fixed, with $L\ge M$. We shall show that
+\begin{equation}\label{massresult}
+ \begin{gathered}
+ f_L=L^{-3}\log Z_L(L^{-3/2}),\qquad f=\lim_{L\to\infty}f_L,\\
+ |f_M-f|\le C(1+\log M)M^{-3},\qquad
+ |\log Z(0)-n_F f|\le C(\J+1+\log M).
+ \end{gathered}
+\end{equation}
+
+The reason for integrating in $m$ is that the derivative of the log
+integral is the trace of a covariance times $-m$. We can compare this
+trace in a box even when the two fields live on different spaces
+outside it. A box of side $r$ needs an estimate up to mass of order
+$1/r$, followed by decay above that scale. At the lower end, a
+constant shift on all $L^3$ sites has variance $1/(m^2 L^3)$ per
+coordinate. Stopping at $m=L^{-3/2}$ keeps that variance bounded
+while making the residual mass contribution of the other modes
+bounded in total.
+
+Initially extend each wall radially by its quadratic Taylor polynomial
+at $1-\epsilon'$ with $0<\epsilon'<1/8$. The extensions are convex
+$C^2$ with bounded Hessian, increasing to $\psi$ as $\epsilon'\downarrow0$
+by monotonicity of the radial second derivative. The log integral is
+strictly convex in the tilt by positivity of covariance. Integration
+on a small ball about zero gives coercivity uniformly in $\epsilon'$
+in fixed dimension. Gaussian domination from \eqref{strong} then gives
+convergence of minimizers and integrals. The estimates below are uniform
+in the extension.
+
+For density proportional to $e^{-H}$ with positive Hessian the
+Brascamp--Lieb inequality \cite[Theorem 4.1]{BL} gives
+$\Var f\le\E[\nabla f^T(H'')^{-1}\nabla f]$.
+Applied under further linear tilts and integrated twice this gives
+sub-Gaussian tails for centered linear forms with covariance proxy
+$C(M_0+m^2 I)^{-1}$. By \eqref{fit} and the row square sum
+$Cs^{-3+2\alpha}/\beta$ for $L_\nu$,
+\begin{equation}\label{walltail}
+ \PP(|L_\nu v|\ge a')\le C_{a'}e^{-c_{a'}\beta s^{3/4}(1+m^2)}
+ \qquad(a'>0).
+\end{equation}
+For every fixed $p$ the $L^p$ norm of the maximum list difference is
+at most $C_p(1+t)^2/(1+m)$ by \eqref{point} and the union bound.
+
+For $x=L_\nu v$ its marginal density $p$ on its range and
+$p(x)e^{\psi(x)}$ are log concave, by integration of a log concave
+function with and without this wall (Pr\'ekopa's theorem
+\cite[Theorem 6]{Prekopa}). In dimension $d'\le3$,
+$p(0)\ge e^{-d'}\sup p$: set $V_0=-\log(p/\sup p)$, dilate about
+a minimum to get $\int e^{-\lambda V_0}\ge\lambda^{-d'}\int e^{-V_0}$
+for $\lambda\ge1$, then differentiate at one and apply Jensen at the
+mean. Since $\psi(x/2)\le\psi(x)/4$ by monotone radial curvature,
+the midpoint bound on $pe^\psi$ gives
+$p(x)\le e^{d'}p(x/2)e^{-\psi(x)/2}$. In particular
+\begin{equation}\label{wallmom}
+ \E\one_{\{|x|\ge a'\}}e^{\psi(x)/4}
+ \le C_{a'}e^{-c_{a'}\beta s^{3/4}(1+m^2)} .
+\end{equation}
+This holds also for the extensions. All fixed moments of the force
+$F_\nu=\nabla\psi(x)$ and Hessian have this bound with adjusted
+constants. So do a radial nondecreasing upper bound $h_\nu$ of the
+Hessian norm and its first derivative: use $C(1+\psi)^p$ for large
+fixed $p$ times an ascending step from $1/3$ to $1/2$. On the quadratic
+part the values at the join bound the extended curvature; its slope
+thereafter is bounded by a polynomial in $1+\psi$ by convexity and
+the quadratic formula. Write $\epsilon_s=e^{-c\beta s^{3/4}(1+m^2)}$,
+decreasing $c$ as necessary.
+
+For the intrinsic list forces $\Psi_{it}=\partial_q R_z^t(D^0_{it}v)$
+(including the pair convention), and deterministic coefficients,
+\begin{equation}\label{forcevar}
+ \Var\sum a_{it}\cdot\Psi_{it}\le C\sum t^{-140}|a_{it}|_\infty^2,\qquad
+ \Var\sum a_\nu\cdot F_\nu\le C\sum\epsilon_s |a_\nu|^2 .
+\end{equation}
+Indeed \eqref{fit}, \eqref{point} and overlap imply
+$\sum t^{-8}|D^0_{it}z|_\infty^2+\sum s^{-10}|L_\nu z|^2\le CM_0(z)$.
+Differentiate in direction $z$, use weighted Cauchy--Schwarz with these
+weights, and apply \eqref{smoothbound}, \eqref{wallmom} and the variance
+inequality. The polynomial factors on the walls are absorbed by
+decreasing $c$.
+
+\subsection{A coupling in a common box}\label{coupling}
+Group sites of depth in $[r,2r)$ for dyadic $r$ in physical boxes of
+side $c'r$ with $c'$ small. Each occupied group lies well inside a
+common lattice box of side comparable to $r$. Several fixed enlargements
+fit, and all deep lists and walls at these roots fit in the interior
+by the choice of $A_1,A_2$. The enlargements have bounded overlap and
+contain at least $cr^3$ sites of comparable depth. Thus there are
+$O(\J)$ groups and $\sum_{\rm groups}r^3\le CM^3$. Bounded depths
+give $O(k)$ singletons. For summing traces use a partition of unity
+$\omega$ on slightly enlarged groups with edge differences $C/r$:
+take cutoffs one on the boxes, decreasing linearly over a small fraction
+of their size, then divide by their sum, including singleton cutoffs.
+Between two complete periods use boundedly many groups of size
+$r\asymp M$ on the smaller one.
+
+Compare two centered fields $U,V$ at the same mass in one enlarged
+box, identifying their intrinsic charts. Use there the same Brownian
+motions and elsewhere independent motions for the equations
+\[
+ dv=-(\nabla K_0(v)+m^2v-h)\,dt+\sqrt2\,dB_t .
+\]
+For the extensions the drifts are globally Lipschitz. Integration by
+parts gives the invariant marginals. Starting with these marginals,
+time averages of joint laws are tight and any limit is stationary by
+the Feller property and translation of the time interval. The coupling
+can be chosen separately for each group. Set $W'=U-V$ and on a box $S$
+of side comparable to $r$ write
+\[
+ F=\E\sum_S|W'|^2,\qquad F_c=\E\sum_S|W'-\avg{W'}S|^2,\qquad
+ G=\E\sum_{e\subset S}|\nabla_e W'|^2 .
+\]
+Here $G$ denotes a local gradient sum. In a fixed interior box we claim
+\begin{align}
+ G+r^{-2}F_c&\le C,\qquad F\le C(r^2+r^3m^{-2}M^{-3}),\label{couple}\\
+ G+m^2 F&\le C(x^{-8}+r^{-16}x^{-4})\qquad(x=mr\ge1).\label{couplelarge}
+\end{align}
+
+First, by Poincar\'e on $S$ the variance of a subbox average relative
+to that on $S$ is $\le Cr^2/|P|$ for subbox $P$, using the covariance
+proxy in dual form. For a parent and child of size $l$ it is $C/l$.
+An absolute average on size $r$ has variance at most
+$C(r^{-1}+m^{-2}M^{-3})$, also with weights bounded by $C/r^3$ of
+bounded total absolute mass. On a complete period of side $L$ its
+orthonormal Fourier coefficients are bounded by $CL^{-3/2}$.
+The symbol of $M_0$ is comparable to $|p|^2/L^2$ for centered integer
+frequencies $p$ by the basis steps. Up to $L/r$ sum
+$CL^{-1}\sum_{0<|p|\le L/r}|p|^{-2}\le C/r$; above that use Parseval
+and the squared weight norm $O(r^{-3})$. Keep the zero mode separately.
+For fixed vertices interpolate the norm of the test vector as in
+\eqref{point}. Its gradient and squared $L^2$ norms are controlled by
+$CM_0$ and $C\sum|v_i|^2$, respectively (for the gradient use its
+squared norm). Each vertex value of the norm is bounded by a constant
+times its average on an incident simplex. This gives a dominating
+integral with density $\le C/r^3$ of bounded mass, to which the same
+continuous Fourier estimate applies.
+
+\paragraph{Energy estimate with a cutoff.}
+For concentric boxes $S'\subset S$ with gap $c\sqrt r\le l\le c'r$,
+write $F_\bullet=F_c$ or, when $x\ge1$, $F$. We prove for $0<\xi\le1$
+\begin{equation}\label{cacc}
+ G(S')+m^2F_\bullet(S')\le
+ C(1+\xi^{-3})l^{-2}F_\bullet(S)+\xi G(S)+Cr^{-20}(1+m)^{-4}.
+\end{equation}
+Take $\zeta'$ one on $S'$, supported at distance $cl$ from the boundary
+of $S$, with edge differences $\le C/l$. Set $Z=W'-z$, with $z$ the
+$(\zeta')^2$-weighted mean in the centered case and zero otherwise.
+Then $\E\sum_S|Z|^2\le C F_\bullet(S)$. Differentiate half the weighted
+squared norm in stationarity. Common noise cancels, differentiation of
+the mean pairs with zero, and the deterministic tilts pair with mean-zero
+variables. Thus
+\[
+ m^2\E\|\zeta' Z\|_2^2+
+ \E\langle(\zeta')^2 Z,\nabla K_U(U)-\nabla K_V(V)\rangle=0 .
+\]
+For $t<c''l$ the smooth lists meeting the support agree. Here and
+for walls we choose $c''$ sufficiently small relative to all depth
+thresholds and chart margins. A wall absent from the installed scales
+is absent on both sides. Integrate
+their Hessian $H$ along the segment; constants are killed. Replacing
+$((\zeta')^2 Z,H Z)$ by $(\zeta'Z,H\zeta'Z)$ costs at most
+$Cl^{-2}\sum_S|Z|^2$: symmetrization gives
+$(\zeta'_i-\zeta'_h)^2/2$ multiplying each off-diagonal term, and
+\eqref{smoothbound} pays for $Ct^3$ overlaps and the squared diameter.
+Extend by zero and use \eqref{strong} for short lists, retaining the
+entire pair list. At any site the longer lists and walls have total
+force norm in $L^2$ at most $Cl^{-60}/(1+m)$ by \eqref{smoothbound},
+\eqref{wallmom} and at most $Ct^3$ or $Cs^3$ incident roots per scale.
+Young's inequality with a small multiple of $l^{-2}+m^2$ leaves a
+remainder bounded by $Cr^3 l^{-120}(1+m)^{-2}/(l^{-2}+m^2)$,
+sufficient for \eqref{cacc}.
+
+For a short wall write $H\ge0$ for its mean Hessian on the segment.
+Its norm is bounded by the two endpoint majorants. Put
+$a'=\max_{\supp L_\nu}\zeta'$. Extract $a'^2 L_\nu Z$ from
+$L_\nu((\zeta')^2 Z)$ and complete the square in the $H$ seminorm.
+The loss for $a'>0$ is at most
+\[
+ C\|H\|(a')^{-2}|L_\nu(((\zeta')^2-a'^2)Z)|^2
+ \le Cl^{-2}\|H\|s^{10}\sum_{\supp L_\nu}|Z_i|^2
+\]
+and is zero otherwise. To control this random coefficient let
+$H_i=\sum_{\nu\ni i}s^{10}h_\nu(L_\nu v)$. For a rectangle $P$ and
+$p=1,2,4,\ldots$,
+\begin{equation}\label{randomH}
+ \left\|\sum_{i\in P}(H_i^2-\E H_i^2)\right\|_{2p}
+ \le C_p |P|^{1/2}.
+\end{equation}
+Indeed the squared dual gradient norm of the sum $T'$ on the left,
+relative to $M_0+m^2I$, is at most
+$C\sum_{i\in P}H_i^2\sum_{\nu\ni i}s^{40}|h_\nu'|^2$.
+This follows by collecting each $L_\nu z$, applying the deterministic
+bound before \eqref{forcevar} and counting $Cs^3$ vertices per wall.
+Its $L^p$ norm is at most $C_p|P|$ by \eqref{wallmom}. Apply the variance
+inequality to $(T')^p$ and H\"older to get
+$\|T'\|_{2p}^{2p}\le\|T'\|_p^{2p}+C_p|P|\|T'\|_{2p}^{2p-2}$;
+start with the variance estimate at $p=1$.
+
+Partition $S$ into rectangles of side comparable to $l$. Except with
+probability $C_p r^{3-3p/2}$ both fields have bounded averages of
+$H_i^2$ on all rectangles, by \eqref{randomH}. On each, with counting
+norms, interpolation between $2$ and $6$ and the three-dimensional
+Sobolev inequality after affine interpolation give
+\[
+ \|Z\|_4^2\le Cl^{-3/2}\|Z\|_2^2+C\|Z\|_2^{1/2}\|\nabla Z\|_2^{3/2}.
+\]
+Multiply by $Cl^{-2}\|H_i\|_2\le Cl^{-1/2}$ and use Young to obtain
+the first two terms of \eqref{cacc}. On the exceptional set
+$\|Z_i\|_8\le Cr$ by paths of edges or $1/m\le r$, and
+$\|H_i\|_4\le C(1+m)^{-4}$. H\"older with, for example, $p=64$ gives
+the stated remainder. This proves \eqref{cacc}.
+
+\paragraph{Iteration.}
+Take successively larger boxes $S_j$ with gaps $l_j\asymp r2^{-j}$
+down to $\sqrt r$, using a local index $j$. Splitting into rectangles
+of side $\gamma l_j$, the relative average estimate and Poincar\'e give
+$F_c(S_j)\le C_\gamma r^2 8^j+C\gamma^2 l_j^2 G(S_j)$.
+For $B_j'=F_c(S_j)+\gamma^2l_j^2G(S_j)$, use \eqref{cacc}, taking
+first $\xi$ and then $\gamma$ small. The coefficients of the next
+gradient and variance are bounded by $C\xi$ and
+$C\gamma^2(1+\xi^{-3})$, respectively, in these units. Thus
+$B_j'\le C_\gamma r^2 8^j+2^{-12}B_{j+1}'$.
+The crude $Cr^5$ bound at the last level follows by edge variances
+and Poincar\'e. After $\frac12\log_2 r+O(1)$ levels $B_0'\le Cr^2$.
+Adding the absolute mean proves \eqref{couple}. For $x\ge1$ this
+starts the absolute iteration at $G+m^2F\le C(1+x^2)$.
+Use 24 fixed proportional gaps with $\xi=x^{-1/2}$ in \eqref{cacc};
+the factor is at most $Cx^{-1/2}$. This gives \eqref{couplelarge},
+keeping $r^{-20}(1+m)^{-4}\le r^{-16}x^{-4}$ even for $m>1$.
+Bounded sizes can instead be compared site by site below.
+
+\subsection{Trace integration and the spacing derivative}
+For one group the difference of weighted traces is
+$\E\langle U+V,\omega W'\rangle$. On an interior box of dyadic side
+comparable to $r$ first remove the mean of $W'$ before multiplying by
+$\omega$. The removed part costs $C(r^2+r^3m^{-2}M^{-3})$ by the
+weighted mean bounds. Decompose in orthogonal layers of child averages
+minus parent averages, and the constant vector. The constant part left
+has the same bound by Cauchy and $F_c$. At side $l$ the first vector
+has expected squared norm at most $Cr^3/l$, the second at most
+$Cl^2(G+r^{-2}F_c)$ by Poincar\'e and the edge bound for $\omega$.
+Their geometric sum of products of norms is at most $Cr^2$.
+For $x\ge1$ use $\omega W'$ directly. The constant contribution is
+$\le Cr\sqrt F$, and the layers cost $Cr^2\sqrt{G+r^{-2}F}$.
+For $m>1$ use point variances instead. We obtain
+\[
+ |\text{trace difference}|\le C
+ \begin{cases}
+ r^2+r^3m^{-2}M^{-3}, &x<1,\\
+ r^2(x^{-4}+r^{-8}x^{-2}),&1\le x\le r,\\
+ r^{3/2}m^{-2}(x^{-4}+r^{-8}x^{-2}),&x>r .
+ \end{cases}
+\]
+Integrate against $m\,dm$ from $M^{-3/2}$ to infinity. The first line
+costs $C(1+r^3M^{-3}\log M)$, the second costs
+$C\int_1^r(x^{-3}+r^{-8}x^{-1})\,dx$, and the last costs at most
+$C r^{3/2}(r^{-4}+r^{-10})$. Thus the zero mode contributes only
+one $O(\log M)$ after summing all group volumes. For bounded-depth
+singletons use bounded point variance up to $m=1$. For $m>1$ synchronize
+that site's noise. Each marginal force has $L^2$ norm $\le C/m$;
+stationarity of the squared difference and centering give
+$m^2\|W'_i\|_2\le C/m$, hence trace difference $O(m^{-4})$.
+
+The derivative of $\log Z(m)$ is $-m\E\sum |v_i|^2$; the optimal
+tilt differentiates by the invertible covariance, and its derivative
+pairs with zero. At infinite mass both integrals have the same Gaussian
+asymptotic per site, by quadratic upper and lower bounds at fixed
+extension (for the lower integral minimize the quadratic comparison
+over tilts). Compare $L\ge M$ to $M$ using translation invariance of
+the larger period and weighting its per-site trace by $M^3$. On the
+larger period the further interval $[L^{-3/2},M^{-3/2}]$ costs
+$O(M^{-3})$ per site since the point variance including the constant
+mode is bounded. With fixed vertices the interval $[0,M^{-3/2}]$
+costs $O(1)$ in total by \eqref{point}. Remove the extensions and
+let $L\to\infty$ to obtain \eqref{massresult}. In a complete period
+write $v=a'+v'$ with $\avg{v'}{\rm all}=0$. The constant coordinate
+has Jacobian $M^{9/2}$ in $da'$. Changing the mass $M^{-3/2}$ to the
+pin $M|\avg v{P'}|^2/2$ reduces its integral by $M^{-3/2}$ and removes
+the mass on $v'$. This proves \eqref{ideal} for $F_j=u_*+f$.
+
+For boundedness of $f_L$, first omit walls. Restricting all variables
+to a fixed small box gives a lower bound per site by \eqref{strong}.
+The upper Gaussian determinant is bounded per site, since the nonzero
+frequencies satisfy $\sum_{p\ne0}\log_+(L/|p|)=O(L^3)$ by dyadic
+summation and the zero mode costs $O(\log L)$. Introduce any new
+walls as $\psi(\lambda' L_\nu v)$ for $0<\lambda'\le1$. In
+\eqref{walltail}--\eqref{wallmom} the exponent gains $(\lambda')^{-2}$.
+Thus the absolute derivative per site is bounded by
+$C(\lambda')^{-1}\sum_{s\ {\rm new}} e^{-c\beta s^{3/4}/(\lambda')^2}$.
+Integrating bounds both the full cost and its tail.
+
+Only ideal offsets depend on $\ell$ in the fluctuating energy. Their
+derivatives are $O(t)$. By \eqref{smoothbound} and the list moments
+the first two energy derivatives have bounded expectations per site.
+The differential of the first derivative in direction $z$ is bounded by
+\[
+ C\Big(\sum_{it}w_t t^2|D^0_{it}v|_\infty^2\Big)^{1/2}
+  \Big(\sum_{it}w_t |D^0_{it}z|_\infty^2\Big)^{1/2}.
+\]
+By \eqref{point} and the variance inequality its variance is $O(L^3)$.
+Hence the log integrals per site are uniformly $C^{1,1}$, also after
+removing extensions. Uniform convergence then gives $C^1$ convergence
+by difference quotients, one-sided at endpoints. On interpolating two
+corrections, a derivative in the interpolation parameter carries the
+factor $\max_{p\le6}N_p(\Delta U)$ in \eqref{local} and
+\eqref{smoothbound}; the mixed derivative uses the same bounds and
+Cauchy--Schwarz for the two energy derivatives' covariance. For new
+walls bound the derivative difference by a difference quotient of step
+the square root of the uniform function bound. Together with the
+static term in \eqref{local} this proves \eqref{Fbound}.

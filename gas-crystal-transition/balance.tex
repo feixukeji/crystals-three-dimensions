@@ -1,0 +1,150 @@
+\section{Locating coexistence}\label{balance}
+
+\subsection{A nested choice of chemical potentials}
+For fixed $\beta,\mu$ let $F_\infty,\ell_\infty,h_\infty^*$ denote
+the limits given by \eqref{Fbound} and \eqref{bulkdrift}. We first
+find a parameter for which both channels remain enabled at every
+step. The switches are discrete, so we specify where continuity is
+used.
+
+\begin{lemma}\label{continuous}
+On any closed subinterval of $[e_0,K]$ where steps $0,\ldots,j-1$
+all use both channels, $h_j^*$ is continuous in $\mu$.
+\end{lemma}
+\begin{proof}
+Induct on the input. For a fixed period the initial correction is
+zero. Given continuity of the correction at fixed separated
+configurations, the uniform derivative bounds give continuity on
+compact subsets of each open sector, jointly with positions. By
+\eqref{ind} and insertion the Euclidean limit is locally uniform,
+and compactness through order six gives the corresponding derivative
+continuity: every convergent subsequence has the derivatives of the
+same value limit.
+
+The series in \eqref{local} has a uniform tail. In each fixed
+complete period the cutoffs in \eqref{pair} and \eqref{smoothbound}
+keep a separation margin wherever the perturbed lists are used.
+Thus the smooth energy is continuous in $\ell,\mu$; the linear walls
+are fixed. Positive mass and \eqref{strong} give Gaussian domination.
+Consequently \eqref{massresult} gives continuity of $F_j$, and
+the uniform $C^{1,1}$ estimate gives continuity of $F_j'$ by
+difference quotients. Strict monotonicity in \eqref{pressure} now
+gives continuity of the root, of $h_j^*$ and of the new gates.
+
+To advance the induction restrict to an interval where step $j$
+also uses both channels. The integrals \eqref{conditional} and
+the coefficients in \eqref{flow} are continuous by dominated
+convergence: integrate on fixed large balls with finitely many
+sectors, using the zero extensions at lost placements, the empty
+band at the cut and the denominator cutoff. Core equalities for
+new points have measure zero. On a fixed torus the value and time
+derivative bounds and \eqref{evolve} give subsequential compactness
+in time and on compact subsets of the open sectors. Along any
+convergent parameter sequence a limit solves the same integral
+equation by dominated convergence. On a bounded range of values
+the exponential is Lipschitz, so the supremum norm integral
+inequality in fixed volume gives uniqueness. The entire sequence
+therefore converges, also after \eqref{subtract}.
+\end{proof}
+
+At $e_0$ we have $h_0^*=-\frac32\log\beta+O(1)$; at $K$ we have
+$h_0^*\ge c\beta$ since $\ell^\circ<\ell_{\rm e}$ and $g'<0$.
+Starting from the left, take the first point where $h_0^*=b_0^p$
+and the last point before it where $h_0^*=-b_0^p$. On the closed
+interval $I_0$ between these two points both channels are enabled.
+Given $I_i$ with endpoint values $-b_i^p,b_i^p$ for $h_i^*$,
+Lemma~\ref{continuous} applies to $h_{i+1}^*$ there. Its endpoint
+values are below $-b_{i+1}^p$ and above $b_{i+1}^p$, respectively,
+since the drift is less than $b_i^p/4$ and $B_0^{-3}<1/2$.
+Repeat to obtain $I_{i+1}\subset I_i$. Choose
+$\mu_c\in\bigcap_i I_i$. For now call any such point balanced.
+More generally, both channels stay enabled exactly when $h_\infty^*=0$,
+by persistence of a closed channel and $b_i^p\downarrow0$. In this
+case
+\begin{equation}\label{balanceerror}
+ |P_j^*|\le C M_j^3 e^{-d_2\beta(j+1)}\longrightarrow0 .
+\end{equation}
+This compares the two bulk terms; the actual log weights may still
+differ by order $\log M_j$.
+
+\subsection{Pressure and density}
+Let $\Xi_s$ be the free grand partition function in a cube of side $s$.
+Packing and the bound on negative interactions give
+$0\le\log\Xi_s\le C_{\beta,\mu}s^3$. By placing independent cubes
+of side $s$ with empty gaps of width three in a large cube,
+\[
+ \liminf_{t\to\infty}t^{-3}\log\Xi_t\ge(s+3)^{-3}\log\Xi_s .
+\]
+Taking $s$ along a limsup sequence gives existence of $\beta p$.
+The same limit holds in growing parallelepipeds of a fixed shape:
+fill them with separated cubes for the lower bound and pack their
+translates into large cubes for the upper bound, dilating the
+translation lattice by $1+O(1/s)$ to leave gaps. The lower bound
+also works with a width-three empty boundary layer. For periodic
+or arbitrary separated exterior conditions the upper bound changes
+by at most $C\beta s^2$ in the logarithm, since all negative terms
+across the boundary involve only boundedly many neighbors of each
+particle in that layer. This proves convergence uniformly in the
+exterior. The pressure is finite, nondecreasing and convex in $\mu$.
+
+For every Gibbs state, each accumulation point of the expected
+number per volume in growing cubes belongs to $\partial_\mu p$.
+Indeed for each exterior $\xi$,
+\[
+ T\log\Xi_s^\xi(\mu')\ge T\log\Xi_s^\xi(\mu)
+       +(\mu'-\mu)\E_{\gamma_s^\xi(\mu)}N_s .
+\]
+Average over the exterior at $\mu$, divide by volume and pass to
+the limit. For periodic states the density is the mean over a cell.
+
+On $\Gamma=M_j\ell_j\Lambda$ stop just before step $j$.
+Mass preservation and \eqref{total}--\eqref{solidlgt} give
+\[
+ \log\Xi_\Gamma=A c_{j,\Gamma}+(P_j^*)_+
+                         +O(1+\log M_j+\log\beta).
+\]
+Below $e_0$ only the empty atom is needed for the lower bound.
+By \eqref{subtract} and the increment estimates this yields
+\begin{equation}\label{presslimit}
+ 0\le\beta p-r_{\rm s}(\ell_\infty)(h_\infty^*)_+
+       \le Ce^{-c\beta}.
+\end{equation}
+This deduction requires no separate limit for the additive constant
+at each step.
+
+\subsection{The first thermal correction}
+At any zero of $h_\infty^*$, \eqref{bulk} implies
+$\beta g(\ell_\infty)=-\ell_\infty F_\infty'(\ell_\infty)/3=O(1)$,
+so $\ell_\infty=\ell_{\rm e}+O(T)$. Since $e'(\ell_{\rm e})=0$,
+\begin{equation}\label{balanceexpansion}
+ \mu=e_0+\tfrac32 T\log\beta-T F_\infty(\ell_{\rm e})+O(T^2).
+\end{equation}
+Let $f_\beta^0$ be the complete lattice value $f$ with the correction
+and all walls omitted. Interpolating the correction from zero, using
+\eqref{ind} and \eqref{local}, and integrating the wall bound at
+the end of Section~\ref{vib} starting at scale one gives
+$\|F_\infty-f_\beta^0\|_\infty\le Ce^{-c\beta}$.
+
+With only the finite pair lists left, the common-box estimates give
+the error $C(1+\log L)/L^3$ in \eqref{massresult} for every sufficiently
+large integer $L$, uniformly in $\beta$: the minimum size now depends
+only on the fixed pair range. First fix $L$ and mass $L^{-3/2}$.
+The remainder \eqref{pair} converges to its quadratic part, and
+\eqref{strong} with the mass gives an integrable majorant. The
+limiting Gaussian precision matrix has symbol
+$H_{\ell_{\rm e}}(k)+L^{-3}I_3$; the half in the oriented pair
+sum cancels the two in $|e^{ik\cdot p}-1|^2$. Thus its log integral
+per site is
+\[
+ \tfrac32\log(2\pi)-\frac1{2L^3}
+   \sum_{k\in (2\pi/L)\Lambda^*/(2\pi\Lambda^*)}
+                \log\det(H_{\ell_{\rm e}}(k)+L^{-3}I_3).
+\]
+By \eqref{korn} applied to Fourier modes and continuity, the three
+eigenvalues of $H_\ell$ are comparable to squared distance to
+$2\pi\Lambda^*$, uniformly on $I$. The zero frequency costs
+$O(L^{-3}\log L)$ and the nonzero frequencies within radius $u<1/2$
+cost at most $Cu^3(1+|\log u|)$ by dyadic shells. On the rest use
+ordinary Riemann sums. Sending $L$ to infinity gives
+$F_\infty(\ell_{\rm e})\to-\vartheta$. This proves \eqref{expansion}
+at every balanced point.

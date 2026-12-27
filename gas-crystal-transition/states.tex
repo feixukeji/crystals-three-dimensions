@@ -1,0 +1,267 @@
+\section{Orientations, phases and densities}\label{states}
+
+\subsection{Translation-ergodic states}
+We use the space of locally finite point sets with separation at
+least $\eta$, with the vague topology. It is compact and metrizable
+by the uniform local counting bounds, and rigid motions act
+continuously. We recall the decomposition argument to specify which
+conditional states enter the proof.
+
+For a stationary probability, averages of a function over translations
+in expanding cubes converge in $L^2$ for every $L^2$ function to its
+conditional expectation on the invariant sigma field. Indeed the
+orthogonal complement of the invariant functions is the closed span
+of differences $F-F\circ\tau_y$, whose averages tend to zero by the
+boundary-to-volume ratio. Condition the point law on this sigma field.
+The conditional probabilities are stationary almost surely: first
+test a countable dense family of continuous local functions and a
+countable dense group of translations, then use continuity. For each
+such function the conditional mean square error of the cube average
+from its conditional mean tends to zero in expectation. Along a
+common subsequence it tends to zero almost surely for the countable
+family. Applying the same projection argument in each conditional
+probability proves ergodicity by density. Conversely, in any mixture
+of ergodic laws the cube averages converge in probability to the
+corresponding component expectations by bounded convergence. Their
+joint distribution on the countable family determines the mixing
+measure, proving uniqueness.
+
+For a stationary Gibbs state these components are Gibbs states.
+An invariant event can be realized modulo null sets outside any given
+box: approximate it in $L^1$ by local events and translate each
+approximation beyond the box without changing the error. Hence the
+Gibbs identity for the box can be multiplied by the indicator of
+any invariant event before integration. Condition and use countably
+many rational boxes and a countable determining family of tests.
+The identities extend by a monotone class argument and consistency
+of \eqref{DLR} inside larger boxes.
+
+For ergodic input the terminal law is ergodic as well. Attach to each
+initial particle an independent sequence of uniforms, and use the
+independent marked Poisson processes of Section~\ref{terminal},
+including fresh sequences on proposals for newly created points.
+Given the initial configuration, two local functions of this enlarged
+system in disjoint spatial regions have independent randomness.
+The covariance of far translates therefore equals the covariance of
+their conditional means. Averaging over translations gives zero in
+the limit by input ergodicity. Local approximation in $L^2$ gives
+ergodicity of the enlarged system, hence of its equivariant factor
+$Y_\infty$. In particular one of the alternatives in \eqref{branches}
+has probability one.
+
+\paragraph{The two representatives.}
+The gas obtained from empty input in Section~\ref{limit} is mixing
+under all translations, also at coexistence. To see this, apply the
+two truncations following \eqref{propagate} to two bounded continuous
+local tests with windows more than $4D$ apart. The error in replacing
+the joint expectation by that from the separate balls is bounded by
+\[
+ C_{\rm win}\Big(\sum_{i\ge n}\varepsilon_i+D^{-6}\Big)
+                  +C_{n,{\rm win}} D^{-197}
+\]
+for tests of norm at most one. The two truncated inputs are
+deterministically empty, so the expectations factor. The single
+windows have the same approximation bounds. Take the period limit
+first, then let the separation tend to infinity, $D\to\infty$ and
+$n\to\infty$ in that order. The limiting single-ball kernels with
+empty input commute with rotations by the Euclidean convergence in
+Section~\ref{seven} and the finite-proposal argument of
+Section~\ref{mixing}. Thus the unaveraged gas limit is already
+rotation invariant; averaging it in Section~\ref{limit} gives the
+same $P_g$. Density of continuous local tests extends mixing to
+$L^2$.
+
+The crystal $P_\beta$ is invariant under every $g\in G$, including
+inversion. In \eqref{trial} make the change
+$v_p\mapsto g v_{g^{-1}p}$. The complete lists, walls with their
+full orbits, mass and maximum-displacement condition are preserved.
+The period is preserved as well. For proper physical rotations the
+assignments in \eqref{forward} are carried along with the particles;
+for inversion use also the label inversion of Section~\ref{selectors},
+which preserves the diagonals and the paired rectangle tests.
+The radial local approximation and uniqueness in \eqref{flow}
+preserve these symmetries through restoration and passage to the
+limit. Thus \eqref{phases} depends on $Q$ only through $QG^+$.
+An improper orthogonal image is the same image as that under the
+proper rotation obtained by composing with $-I$.
+
+The cell average $\bar P_I$ is ergodic under all translations.
+In the representation $X=\tau_t X'$ with $X'\sim P_\beta$ and
+independent uniform $t\in\mathbb T_I$, an invariant function of $X$
+is constant in $X'$ for almost every $t$, by \eqref{mix} and the
+countability of $\LL$. The remaining function of $t$ is invariant
+in $L^2$ under every torus translation: reducing $t+y$ back to the
+cell shifts $X'$ by a period. Hence it is constant.
+
+These facts identify the alternatives in \eqref{branches} without
+conditioning a forward kernel on a prescribed terminal configuration.
+Indeed \eqref{changetail} implies
+\[
+ |\rho(Y_\infty)-\rho(X^{\rm in})|\le b_0'\le Ce^{-c\beta}.
+\]
+The tiled alternative has a fixed positive lower density bound.
+Thus the ergodic $P_g$ has empty limit and the ergodic $\bar P_I$
+has tiled limit by \eqref{peak}. This argument works at coexistence
+as well. By Lemma~\ref{recover} the empty alternative gives just
+$P_g$ whenever it occurs. For any ergodic state $P'$ with tiled
+limit, the sign conclusions following \eqref{branches} ensure that
+the crystal exists, and \eqref{palminverse} and Lemma~\ref{recover}
+give
+\begin{equation}\label{sameorbit}
+ \int_{\SO} QP'\,dQ=\int_{\SO} Q\bar P_I\,dQ .
+\end{equation}
+Rotating an ergodic law preserves translation ergodicity. Hence each
+side is a decomposition into ergodic states. By uniqueness the two
+pushforwards of Haar probability on the space of laws coincide.
+Each has support exactly its orbit by compactness, continuity and
+full support of Haar probability. The orbits therefore agree.
+In particular averaging only over proper rotations in \eqref{rooted}
+has left no ambiguity between two distinct orbits related by
+reflection.
+
+\subsection{Reading the orientation after averaging a cell}
+For a bounded continuous local function $F$ write
+$m_F(t)=P_{Q,t}F$, a continuous function on $\mathbb T_Q$. We have
+\begin{equation}\label{phasecorr}
+ \bar P_Q(\overline F\,F\circ\tau_x)
+  =\int_{\mathbb T_Q}\overline{m_F(t)}m_F(t+x)\,dt+o(1)
+                    \qquad(|x|\to\infty).
+\end{equation}
+In fact the covariance in $P_{Q,t}$ tends to zero uniformly in $t$.
+Reduce $t,t+x$ separately to a closed fundamental cell; the two
+periods removed differ by a vector tending to infinity. The remaining
+translates of $F$ form a compact set in $L^2(QP_\beta)$, so a finite
+net gives uniformity in \eqref{mix}. This works also for two
+different tests.
+
+Multiply \eqref{phasecorr} by $e^{-ik\cdot x}$ and average over
+expanding cubes in $x$. By trigonometric polynomial approximation the
+limit vanishes off $2\pi(Q\LL)^*$ and equals
+$|\widehat m_F(k)|^2$ on that reciprocal lattice. Conversely take
+$F(X)=\sum_{x\in X}\chi(x)$, where $\chi$ is smooth with small compact
+support and has nonzero transform at a chosen reciprocal basis.
+Such a function is obtained by shrinking a bump of integral one.
+With negative sign in both Fourier transforms, splitting the
+intensity integral into cells gives, for reciprocal $k$,
+\[
+ \widehat m_F(k)=\frac{\widehat\chi(k)}{|C_0|}
+      \E_{QP_\beta}\sum_{x\in X\cap QC_0}e^{ik\cdot x}.
+\]
+Indeed the phase integration unfolds to Lebesgue integration divided
+by $|C_0|$, since the character is one on every period. For the
+rotated basis of \eqref{corr} these coefficients are all nonzero.
+The frequencies detected by the law as $F$ varies therefore generate
+exactly $2\pi(Q\LL)^*$. Equal cell averages imply equal period
+lattices of the underlying crystals, or $Q^{-1}Q'\in G^+$.
+The converse follows from the cubic symmetry just proved. For this
+fixed orientation, $P_{Q,t}=P_{Q,t'}$ precisely when $t-t'\in Q\LL$
+by the period assertion of Theorem~\ref{main}. Together with
+\eqref{sameorbit} and the density gap this proves the first part of
+Theorem~\ref{classification}.
+
+\subsection{An arbitrary lattice of periods}
+Let $H_n$ be the box of indices $[-n,n]^3$ for a basis of the given
+full-rank lattice $H$. The empirical probability
+\[
+ \mathfrak m_n^H(X)=\frac1{|H_n|}\sum_{h\in H_n}\delta_{\tau_h X}
+\]
+satisfies, in probability for the weak topology under $P_{Q,t}$,
+\begin{equation}\label{latticeaverage}
+ \mathfrak m_n^H(X)\longrightarrow
+                \int_{D_Q}P_{Q,t+u}\,du .
+\end{equation}
+For a continuous local test the expectation is the lattice average
+of $m_F(t+h)$. A character trivial on $H$ keeps its initial value
+under this average; any other character averages to zero in the limit by a geometric
+sum in at least one coordinate. This gives the Haar average on
+$D_Q$. The variance tends to zero: in the double sum over $h,h'$
+the pairs at bounded distance have vanishing proportion, and all
+other covariances are uniformly small by the argument for
+\eqref{phasecorr}. Use a countable dense family of tests. Under
+$P_g$ the same limit is $P_g$ by mixing. For continuous cube averages
+the respective limits are $\bar P_Q$ and $P_g$ by the same proof,
+using the integral of each character.
+
+The parameter space for the crystal is compact: use
+$\SO\times(\R^3/\LL)$ with $(Q,u)$ representing $t=Qu$, and identify
+$(Q,u)$ with $(Qg,g^{-1}u)$ for $g\in G^+$. In particular regular
+conditional distributions exist, and the kernel on the right of
+\eqref{latticeaverage} is measurable by taking limits of the finite
+expectations. A representative of a coset of $G^+$ can be chosen
+measurably, for example by lexicographic order on the matrices.
+
+Let $P$ be an $H$-invariant Gibbs state. Sample $X\sim P$ and an
+independent uniform $s$ in a bounded fundamental cell of $H$.
+Then $Y=\tau_s X$ has a stationary Gibbs law by reduction modulo $H$.
+Use its representation just proved, including uniform phase for
+each crystal, and draw the gas label or the parameters $(Q,t)$
+conditionally on $Y$ from that representation. Under this joint law
+\eqref{latticeaverage} holds for $Y$, by integrating the convergence
+probabilities over the parameters. The exact identity
+\[
+ \mathfrak m_n^H(X)=\tau_{-s}\mathfrak m_n^H(Y)
+\]
+now gives convergence in probability to $P_g$ or to
+$\int_{D_Q}P_{Q,t-s+u}\,du$. This uses joint continuity of translation
+of probabilities, uniformly for $s$ in a compact set; independence
+of $s$ from the sampled parameters is unnecessary. The expectation
+of the left side is $P$ for every $n$. Taking expectations of bounded
+continuous tests gives the asserted representation of $P$. Conversely
+any such mixture is Gibbs and $H$-invariant. Invariance under $D_Q$
+is equivalent to being a mixture of its coset averages, by integrating
+the invariance identity over this compact subgroup.
+
+For uniqueness take any two representations and draw both parameters
+conditionally on the same configuration, independently given it.
+The continuous cube averages have a unique limit in probability.
+The density gap and the reciprocal lattice test therefore identify
+the same label and, on the crystal event, the same orientation almost
+surely. Now use the boxes of the common lattice $Q\LL$, with basis
+chosen by the measurable representative. Under either joint marginal
+\eqref{latticeaverage} applies conditionally for each parameter, then
+by bounded convergence for the random parameter. This time the closed
+subgroup is trivial. The limits are $P_{Q,t}$ and $P_{Q,t'}$, so they
+agree and the phases coincide in $\mathbb T_Q$. This proves uniqueness
+including the phase. In particular full stationarity gives exactly
+the uniform phases already used in the first representation.
+
+\subsection{Pressure derivatives and the density in a box}
+At any finite real chemical potential, limits of the original periodic
+probabilities along growing periods are stationary Gibbs states. The
+same holds if the parameters converge to that value, and for limits
+of stationary Gibbs states at converging parameters. Indeed packing
+gives compactness and the insertion bound of Section~\ref{limit} is
+uniform on compact parameter intervals. It rules out points on fixed
+box boundaries in the limit. The specification in a fixed box passes
+to the limit by the same finite-sector domination there; the periodic
+specification agrees locally with \eqref{DLR} for large periods.
+Intensity passes to the limit by integrating a continuous compactly
+supported test of integral one.
+
+At a differentiability point every stationary Gibbs state has density
+$p'$ by Section~\ref{balance}. Approach a given $\mu$ from each side
+by differentiability points and take subsequential limits of such
+states. Convexity identifies their densities with $p'_-$ and $p'_+$.
+Away from coexistence the classification makes them equal. This
+works also at $K$, since from above we need only existence and the
+limit at $K$. At $\mu_c$ both numbers belong to $[\rho_g,\rho_s]$,
+and the endpoints themselves are subgradients. This proves
+\eqref{slopes}. A convex function differentiable throughout an open
+interval has continuous derivative there.
+
+For any differentiability point in our range let $N_s$ count the
+particles in the centered cube of side $s$. For $\epsilon>0$ choose
+$\delta>0$ so the two difference quotients at $\mu\pm\delta$ differ
+from $p'(\mu)$ by less than $\epsilon/2$. In \eqref{DLR} the
+conditional moment generating functions at $\pm\beta\delta$ are
+the ratios of the corresponding partition functions. By the uniform
+pressure limit of Section~\ref{balance}, exponential Markov bounds
+give, for large $s$,
+\[
+ \sup_\xi\gamma_s^\xi\{|N_s/s^3-p'(\mu)|>\epsilon\}
+       \le 2e^{-c_{\beta,\mu,\epsilon}s^3}.
+\]
+Integrate over the exterior of any Gibbs state and sum over integer
+sides. Nesting gives the almost sure assertion for all real sides;
+packing gives convergence in mean. It remains to prove analyticity
+and the correlation bounds below coexistence.

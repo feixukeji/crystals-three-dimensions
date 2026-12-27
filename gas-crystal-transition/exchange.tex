@@ -1,0 +1,456 @@
+\section{Ratios with the exterior held fixed}\label{exchange}
+
+The estimate on a whole torus must now be used with an arbitrary
+exterior held fixed. For empty replacement a separated cluster can
+be put directly in the comparison torus. For crystalline replacement
+we couple the old filling to a complete lattice,
+exchange the interiors and bound the loss of entropy plus log weight.
+The cost contains an unknown gradient discrepancy. A second exchange
+places part of the original field in a complete crystal, where relative
+entropy controls that discrepancy.
+
+\subsection{Conditional integrals}
+Return to any period on which step $j$ is performed. Put $R=R_j$,
+$M=M_j$, $\ell=\ell_j$. Fix $z,C$ and one enabled choice, including
+the retained assignment in the crystalline case. Write
+$H=J_0+U_j$, $L(X)=\beta\mu n-\sum_{i<j}S_i(X)$ and
+\[
+ \Gamma_C(A')=e^{L(C\cup A')-L(C)}
+ \prod_{\{x,y\}\cap A'\ne\varnothing}h(|x-y|)
+ \prod_{x\in A'\cup I_C,\,s\le m_j}w_{x,s}(\sigma_{x,s}\mid C\cup A').
+\]
+Pairs in the product belong to $C\cup A'$. Use zero for inadmissible
+interiors. The retained particles may have arbitrary bits. On positive
+old and new selections, $W_j(C\cup A')=e^{H(C\cup A')}Q_C\Gamma_C(A')$
+with a common $Q_C$, possibly zero. Indeed bit probabilities outside
+$I_C$ on the retained side are unchanged by the buffer of
+Section~\ref{selectors}; in the empty channel the gap exceeds $4\ell R$.
+
+We need a common local smooth approximation $\widehat H_C(A')$ to
+$H(C\cup A')-H(C)$ with error $E_R\le C\beta R^{-10}$. Take the
+Euclidean increment in a ball around $z$ containing all possible
+interiors with margin $cR$. Retain exterior points independently with a
+smooth radial probability one in this ball and zero outside a larger
+fixed multiple of $R$, and average. By successive insertion and
+\eqref{ind} the error per interior particle is $C\beta R^{-197}$.
+In each such increment dilate local coordinates about $z$ by
+$1+R^{-20}$ and convolve each with a smooth radial probability kernel
+of radius $\eta R^{-20}/8$. All intermediate sets stay separated
+(apply the dilation first). The first derivative bound and $CR^3$
+points give additional error $C\beta R^{-16}$. Derivatives of any fixed
+order can be moved to the kernels with polynomial cost in $1+\beta+R$;
+differentiating the retention probabilities uses present and absent
+terms. This approximation is common to all periods. Define
+\begin{equation}\label{conditional}
+ Z_o=\int u_C(A')\Gamma_C(A')e^{\widehat H_C(A')}\,d\pi(A'),\quad
+ Z_n=\int v_C(D')\Gamma_C(D')e^{\widehat H_C(D')}\,d\pi(D').
+\end{equation}
+For empty replacement $C$ must be outside the cut. The second
+integral then has just the atom $D'=\varnothing$, with
+$\widehat H_C(\varnothing)=0$, $\Gamma_C(\varnothing)=1$, $Z_n=1$.
+
+\begin{lemma}\label{fill}
+If an old product is positive, even without testing positivity of
+all the bit probabilities, then $Z_n\ge e^{-P(1+\beta+R)}$ for a
+fixed polynomial $P$.
+\end{lemma}
+\begin{proof}
+Only the crystalline case needs proof. Here $\mu\in[e_0,K]$.
+Write $d_v=X_v-T(v)$. Fill the interior with
+$T(v)+\xi(r(v)/R)d_v$, using $\xi=0$ through three, $\xi=1$ from four
+on, and $\xi(t)=1-(4-t)^8$ in between. Only the zero coefficient is
+used where the old labels are unavailable. Write $A_\nu=s^\alpha C_\nu/b$.
+Near the transition, by the row sum and diameter in \eqref{fit},
+\begin{align*}
+ |A_\nu(\xi d)-\xi_v A_\nu d|
+ &\le C R^{\rho-1}s^{1+\alpha}[(1-\xi_v)^{7/8}+(s/R)^7]\\
+ &\le (1-\xi_v)/4+o(R^{-1}).
+\end{align*}
+Indeed $s\le R^{1/2}$ makes the prefactor $O(R^{-3/8})$ and Young's
+inequality raises it to the eighth power. The old margin $1/R$ gives
+new margin at least $c/R$, through the outside of $I_C$. Edge errors
+increase by $O(R^{\rho-1})$. The filled disk is embedded by its small
+Lipschitz displacement on the convex coordinate domain, and the
+outside is unchanged. The new selection equals one, including the
+retained stars, by the old edge bound. New particles have $h=1$ on
+all incident pairs, including across the join. Give them zero bits and
+perturb each independently within $R^{-K_1}$ for a large fixed $K_1$.
+The margins retain at least half their size. Each wall costs $CR^8$
+at most, and there are $O(R^3\log R)$ walls. The negative log volume
+including factorials is $O(R^3\log R)$. Smooth increments and exit
+differences are polynomially bounded by packing and \eqref{exit}:
+even counting both types of earlier exit costs at most
+$C\kappa\beta\sum_{i<j}(1+R/R_i)^3$.
+This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{bothratios}
+For each enabled choice, uniformly in the center and retained set,
+\begin{equation}\label{ratio}
+ Z_o\le e^{-c_3\beta-c_4\beta(j+1)}Z_n,\qquad c_3=c_0/2,\quad c_4=c_2/2 .
+\end{equation}
+\end{proposition}
+\paragraph{Empty replacement.}
+Put $A'$ alone in the comparison period $M\ell Q\Lambda$.
+Every earlier exit sees at most one of $A',C$, and vanishes on a
+blank neighborhood. Consequently
+\[
+ S_i^\Gamma(C\cup A')-S_i^\Gamma(C)=S_i^{M\ell Q\Lambda}(A')\quad(i<j).
+\]
+Core factors and interior bits also agree. Deleting the distant
+retained particles and applying the common-ball comparison costs
+$C\beta R^{3-197}$ in the smooth increment. As $H(\varnothing)=0$,
+$\widehat H_C(A')$ differs from $H(A')$ on the comparison period by
+at most $CE_R$. An isolated nonempty cluster has a failed star, or
+it would tile the torus. Hence $Z_o\le e^{CE_R} Z_j(H_j)$ since
+$u_C\le1$. Here $(P_j^*)_+\le\eps_p\beta$ by the switch. Taking
+$\eps_p<c_0/8$ proves \eqref{ratio} by \eqref{total}, also below $e_0$.
+
+\subsection{Crystalline filling: four systems}
+Suppose $Z_o>0$. The common annulus and its two end regions are
+\[
+ \C=\{R\le r<5R\},\qquad \C_-=\{R\le r<2R\},\qquad
+ \C_+=\{9R/2\le r<5R\}.
+\]
+Use $o$ for the old unordered marked core inside the $r=R$ surface,
+$i$ for a filled zero-bit core, $p$ for the retained exterior and
+$t$ for the remaining part of a comparison period $M\ell Q\Lambda$
+about $t_c$. Labeled coordinates are
+$u_v=\sqrt\beta Q^T(X_v-T(v))$, with factor $\beta^{-3/2}$ per site
+in the weight. For any of the four systems let $\Phi$ denote entropy
+plus expected log weight, equivalently the log integral minus relative
+entropy to the normalized weight.
+
+\begin{itemize}
+\item For $op,ip$ use \eqref{conditional} without the selections, on
+the old support and on $v_C=1$, respectively. For the normalized old
+input $X$, $\Phi_{op}(X)=\log Z_o-\E\log u_C\ge\log Z_o$;
+$\Phi_{ip}\le\log Z_n$. The retained labels uniquely continue through
+the prescribed part. Selecting $h$ ordered labels from $h+k$ points
+gives $(h+k)!/k!$ choices, canceling exactly the factorial for these
+labels.
+\item For $it$ use \eqref{ideal} with $P'=\{20R\le r<25R\}$, using
+centered period representatives. Call the law $\nu_*$. The pin is
+entirely in the exterior.
+\item For $ot$ use \eqref{density} on the comparison period, with the
+same pin and labeled Jacobians. Require physical position errors
+$\le C R^\rho$ and edge errors $<\eta/4$ on the labeled region, the
+core inside its surface, and $H_j$ after forgetting labels. After
+dropping the pin there are at most $CM^3$ choices of a first outside
+vertex. Along a spanning tree each predicted next vertex has at most
+one particle in the ball of radius $\eta/4$. The lifts are unique by
+the position bound. Thus
+\begin{equation}\label{ot}
+ \Phi_{ot}\le \log(CM^3 Z_j(H_j)).
+\end{equation}
+\end{itemize}
+
+On the inputs and outputs used below, the negative log weights, up to
+$O(E_R+M^{-10})$, have the common decomposition
+\begin{equation}\label{four}
+ G(u_\C)+
+ \sum_{3R/2\le r(v)<19R/4}\ \sum_{\nu\ {\rm rooted\ at}\ v}\psi(L_\nu u)
+ +L_a(\text{core},\C_-)+B_b(\text{exterior},\C_+)
+\end{equation}
+for $a=o,i$ and $b=p,t$. Here $G$ is the negative smooth log weight
+of the annulus alone in Euclidean space, with chemical potential and
+Jacobian. To verify the decomposition, insert the core into the annulus
+and exterior and retain only $\C_-$ in this increment. For each of
+$O(R^3)$ insertions the discarded mixed differences cost
+$C\beta R^{-197}$ by the kernel tail. In the remaining weight take
+the exterior increment relative to the annulus, removing the annulus
+apart from $\C_+$ in this difference. Telescope over the removed
+annulus particles against the exterior, with the same bound. The
+common-ball comparison applies to the core and annulus: the Euclidean
+radius of $r\le5R$ is at most $5\sqrt6 R$ in spacing units, strictly
+less than $M/8$, leaving a proportional margin. These distances remain
+valid with smaller margins by the position bounds and the core surface.
+For $p$ subtracting the retained weight affects only the outer term.
+
+The middle gates equal one and the bits vanish there. All other bit
+factors see only the corresponding end and its strip since their radii
+are $O(\sqrt R)$. Core factors at the interpolated joins equal one;
+the unchanged end factors stay with their ends. Each earlier exit
+depends on a ball of radius at most $L_0R/B_0$, so it belongs to an
+end or vanishes in the middle: there is no crystalline trigger and
+every test annulus for empty replacement contains particles. Subtracted exterior
+exits belong to the outer end. For $it$ use the weight agreement after
+\eqref{strong}, keeping precisely the same pin in the two $t$ systems
+as part of $B_t$. Thus \eqref{four} does not require division by the
+probabilities of any retained bits.
+
+\subsection{Quadratic transport and a single conditioning}
+\begin{lemma}\label{transport}
+For two absolutely continuous finite-dimensional laws of finite entropy
+and second moment, couple by optimal transport for a positive quadratic
+norm. Write the inputs as $m'\pm v$. For any linear strict contraction
+$\Sigma$ in this norm the sum of entropies of $m'\pm\Sigma v$ is at
+least that of the inputs. Entropy on the segment between the inputs
+is concave. If further variables are sampled conditionally independently
+from the two inputs, any fixed redistribution of these variables between
+the outputs preserves the entropy-sum inequality.
+\end{lemma}
+\begin{proof}
+Change the metric to Euclidean; constant Jacobians cancel. By
+\cite[Theorem 2.12]{Villani} the quadratic optimal map from an absolutely
+continuous law is the gradient of a convex function $g$ almost everywhere,
+and with both laws absolutely continuous the reverse map is its almost
+sure inverse. One input is $\nabla(g+|\cdot|^2/2)^*(2m')$.
+The formula extends its difference from $m'$ to a gradient $v$ on
+all space with Lipschitz constant one: monotonicity of the two endpoints
+gives $|\Delta v|^2\le|\Delta m'|^2$ also for subgradient pairs.
+Thus $D=Dv$ is symmetric almost everywhere with spectrum in $[-1,1]$.
+The midpoint has a density since its Lipschitz map to the first input
+sends null sets to null sets. Both input maps are injective on a common
+full-measure set, and the output maps are bi-Lipschitz there.
+In a unitary Schur basis $y_i$ for $\Sigma D$ the eigenvalues satisfy
+$|\lambda_i|\le\|Dy_i\|$. Therefore
+\[
+ |\det(I-(\Sigma D)^2)|\ge\prod_i(1-\|Dy_i\|^2)
+                              \ge\det(I-D^2)
+\]
+by Hadamard's inequality for the positive semidefinite matrix.
+The area formula for injective Lipschitz maps
+\cite[Theorem 2.91]{AFP} gives the entropy change as expected log
+absolute Jacobian. The input Jacobians are nonzero almost surely by
+absolute continuity of the images. The midpoint entropy is bounded
+above by its second moment and below by the input entropy less the
+log Lipschitz volume bound. This proves the sum inequality. For scalar
+parameters use concavity of $\log\det(I+tD)$ on $[-1,1]$ wherever
+finite, giving the segment assertion. Finally condition on both coupled
+inputs: the two remaining lists have product law and their joint entropy
+is unchanged by redistribution. Subadditivity and conditioning each
+list only on its own output give the last assertion, also for discrete
+counts and unordered cores with their own reference measures.
+\end{proof}
+The complete energy with the pin has Hessian at least $c\D_*$, where
+\[
+ \D_*(z)=M|\avg z{P'}|^2+\sum_e|\nabla_e z|^2 .
+\]
+Using the midpoint and strong convexity saves $c\D_*(U-V)/8$ in
+the average energy. The midpoint free entropy is at most $\log Z_{it}$,
+so for any law $P''$,
+\begin{equation}\label{transportcost}
+ \inf_{U\sim P'',\,V\sim\nu_*}\E\D_*(U-V)
+ \le (4/c)\Ent(P''\mid\nu_*).
+\end{equation}
+For finite relative entropy one can first restrict to bounded energy
+sublevels and balls and then pass by convergence of relative entropy
+and lower semicontinuity of the cost.
+
+The law $\nu_*$ is centered: integrate the constant mode, leaving
+a translation-invariant mean-zero field, and the conditional mean
+of the constant is minus its $P'$ average. Rectangular averages of
+side comparable to $h'$ have sub-Gaussian variance proxy $C/h'$ by
+the nonzero-mode Fourier estimate and the pin variance $1/M$.
+Write $L_\nu u=\sum_k M_{\nu k}u_k$ and
+$c_{\nu k}=\sqrt\beta s^{-\alpha}\|M_{\nu k}\|$; row and column sums
+are bounded per scale. Define
+\[
+ H_\nu=\one_{\{|L_\nu u|\ge1/4\}}(1-|L_\nu u|)^{-10},\qquad
+ \W_k=\sum_\nu s^{2+2\alpha}c_{\nu k}H_\nu .
+\]
+The wall estimates \eqref{walltail}--\eqref{wallmom} apply, since walls
+kill the constant. In particular $\E\sum_k\W_k^4\le CR^3$ by Minkowski
+and the column sums. Condition once on
+\begin{equation}\label{condition}
+ \max|u_v|\le R^\rho,\qquad \sum_k\W_k^4\le C_0R^3,\qquad
+ \min_\nu(1-|L_\nu u|)\ge R^{-1/16}.
+\end{equation}
+For $C_0$ large this has probability at least $1/2$: use the point
+tails, Markov, and \eqref{wallmom} with $\psi\ge cR^{1/2}$ at a last
+failure. Call this law $Y_*$. Its relative entropy costs at most
+$\log2$ and its average second moments at most double. The fit at
+radius $m_j$ and descent give physical edge errors
+$\le Cb+CR^\rho/m_j$. Every use of a complete input below uses this
+one conditioning.
+
+\subsection{The exchange map}
+Take one strip or both strips at a level $l$, with union $S$, width
+$w=w_l$ and rectangle length $h=h_l$. In the direction towards the
+side to be exchanged use layer midpoints $t=(a'+1/2)/w$,
+$a'=0,\ldots,w-1$. Put
+\[
+ \theta=\frac{(1-t)^{192}-t^{192}}{(1-t)^{192}+t^{192}},\quad
+ \sigma=\theta|\theta|,\quad \xi=(1-\sigma)/2,\quad
+ \chi_0=\sqrt{1-\sigma^2}.
+\]
+Extend by constants on both sides. Couple the strip marginal of the
+source $U$ to that of a fresh $V$ from $Y_*$ using the quadratic norm
+\begin{equation}\label{metric}
+ \K(z)=\sum_{k\in S}|z_k|^2+
+ h^2\sum_{e=ik\subset S}\min(\chi_{0i},\chi_{0k})^2|\nabla_e z|^2 .
+\end{equation}
+Given these marginals draw the remaining variables independently from
+their respective conditional laws. The outputs are
+$(1-\xi)U+\xi V$ and $\xi U+(1-\xi)V$ on the strips; outside, exchange
+or keep whole parts accordingly.
+
+Multiplication by $\sigma$ is strictly contractive in \eqref{metric}
+for large $N$. Adjacent positive $\chi_0$ are comparable and
+$|\sigma_i-\sigma_k|\le C\chi_{0i}/w$ by the endpoint power and bounded
+interior derivatives. On each edge expand the difference to get
+\[
+ |\nabla_e(\sigma z)|^2\le(1-\chi_{0i}^2/2)|\nabla_e z|^2+
+ C|\sigma_i-\sigma_k|^2\chi_{0i}^{-2}|z_k|^2 .
+\]
+After weighting and summing, the last cost is at most
+$C(h/w)^2\sum\chi_{0k}^2|z_k|^2$, absorbed by the point terms.
+No midpoint layer has $\chi_0=0$ inside the strip. Lemma~\ref{transport}
+shows that the sum of the two output entropies cannot decrease.
+
+\subsection{Change of energy}
+Interpolation adds at most $CR^\rho/w=O(R^{\rho-1}(1+\log R)^2)$
+to physical edge errors. By the old tests and \eqref{condition}, all
+interpolated stars lie on the plateau of the new selection. Filled
+disks are embedded by small Lipschitz displacement; in the annulus
+use common convex patches for nearby labels, and the position bound
+for labels separated by a fixed fraction of $R$. The core and exterior
+attachments are unchanged. In particular no new near-core pairs arise.
+
+In scaled coordinates the common smooth function $G$ in \eqref{four}
+satisfies $|G''_{ik}|\le C(1+|i-k|)^{-200}$ for $i\ne k$, by $N_2$
+and separation comparable to lattice distance on the annulus.
+Its Hessian is nonnegative on variations supported in $Q_{L_R}$
+throughout the interpolations below. Indeed extend such a variation
+$z'$ by zero. By D the actual pair energy gives at least $cM_1(z')$,
+the two derivatives canceling $\beta$. For the correction on the
+annulus alone the absolute second variation is at most
+\[
+ \frac{C\delta}{\beta}\sum_{t,i} t^{-197}
+       \max_{h:\,|X_h-X_i|\le Ct}|z'_h-z'_i|^2
+ \le \frac{C'\delta}{\beta}M_1(z')
+\]
+by \eqref{local}. For $t<c'R$ with a contribution use local overlap
+as in \eqref{point}; for larger $t$ use $O(R^3)$ roots and
+$\sup|z'|^2\le CM_1(z')$ by doubling to infinity on the zero extension.
+
+Put $m'=(U+V)/2$ and $v=(V-U)/2$. First reduce $v$ to $|\sigma|v$.
+Writing $d'=1-|\sigma|$, $a_t=1-td'$, the derivative of the sum of the
+two smooth energies is
+\[
+ -\int_{-1}^1\langle d'v,G''(m'+x a_t v)a_t v\rangle\,dx.
+\]
+Under symmetrization the main form uses $\sqrt{d'a_t}\,v$ twice and
+is nonnegative before the minus sign. The remaining coefficient is
+\[
+ \tfrac12(\sqrt{d'_i a_{tk}}-\sqrt{d'_k a_{ti}})^2
+                    \le C |i-k|^2/w^2
+\]
+since $\sqrt{d'}$ and $\sqrt{|\sigma|}$ are $C/w$-Lipschitz, and
+$\sqrt{a_t}$ is the norm of $(\sqrt{1-t},\sqrt{t|\sigma|})$.
+With a vertex outside the strip use instead
+$C\min(1,(|i-k|/w)^{192})$ by endpoint flatness.
+To change sign on the exchanged side integrate the mixed derivative of
+$G(m'+x\sigma_+ v+y\sigma_-v)$ over $[-1,1]^2$, where $\sigma_\pm$
+are the positive and negative parts in absolute value. Only opposite
+signs pair; their product is at most $C|i-k|^2/w^2$ and with an
+outside vertex they are separated by $cw$. All intermediate fields
+obey the edge bound since the multipliers are Lipschitz and each
+point is a convex combination. The second and twentieth kernel
+moments hence bound the total smooth increase by
+\begin{equation}\label{smoothcost}
+ Cw^{-2}\sum_S|v_k|^2+C\beta R^{3+2\rho}w^{-20}.
+\end{equation}
+
+Walls within $R^{7/8}$ of strip ends differ in argument from pure
+exchange or retention by at most
+$CR^{\rho+\alpha/2}(CR^{7/8}/w)^{192}$, using support radius $O(\sqrt R)$.
+Their input margins are at least $1/R$ and the derivative on half
+this margin is $O(R^9)$. Even summed over $O(R^3\log R)$ walls the
+cost is $O(R^{-4})$, since $3+\rho+\alpha/2+9-192/8<-4$.
+Other affected walls lie entirely inside a strip. Write
+$a'=L_\nu U,\ b'=L_\nu V$. The two arguments are the root mixtures
+with errors $e,-e$ where
+\[
+ e=\sum_k M_{\nu k}(\xi_k-\xi_i)(V_k-U_k),\qquad
+ \frac{|e|}{\xi_i(1-\xi_i)}
+ \le CR^{\rho+(1+\alpha)/2-7/8}=CR^{-1/4}.
+\]
+Indeed the logarithmic derivatives of $\xi,1-\xi$ per layer are
+$O(R^{-7/8})$ on these supports. Write the two outputs as convex
+combinations of $a'$ with $b'+e/\xi_i$ and $b'-e/(1-\xi_i)$,
+respectively. Both perturbed arguments use less than half the complete
+input margin. Convexity followed by Taylor expansion at $b'$ cancels
+the linear terms and costs at most $CH_\nu(V)|e|^2/(\xi_i(1-\xi_i))$.
+For $|b'|<1/4$ both perturbations stay in the flat part. Since
+$|d\xi/dt|\le C\chi_0^{3/2}$ and $\chi_0^2=4\xi(1-\xi)$, row-sum
+Cauchy gives the total bound
+\begin{equation}\label{wallcost}
+ Cw^{-2}\sum_{k\in S}\W_k(V)\chi_{0k}|U_k-V_k|^2
+       \le Cw^{-2}(R/h)^{3/4}\K(U-V).
+\end{equation}
+For the last step use normalized counting norms on each rectangle.
+There $\|\W\|_4\le C(R/h)^{3/4}$,
+$\|\chi_0^{1/2}z\|_{8/3}^2\le\|z\|_2\|\chi_0 z\|_4$, and
+$\|f\|_4\le C(\|f\|_2+h\|\nabla f\|_2)$ by rescaled Sobolev.
+Expand $\nabla(\chi_0 z)$ with the smaller adjacent $\chi_0$ multiplying
+the edge difference and an error $\le C|z_k|/w$ at an endpoint.
+Summing proves \eqref{wallcost}, with constants independent of
+$N,\lambda,\kappa$.
+
+\subsection{Using the second exchange}
+Let $A_l$ be the infimum over couplings of the original source and
+$Y_*$ on $Q_l$ of the expected sum of squared edge differences of
+$U-V$ on that set. It is nondecreasing. Restrict a nearly optimal
+coupling there to the strips as a competitor for \eqref{metric}.
+Poincar\'e in each rectangle, \eqref{means} in scaled coordinates,
+and the complete average bounds give
+\[
+ \E\K(U-V)\le Ch_l^2 A_l+
+ C R^2 w_l h_l^{-1}\{1+\beta\lambda^2(R/h_l)^{2\rho}\}.
+\]
+Hence by \eqref{four}, \eqref{smoothcost}, \eqref{wallcost}, the loss
+in the sum of the two $\Phi$'s is bounded by
+\[
+ C N^{-5/4}A_l+C_N(1+l)^{14}(1+\beta\lambda^2+\beta R^{-5}).
+\]
+Indeed $(h_l/w_l)^2(R/h_l)^{3/4}\le CN^{-5/4}$, and the other main
+factor is $(R/w_l)(R/h_l)^{1+3/4+2\rho}$ with power in $1+l$ below
+14. The coefficient of $A_l$ is independent of $C_1$. The bounded
+sectors and integrability of log weights under the inputs give finite
+entropies. The output bounds follow from the entropy sum and bounded
+domains, and energies from the estimates and the pure end marginals.
+
+For $2\le l\le L_R$, exchange the interiors of $op$ and one $it$
+across $S_l^+$ to obtain $ip,ot$. Then exchange the middle of this
+$ot$ with a second $it$ across $S_{l-1}^-,S_{l-1}^+$. Both latter
+strips and their $3R^{7/8}$ neighborhoods were transferred together
+without interpolation, hence have the joint source marginal. This
+allows the same estimate with $A_{l-1}\le A_l$. In each operation
+the joint laws of the ends with their respective end regions are
+preserved as whole pieces, so the end terms of \eqref{four} cancel.
+More explicitly the first operation sends the pair
+$(o,\C_-)$ to the periodic exterior and $(i,\C_-)$ to the retained
+exterior. Both copies of $\C_+$ stay with their exteriors. The second
+operation leaves both ends of both systems in place. The trigger in
+the old core is within fitted radius $R/4$, hence separated by $cR$
+from the inner surface of the common annulus. Its star and bits
+remain unchanged, giving $H_j$ for the final $ot$. On $ip$ we have
+$v_C=1$ by the small edge errors and the retained position cutoff.
+The last complete
+output $\widetilde Y_l$ has the source marginal on $Q_{l-2}$.
+Join couplings through $\nu_*$ in \eqref{transportcost} to obtain
+\[
+ A_{l-2}\le C(\Ent(\widetilde Y_l\mid\nu_*)+\log 2).
+\]
+Sum the two free entropy comparisons, cancel the intermediate $ot$,
+use \eqref{ot} for the last one, and charge $\log 2$ for each
+conditioned input. This yields
+\begin{align*}
+ \log(Z_o/Z_n)+\log Z_{it}-\log(CM^3 Z_j(H_j))
+ &\le C_N(1+l)^{14}(1+\beta\lambda^2+\beta R^{-5})\\
+ &\quad+CN^{-5/4} A_l-c A_{l-2}.
+\end{align*}
+Average with weights proportional to $2^{-l}$. Choose $N$ so that
+$CN^{-5/4}<c/4$; the last two uncanceled terms cost at most
+$C2^{-L_R}\beta R^{3+2\rho}$ by the position bounds.
+Here $\mu=\bar\mu$, and enabling this channel implies
+$(P_j^*)_+-P_j^*\le\eps_p\beta$. Thus \eqref{total} and
+\eqref{ideal} give a gain of at least
+$(c_0-\eps_p)\beta+c_2\beta(j+1)-C(1+\log M)$.
+Choose $\lambda$ so the averaged
+$\beta\lambda^2$ term costs less than $c_0\beta/8$. With $\kappa$
+fixed, large $\beta$ absorbs $C(1+\log M)$ into the two gains in
+\eqref{total}, leaving \eqref{ratio}. The inequality is automatic if
+$Z_o=0$. This proves Proposition~\ref{bothratios}.

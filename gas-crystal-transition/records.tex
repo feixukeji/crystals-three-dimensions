@@ -1,0 +1,453 @@
+\section{Counting configurations on the comparison torus}\label{records}
+We first prove an upper bound for any integer $M\ge M_j$, with
+period $M\ell_j Q\Lambda$ and the same input at step $j$. Set
+\[
+ P(M)=M^3h_j^*,\qquad
+ \mathcal V=(h_j^*)_+(M^3-J)+(-h_j^*)_+J .
+\]
+Thus $h_j^*J-P(M)_+=-\mathcal V$. We will need large periods to
+estimate the weight of a connected cluster of arbitrary size.
+A label for every particle chosen independently
+would already cost too much entropy. Instead we record a small number
+of particles exactly and describe most positions by affine maps on
+boxes. The useful accuracy for the slope on a box of side $u$ is
+$u^{-3/2}$: a strain of this size costs order one in squared edge errors.
+
+\subsection{Discrete records}
+Use spacing units for geometry, physical units for the walls. On $H_j$
+write $D_0$ for the number of current star failures. At each $s\le m_j$
+partition the period in basis coordinates into boxes of sides in
+$[s,2s]$. In every box with a one at scale $s$ choose one such root.
+On the positive density set it has a gate placement and some test
+$|C_\nu X|>bs^{-\alpha}/2$. For dyadic $m_j<s\le cM$ make auxiliary
+choices by the same rule, with criterion a full patch of current good
+stars as for the gate and a test $|C_\nu X|>bs^{-\alpha}$.
+Take $c$ small compared with $1/C_H$. Break ties measurably. Write
+$M_s$ for the choice counts. Fix all chosen roots and all particles
+within a large fixed radius $U_*$ of any current star failure, including
+that center. This set $K_f$ is nonempty and the radius includes all
+fixed patch margins with room to spare. Set
+\[
+ W_0'=D_0+\sum_s M_s(1+\log s),\qquad
+ W_+=D_0+\sum_s M_s s^{1/2}.
+\]
+In the successive octal subdivisions of the period down to side in
+$(1/2,1]$ let $\B$ be the sum of the counts of boxes meeting $K_f$.
+
+\begin{lemma}\label{record}
+Besides the unordered fixed positions there is a prefix code giving
+labels and lifts for which the hypotheses of Proposition~\ref{compare}
+hold. For every further conditional subdivision, with $Y$ its mean,
+\begin{align}
+ \text{length}&\le C(1+\log(1/\gamma))(1+\B)+CW_0'+CD_*,\nonumber\\
+ k&\le CW_0',\qquad W_0'\le CW_+\le C'(D_*+b_*),\qquad
+ \J\le C(k+\B).\label{code}
+\end{align}
+Here $\gamma$ is any fixed sufficiently small slope precision parameter.
+The constants in the second line are independent of $\gamma$.
+\end{lemma}
+\begin{proof}
+First record the occupied tree of fixed vertices by eight bits per
+occupied parent. Give the fixed coordinates. In their ordered list
+mark star failures and chosen roots, with unary dyadic indices and
+delimiters. For each choice give the root orientation among the finite
+possibilities ordered by the decoded neighbor labels, the test, and
+a signed direction from a fixed finite net preserving at least half
+the size of the test. This costs $O(k+W_0')$; $k\le CW_0'$ by packing.
+
+Make a second subdivision determined by the fixed coordinates. At side
+$u\ge u_*$ stop at a regular leaf $Q'$ if $A Q'$ contains no fixed point
+(concentric dilations); otherwise split. At $u<u_*$ stop at a small
+leaf. Here $u_*$ is a large constant and $A$ much larger. Every split
+is within $O(A)$ box widths of an occupied box, so there are
+$O(1+\B)$ leaves. Leaves touching or at gap less than a quarter of
+the larger width differ by at most a factor two in width: otherwise
+the dilated parent of the smaller, which had to contain a fixed point,
+would lie in the empty dilation of the larger. Small leaves list
+all particles by positions on a fine fixed mesh of error $\ll\epsilon\eta$.
+The cost per such leaf is bounded.
+
+Record whether each regular leaf is empty. On a nonempty one the
+enlargement is tiled well inside $A Q'$. Use a nearest particle to
+the center as coordinate origin and choose a direct orientation.
+Fit positions on a lattice coordinate box of dyadic radius $s_0$,
+the next power of two above a large constant times $u$. The inner
+half covers $4Q'$. Choose the constant first and $A$ so large that
+the entire fit, all descendant gates, and all their selection boxes
+fit inside $A Q'$, and $s_0\le cM$ (since $K_f\ne\varnothing$).
+If any descending comparison exceeds $bs^{-\alpha}$, an installed
+gate is one by \eqref{drift} and forces a one bit, or the auxiliary
+selection criterion holds. Either puts a chosen root inside $A Q'$.
+Thus every vertex is within $Cb$ of the fit by \eqref{fit}. Its slope
+is close to a rotation by the unit steps and the star bound.
+
+Give the intercept relative to the leaf center to fixed precision
+$\epsilon'$; its range is bounded by covering and the fit error.
+Give the slope to mesh $\gamma u^{-3/2}$. Taking $\epsilon',b,\gamma$
+small, every position in the whole fit is predicted within
+$\epsilon\eta/1000$. List all integer labels with prediction in
+$1.1 Q'$; all exist and all points of $Q'$ are included. Combine
+these lists and the small leaves, identifying predictions within
+$\eta/3$ in the period. Separation shows that precisely the duplicate
+particles are identified. Use the first prediction in each class to
+fix the lift, with the corresponding short relative lifts across
+period cuts. This avoids recording on which side of a leaf boundary
+a particle actually lies. All vertices of the larger fits can now be
+matched to this list by the same distance test. In particular the
+actual fit coefficients are linear in the lifted coordinates (affine
+if a period shift is included), and their conditional means lie in the
+same closed mesh boxes. Each sample and mean differ by
+$<\epsilon\eta/100$ pointwise, which implies the Lipschitz condition
+for every image. The outer gap fixes all neighbor identifications on
+the good patches, and the small perturbation preserves star accuracy
+at $q_*$ in the mean. Away from fixed vertices the ball argument in
+Section~\ref{criterion} gives the required continuations and margins.
+
+It remains to encode the slopes cheaply. On each face-connected
+component of nonempty regular leaves choose a deterministic spanning
+tree rooted next to a small leaf. Such a neighbor exists since the
+leaf graph is connected, a small leaf exists and adjacent regular
+leaves have the same occupancy by tiling. The root size is bounded.
+For a parent and child encode the relative orientation in $G^+$, then
+the child mesh index relative to the prediction from the parent
+slope in these coordinates, rounded to the child mesh. The orientation
+is read from actual overlaps when encoding. Decoding the slopes uses
+only the tree and these orientations, before the position lists are
+merged.
+
+For the cost evaluate the fits at $Y$. By \eqref{rig} and Poincar\'e,
+after a rigid motion the squared vertex errors on a fit are at most
+$Cu^2 D_{\rm fit}$, where $D_{\rm fit}$ sums squared star errors on
+a slightly larger patch. This follows by equivalence of simplex
+$L^2$ norms with the vertex norms. The scaled normal matrix bounds the
+slope error by $Cu^{-3/2}\sqrt{D_{\rm fit}}$. Compare the two rotations
+by their gradient errors on a common subbox of side $cu$ to get
+\[
+ u^{3/2}|G_{\rm child}(Y)-G_{\rm parent}(Y)|
+      \le C\sqrt{D_{\rm child}+D_{\rm parent}} .
+\]
+The enlarged fits have bounded overlap: distance to $K_f$ is between
+$c_Au$ and $C_Au$ by the stopping and splitting rules. An integer $n'$
+costs $C(1+\log(1+|n'|))$ bits by giving sign, unary length and binary
+digits. Including rounding of both slopes proves the length bound.
+
+For a chosen root the labeled patch is common: the small position
+uncertainty and the outer gap preserve the steps, starting from the
+recorded orientation. The signed projection gives
+$|C_\nu Y|\ge cb s^{-\alpha}$. Subtract a single rotation on a box
+containing the test well inside the gate patch, by \eqref{rig}.
+Then \eqref{fit} gives
+$D_{\rm patch}+b_{*,{\rm patch}}\ge cb^2s^{1-2\alpha}=cb^2s^{3/4}$;
+at an analytic failure the bounded local gradient error costs a
+constant. Patches overlap boundedly at each scale. Multiply by
+$s^{-1/4}$ and sum over dyadic $s$. Each current star failure retains
+its neighborhood exactly and either fails at $q_*$ or contributes
+at least $(\tau/4)^2$ to $D_*$. Finally sites at depth comparable
+to $u$ number at most $Cu^3$ times the occupied count at that level.
+This proves the remaining assertions.
+\end{proof}
+
+\subsection{How many annuli are available?}
+For $0\le i\le j$ let $P_i$ consist of current star failures and roots
+chosen at $s\le m_i$, without repetitions. Take a deterministic maximal
+$d_0R_i$-separated net in $P_i$, of size $n_i$. For $i<j$ let $I_i$
+count net points farther than $A_0R_i$ from all others, and
+$I'=\sum_{i<j} I_i$. Around each such isolated point $x$ use the
+annulus $c_*'R_i<|y-x|<C_*'R_i$, with constants small and large enough
+to include the shells used below and proportional buffers. Choose
+$d_0\ll c_*'$, $A_0\gg C_*'$ and $B_0$ so that
+\[
+ d_0B_0>2A_0+4d_0,\quad d_0+C_*'/B_0<c_*',\quad
+ A_0-d_0-C_*'/B_0>C_*',\quad C_*'R_{j-1}<M/4 .
+\]
+Map next-level net points already in $P_i$ to nearest net points
+at level $i$. Their $A_0R_i$ neighborhoods are disjoint and every
+nonisolated image accounts for at least two points. Thus
+\[
+ n_{i+1}\le |P_{i+1}\setminus P_i|+(n_i+I_i)/2,\qquad
+ \sum_{i=0}^j n_i\le2|P_j|+I'.
+\]
+A choice at $s$ is absent for at most $C(1+\log s)$ levels, also for
+auxiliary choices. At $R_i\le u<R_{i+1}$ the already present points
+and their fixed buffers meet $O(n_i)$ boxes of size $u$; charge the
+others individually for their delay. Below $R_0$ use $k$ per level,
+and put the cost of levels $u>R_j$ in a separate sum $\B_>$.
+A final net point already present at
+step $i$ is one of at most $Cn_i$ such points by separation. Since
+$n_j\ge1$ this gives
+\begin{align}
+ k+\B-\B_>+W_0'&\le C(1+\log R_0+\log B_0)(W_0'+I'),\nonumber\\
+ j+1&\le (j+1)n_j\le C(W_0'+I').\label{nets}
+\end{align}
+The buffered annuli are disjoint: an earlier center belongs to the
+later $P_i$ and hence is either within $d_0R_i$ of the isolated point
+or at least $(A_0-d_0)R_i$ away. At a single level use isolation.
+An annulus containing a delayed choice is charged once to that choice.
+Else, after removing a proportional boundary strip it has no fixed
+points and no one bits through $m_i$, since such a bit has a chosen
+root within $O(m_i)=o(R_i)$. In its tiled part these gates are one.
+
+\subsection{What an isolated annulus costs}\label{slope}
+Given the initial code and fixed coordinates draw an independent
+conditional copy as a geometric reference. Conditioning on this copy
+does not change the conditional entropy. Record the following additional
+outcomes before taking the final conditional mean $Y$. Every sample
+and $Y$ are within the fixed small position error of the reference.
+
+Let $r_0=R_i$. Choose $c_*'\ll1/128$, $C_*'\gg100$ so that
+the annulus between $r_0/64$ and $80r_0$ has ample margins.
+By Section~\ref{criterion} it is empty or tiled in the reference.
+After a small further trimming either alternative holds also for the
+samples and $Y$: in the tiled case the common cells persist, with
+complete stars at tolerance $q_*$ and a displacement much smaller
+than one. Thus its contribution at $Y$ to $M^3-J$ in the empty case,
+or to $J$ in the tiled case, is at least $cr_0^3$.
+
+If the corresponding channel was closed at step $i$, the present
+$\mathcal V/2$ contributes at least
+$c b_i^p r_0^3=c\eps_p\beta/100^3$ by \eqref{bulkdrift}. This uses
+the empty volume when $h_j^*>0$ and the tiled volume when $h_j^*<0$.
+Disjointness allows the use of the same current coefficient at all
+levels. If the annulus is empty and empty replacement was enabled,
+then for $|z-x|\le c_zr_0/4$ in physical units, $c_z<\inf I/100$,
+the annulus $1<|y-z|/(\ell_i r_0)<7$ in \eqref{gasrule} is empty,
+while the center particle
+triggers with certainty. Hence $S_i$ contributes $c\kappa\beta$.
+
+It remains to treat a tiled annulus with filling enabled. Continue
+the reference chart through the shell. Choose as origin the lattice point nearest
+the inverse rigid image of $x$ for the fit in \eqref{rig}. By norm
+equivalence and the interior estimates the common chart contains
+\[
+ \widehat\A=\{r_0/8\le r(v)\le20r_0\},\qquad
+ \A'=\{r_0/4\le r(v)\le12r_0\}
+\]
+with fixed proportional margins. Pick the regular leaf at $x+3r_0 e_1$
+in the physical period basis in spacing units. Its distance from
+$K_f$ is comparable to $r_0$, so its side is comparable to $r_0/A$.
+Its enlarged fit lies inside $\A'$ by the choice of $A$ and
+\eqref{rig}. Use its \emph{actual} fitted slope $G(X)$ in common
+coordinates divided by the current spacing. The recorded mesh box
+only bounds its diameter, which we arrange to be at most
+$\lambda r_0^{-3/2}/2$ by taking $\gamma=c_A'\lambda$ sufficiently small.
+
+In current spacing units let $P_0$ be the vertex box starting at
+$2r_0 e_1$ of side $\lfloor r_0/4\rfloor$, and put
+\[
+ w_v(X)=X_v-\avg X{P_0}-G(X)(v-\avg v{P_0}).
+\]
+Test in order
+\begin{equation}\label{slopetest}
+ \dist(G(X),\SO)\le\lambda r_0^{-3/2},\quad
+ |\avg w{D'}|\le\lambda h^{-1/2}(r_0/h)^\rho,\quad
+ |s^\alpha C_\nu X/b|\le1-2/r_0 .
+\end{equation}
+The middle tests run over aligned dyadic boxes of side $h\le r_0$
+in $\A'$, including singletons. The last ones, in physical units,
+use roots in $\A'$ through $m_i$. Record success or the first failure.
+With $E'$ the sum of squared star errors on the enlarged shell at $Y$,
+\begin{equation}\label{meanslope}
+ r_0^3\dist^2(G(Y),\SO)+\int_{\widehat\A}|\nabla w(Y)|^2\le C_A E',
+ \qquad |\avg{w(Y)}{D'}|^2\le C_A E'/h .
+\end{equation}
+Indeed \eqref{rig} gives one rotation $Q$ with gradient error squared
+$\le CE'$. Poincar\'e and the fit's normal matrix on side $\asymp r_0/A$
+give $|G(Y)-Q|^2\le C_A r_0^{-3}E'$. For the second bound double boxes
+from side $h$ to a fixed fraction of $r_0$, spending
+$Cl^{-1/2}\sqrt{E'}$ per doubling at side $l$, and compare the last
+average to $P_0$ by Poincar\'e on the shell. If $h$ already exceeds
+that fraction use the last comparison directly.
+
+The lifts, fit and orientation are fixed by the record and reference,
+so $G(Y)=\E G(X)$ and $w(Y)=\E w(X)$ in the final class. A first
+failure forces $\dist(G(Y),\SO)\ge\lambda r_0^{-3/2}/2$ by the diameter
+bound. Substituting a rounded slope in \eqref{meanslope} could give
+a nonzero left side even at an exact rigid motion. For a middle failure
+also record the box and a signed component at least $1/\sqrt3$ times
+the threshold. The cost is $C(1+\log(r_0/h))$ bits (encode the level
+relative to the largest and the address). Then
+$E'\ge c\lambda^2(r_0/h)^{2\rho}$. A last failure records a root and
+test at cost $C(1+\log r_0)$; reserve the corresponding actual zero-bit
+wall, of cost at least $cr_0^8$. These charges use disjoint shells.
+
+On success replace $G(X)$ by its polar rotation for each sample.
+This changes positions relative to the anchor by at most
+$C\lambda r_0^{-1/2}$. The point errors are $\le C\lambda r_0^\rho$,
+and averages on rectangles of comparable sides $h'$ in the test
+region are bounded by $C\lambda(h')^{-1/2}(r_0/h')^\rho$.
+Indeed maximal aligned dyadic subboxes at side $h$ cover at most
+$Ch(h')^2$ sites in a boundary layer, and $\rho<1/2$. For rectangles
+larger than $r_0$ use boundedly many comparable pieces. Thus the six
+means defining $T$ give translation error $C\lambda r_0^{-1/2}$
+and rotation error $C\lambda r_0^{-3/2}$. By \eqref{drift} the earlier
+spacing is allowed, so the position and rectangle cutoffs equal one
+for $C_1$ sufficiently large. Comparison with the reference rigid
+fit gives
+\[
+ |t_c-x|\le C\tau^{2/5}r_0+C(1+\lambda r_0^\rho)\le c_zr_0/4 .
+\]
+Near each tested edge fit on radius $m_i$. Its slope differs from
+the fitted motion by $C\lambda r_0^\rho/m_i$. Descending from it
+using the zero bits and unit gates gives edge error
+$Cb+C\lambda r_0^\rho/m_i$, below $c_1\tau$ for small $b$ and
+large $\beta$. The other star and wall cutoffs equal one by
+\eqref{drift} and \eqref{slopetest}. Since $x\in P_i$, $d_i(x)=1$
+in the trigger notation. For $|z-x|\le c_zr_0/4$ there is therefore
+an old product equal to one. Formula \eqref{exit} contributes at least
+$c\kappa\beta$ per success. At each level the center balls are disjoint.
+
+\subsection{Entropy accounting}
+Normalize the integral on any measurable $D'\subset H_j$ of positive
+weight. Apply the entropy chain
+rule in the order of the records above, giving the occupied tree before
+the fixed positions. Sorting unordered points and passing to the
+record, unordered fixed points and labeled free lifts uses only
+permutations and period shifts on each branch. It is injective with the
+record; in ordered coordinates the unordered measure has density one
+on the sorted region, so there is no labeling factorial. The reference
+mass for the fixed points in the occupied terminal boxes is bounded by
+$\prod_{Q'}(\exp(|Q'|)-1)\le e^{Ck}$. The entropy of each discrete
+choice is at most the expected prefix length times $\log2$ by Kraft's
+inequality. These chain rules apply on bounded sectors with finitely
+many records for fixed period; the original normalized density is
+bounded and its log is integrable against itself. The independent
+reference is used only after the initial conditioning.
+
+Given all positions and records, let $q$ be the conditional bit law,
+$p_X$ the product in \eqref{bits}. All deep bits are zero, since
+otherwise a selected root would be within $O(s)$, contradicting depth.
+Their gates equal one. The same holds for reserved walls, denoted by
+$\mathcal E$. Therefore
+\[
+ \HH(q)+\sum q\log p_X\le\log\sum_{q>0}p_X
+ \le-\sum_{\D\setminus\mathcal E}\psi-\sum_{\mathcal E}\psi .
+\]
+To evaluate $U_j$ with all bits zero, delete and reinsert changed
+particles separately in each increment. A selection box has $Cs^3$
+particles at most. If $i(s)$ is the installation step, the cost by
+\eqref{ind} is bounded by
+\[
+ C\sum_{s\le m_j} M_s s^3\sum_{l=i(s)}^{j-1}e^{-d_1\beta(l+1)}
+ \le C\sum_s M_s ,
+\]
+since $s^2\le R_{i(s)}$. Keep the actual exits and drop $\log h\le0$.
+Apply \eqref{comparison} with $\M=\mathcal E\cap\D$. Bound $\mu$ by
+$\bar\mu$ from above. With $s_j=\ell F_j'/3$ the principal terms are
+\begin{align*}
+ &-\beta E(Y)+\beta\bar\mu n+(n-k)(F_j-\tfrac32\log\beta-s_j)+s_jJ_F\\
+ &\quad=-\beta(E(Y)-\mu_0 n)+s_jJ_F+k(\tfrac32\log\beta-F_j+s_j)\\
+ &\quad=-\beta\Delta_\ell(Y)+h_j^*J+s_j(J_F-J)
+                 +k(\tfrac32\log\beta-F_j+s_j).
+\end{align*}
+Here we used \eqref{pressure} and then \eqref{bulk};
+$0\le J-J_F\le Ck$. Subtracting $P(M)_+$ leaves the volume term
+$-\mathcal V$, exactly zero at balance.
+Use \eqref{gap} at $Y$, which remains separated, and reserve a fixed
+fraction $c_m\beta W_+$ by \eqref{code}, independently of $\lambda,\kappa$.
+Other fixed fractions pay for annuli with delayed choices
+and the first two failures in \eqref{slopetest}, including addresses
+since $1+\log u\le C_\rho u^{2\rho}$ for $u\ge1$. A reserved wall
+pays for its omission, address and a further $\beta$. Successes use
+the exits; closed channels use at most half of $\mathcal V$. In
+particular holes in crystal and droplets in vacuum are both counted.
+There is a bounded additional code cost per isolated center apart
+from the addresses already charged. By \eqref{code} and \eqref{nets},
+\begin{equation}\label{large}
+\begin{aligned}
+ \log Z_j(D')-P(M)_+
+ &\le C_\lambda(1+\log M+\E\B_>)\\
+ &\quad+\E\left[C_\lambda(1+\log\beta+\log R_0+\log B_0)(W_0'+I')\right.\\
+ &\qquad\left.-c_m'\beta W_+-c'\beta\min(1,\eps_p,\lambda^2,\kappa)I'
+              -\mathcal V/2\right].
+\end{aligned}
+\end{equation}
+No lower bound on $m_j/M$ entered the estimate: all tests above
+$m_j$ needed for the code were covered by the auxiliary choices.
+For $M=M_j$, $\B_>=O(1)$ and $\log M\le C(1+\log R_0+j\log B_0)$.
+For large $\beta$, $W_+\ge1$ leaves $c_0\beta$ independent of the
+three small parameters and the rest gives $c_2\beta(j+1)$ by
+\eqref{nets}, including $j=0$. This proves \eqref{total}; the empty
+atom has unit weight by normalization and \eqref{exit}.
+
+\subsection{The crystalline sector on the standard period}
+For nonempty configurations off $H_j$, fix one additional particle,
+the lexicographically first in the period. Only auxiliary choices at
+$s>m_j$ remain. Now $k\le1+\sum M_s$, $\B\le Ck(1+\log M)$, and
+the selection bound on $W_+$ still holds. Discard all exits and use
+no annular tests. The full periodic tiling persists at $Y$ by the
+common labels and the pointwise error bound. Thus $J=M^3$ without
+any assumption on how labels continue around periods. Subtract
+$P_j^*$ itself. Since $s^{1/2}\gg1+\log M$ uniformly for these
+choices, the gap pays even the separate logarithms per choice. The
+extra particle costs $O(1+\log M+\log\beta)$.
+
+For the lower bound let $\mu\ge e_0$. Use \eqref{ideal} restricted
+to $\max_i|v_i|\le R_j^\rho$. This retains at least half the integral:
+after separating the mean, each displacement is a difference from
+the $P'$ average plus an independent Gaussian of variance $1/M$ per
+component. The difference has a bounded covariance proxy by
+\eqref{strong} and the nonzero Fourier modes, hence the union bound
+costs at most $CM^3e^{-cR_j^{2\rho}}$. From a fit of radius $m_j$,
+descent gives physical edge errors $\le Cb+CR_j^\rho/m_j$. Thus all
+stars pass even the earlier tests, all gates are one, and both types
+of exit vanish. With zero bits, Section~\ref{vib} identifies the
+weight up to log error $O(M^{-10})$ after the pin is dropped for
+an upper bound on the restricted integral. Forgetting the labels
+has multiplicity at most $CM^3$: pick the first point and follow
+a spanning tree, with at most one point within $\eta/4$ of each
+predicted next position. Lifts relative to the ideal positions are
+unique in the imposed range. This proves \eqref{solidlgt}.
+
+\subsection{Arbitrary connected sets of occupied blocks}\label{animals}
+For finite marked sets in $\R^3$ use the Euclidean $U_j$ and integrate
+the exits over all centers in \eqref{density}; denote this weight by
+$W_j^{\R^3}$. Tile space by half-open cubes of side $R_j$, adjacent
+if their closures touch. A block is occupied if it contains a point.
+\begin{lemma}\label{cluster}
+Suppose
+\begin{equation}\label{negative}
+ h_j^*<0,\qquad |h_j^*|R_j^3\ge\beta(j+1).
+\end{equation}
+For every finite connected set $A_1$ of $n_b\ge1$ blocks,
+\begin{equation}\label{animal}
+ \int_{\{\text{occupied blocks exactly }A_1\}} W_j^{\R^3}\,d\pi
+ \le \exp[-c_5\beta(j+1)n_b] .
+\end{equation}
+The exterior here is empty and bits are summed.
+\end{lemma}
+\begin{proof}
+Choose an integer $M\asymp(n_b+1)M_j$ with a sufficiently large
+constant. Put all blocks inside a ball of diameter less than an eighth
+of the shortest period with a further margin comparable to $M$.
+Pairs, exits and bits are unchanged. Successive insertions in the
+common ball compare $U_j$ with log error $O(M^{3-197})$ since both
+empty values vanish. The event lies in $H_j$: a nonempty tiling
+without failures could leave no open gap.
+
+A walk along a spanning tree and back through the block centers
+has length $O(n_bR_j)$. Sampling it at intervals $u>R_j$ covers
+the fixed points by $C(1+n_bR_j/u)$ balls of radius $Cu$.
+Summing over these scales gives $\B_>\le C(n_b+\log(2+n_b))$.
+For every record,
+\begin{equation}\label{charge}
+ n_b\le C(n_j+J/R_j^3).
+\end{equation}
+Indeed choose one reference particle per occupied block. If there
+is a current star failure within $cR_j$ it is covered by the last
+net, each net point accounting for boundedly many blocks. Otherwise
+the good ball about the particle is tiled in its interior, also at
+$Y$ on a slightly smaller ball. Those balls have bounded overlap.
+This proves \eqref{charge}.
+
+In \eqref{large} absorb the logarithmic factors multiplying $W_0'+I'$.
+By \eqref{nets}, \eqref{negative} and \eqref{charge} the remaining
+deduction is at least
+\[
+ c\beta(W_++I')+\mathcal V/2
+ \ge c'\beta(j+1)(n_j+J/R_j^3)\ge c''\beta(j+1)n_b .
+\]
+This absorbs $C_\lambda(1+\log M+\B_>)$ since
+$\log M\le C(1+\log R_0+j\log B_0+\log(n_b+1))$,
+and proves \eqref{animal}. No additional evolution was performed on
+the enlarged period.
+\end{proof}

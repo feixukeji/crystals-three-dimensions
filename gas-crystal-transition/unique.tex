@@ -1,0 +1,320 @@
+\section{Uniqueness below coexistence}\label{unique}
+
+Fix $\beta\ge\beta_0$ and $\mu<\mu_c(\beta)$. We prove for every
+bounded observation window $D'$ that, with $B_L=B(0,L)$,
+\begin{equation}\label{uniformtv}
+ \lim_{L\to\infty}\sup_{\xi,\xi'}
+ \|(\gamma_{B_L}^\xi)_{D'}-(\gamma_{B_L}^{\xi'})_{D'}\|_{\rm TV}=0 ,
+\end{equation}
+where the exteriors have separation $>\eta$. A small mean density
+would still allow a cluster reaching a specified window from far
+away. We will bound the probability that a particular block remains
+occupied after $j$ steps. Throughout this section $C_j$ denotes
+finite constants that may depend on $\beta,\mu,j$, but are independent
+of $L$, the exterior, and the location of the block. We first fix $j$,
+then take $L\to\infty$, and only at the end send $j\to\infty$.
+
+\subsection{Restricting the centers of the jumps}
+Use a torus of shortest period $100L$ with period lattice $100L\Lambda$.
+Keep the exterior positions in $B_{L+3}\setminus B_L$ fixed and
+leave the rest of the exterior empty. This realizes the conditional
+law \eqref{DLR} since the range is at most $2.1$. For fixed $j\ge1$
+and $0\le i<j$ run the forward rates \eqref{forward} only for centers
+in
+\[
+ \Omega_i=B\big(0,L(3/4-i/(4j))\big).
+\]
+The bits of all points, including exterior points, are installed as
+usual. Let $S_i^\Omega$ be the corresponding restricted exit. For
+$L$ sufficiently large every change and its local dependencies are
+inside $B_L$. Also $\Delta S_k^\Omega=\Delta S_k$ on each permitted
+change at step $i$ for $k<i$, by the gap $L/(4j)$ between successive
+center domains.
+
+First do the density calculation on the whole torus. Write the
+restricted density as the full time-$t$ density of step $i$ multiplied
+by
+\begin{equation}\label{restrictedfactor}
+ \exp\left\{F_{i,t}+\sum_{k<i}(S_k-S_k^\Omega)
+                       +t(S_i-S_i^\Omega)\right\}.
+\end{equation}
+Here $F_{i,t}$ is the difference of the two log corrections including
+all additive constants, distinct from the one-variable function $F_i$.
+Start with $F_{0,0}=0$ and put $F_{i+1,0}=F_{i,1}$, ignoring new
+bits. For $F=F_{i,t}$ and $b=b_{i,t}$ define
+\[
+ m(X,Y,z)=\one_{\Omega_i}(z)\exp\{t\Delta(S_i-S_i^\Omega)\},
+ \qquad \Delta F=F(Y)-F(X).
+\]
+The restricted reverse rate and the equation for $F$ are
+\begin{align}
+ b^\Omega(X,dY;z)&=b(X,dY;z)\,m(X,Y,z)e^{\Delta F},\nonumber\\
+ \partial_t F(X)&=\int\frac{dz}{R_i^3}\int
+              b(X,dY;z)(m e^{\Delta F}-1).\label{restrict}
+\end{align}
+Indeed multiply the flux identity of Section~\ref{evolution} by
+the factor \eqref{restrictedfactor} at the incoming configuration
+$Y$ and restrict the center. The earlier exit differences at the
+two ends agree, and the current one supplies the exponential in $m$.
+The outgoing rate is $S_i^\Omega$. Differentiating the proposed
+density gives exactly this balance when \eqref{restrict} holds.
+This is a multiplication identity even where a bit probability is zero.
+
+The same verification applies separately at every prescribed exterior.
+Use unordered integration only for interior particles. Divide out
+the initial factor $\exp\{\beta(\mu N_{\rm ext}-E_{\rm ext}^V)\}$,
+where $E_{\rm ext}^V$ uses the full potential on exterior pairs.
+It is finite and positive by strict separation.
+All selected and integrated particles in the
+flux identity are interior; retain the exterior positions and sum
+their bits. Thus after solving \eqref{restrict} we may run the
+restricted terminal law backwards with $b^\Omega$ and forget bits
+to recover exactly $\gamma_{B_L}^\xi$. This avoids conditioning
+the torus law on a null event of prescribed positions.
+
+\subsection{Local effect of the restriction}
+Write $D_x$ for insertion of a particle at $x$ with an arbitrary
+string, whenever legal. Put
+$d_i^\Omega(x)=\dist(x,\Omega_i^c)$, zero outside, and
+$\omega_i(x)=(1+d_i^\Omega(x))^{-197}$.
+\begin{lemma}\label{restricted}
+For fixed $j$ and sufficiently large $L$ equation \eqref{restrict}
+has a bounded solution on every step $i<j$. Uniformly for $0\le t\le1$,
+\begin{equation}\label{localrestrict}
+ |D_x F_{i,t}|\le C_j\omega_i(x),\qquad
+ \int |b^\Omega-b|(X,dY;z)\le C_j\omega_i(z).
+\end{equation}
+The rates in the second bound use the same configuration and update
+variables.
+\end{lemma}
+\begin{proof}
+For each finite period the equation is locally Lipschitz on bounded
+measurable functions with the supremum norm. Proceed by induction
+on $i$, writing $R=R_i$. The multiplier $m$ is local in a fixed
+multiple of the $R$-ball. It equals one sufficiently far inside
+$\Omega_i$ and is bounded by $B_*=\exp(C_{\rm rate}\kappa\beta)$:
+only omitted centers within $O(R)$ of the update can contribute
+to its exponent. By \eqref{summable},
+\begin{equation}\label{restrictsmall}
+ C\varepsilon_i B_*(1+\beta)(1+R)^{10}\ll1
+\end{equation}
+for any of the fixed geometric constants below.
+
+Choose $A'R$ as in Section~\ref{seven}, enlarged to include the
+dependencies of $m$. For the continuation argument allow as pairs
+all separated configurations agreeing outside the change ball about
+an allowed center, of radius at most $A'R/3$ and large enough for
+the jumps. At the start, $|\Delta F_{i,0}|\le1/4$ on all these
+pairs for $L$ large. Indeed, delete to the common part and insert
+back at most $CR^3$ points. All changed points have previous depth
+at least $L/(8j)$, so the previous step of \eqref{localrestrict}
+gives a bound $C_j R^3(1+L/(8j))^{-197}$; the initial step is zero.
+
+Work for now while $|\Delta F|\le1$ on the permitted pairs.
+To bound the growth of an insertion difference, estimate centers
+within $A'R$ of $x$ separately at the two configurations. Their
+total contribution is bounded by $C\varepsilon_i B_*$ by \eqref{rate}.
+At farther centers the update variables and $m$ are identical before
+and after insertion. With a superscript $+$ for the inserted version,
+the difference of the integrands in \eqref{restrict} is
+\begin{equation}\label{difference}
+ b\,m\int_0^1 e^{(1-u)\Delta F+u\Delta F^+}\,du\ \Delta D_xF
+       +(b^+-b)(m e^{\Delta F^+}-1).
+\end{equation}
+Terms multiplied by $m=0$ are set to zero. The first term integrates
+to a nonnegative-rate jump generator acting on $D_xF$: the far
+changes preserve feasibility of the insertion. For fixed $x$ its
+propagator contracts the supremum norm, as in Section~\ref{seven}.
+The single-point version of \eqref{rateremote} gives
+\[
+ \int|b^+-b|\le C\varepsilon_i(1+\beta)R^3 K(x,z).
+\]
+
+Apply the contraction to $D_x(F_{i,t}-F_{i,0})$, with zero initial
+value. There is one additional source, the generator in
+\eqref{difference} applied to $D_xF_{i,0}$. For the far allowed
+centers, both jumps, with and without $x$, obey the initial estimate,
+so
+\[
+ |\Delta D_x F_{i,0}|\le C_j R^3(1+L/(8j))^{-197}.
+\]
+Even the total torus rate $O_j(L^3)$ times this bound tends to zero
+at fixed $j$. Integrating the other sources therefore gives
+\[
+ \sup_x\|D_x(F_{i,t}-F_{i,0})\|_\infty
+ \le C\varepsilon_i B_*(1+\beta)(1+R^3)+o_L(1).
+\]
+Multiplying by $CR^3$ for the insertions and deletions and using
+\eqref{restrictsmall} strictly improves the continuation bound.
+Values grow at most by $O_j(L^3)$, so the solution exists to time one.
+This argument controls the change from the initial data; the initial
+insertion bound near an earlier boundary need not be small.
+
+Now set $D_t=\sup_{x,X}|D_x F_{i,t}(X)|/\omega_i(x)$. The initial
+bound follows by nesting of the domains. For $d_i^\Omega(x)\le
+3A'R$ the unweighted estimate suffices, with a constant depending
+on $j$. Otherwise near centers have $m=1$ and
+$|e^{\Delta F}-1|\le C_jD_t\omega_i(x)$ at either configuration
+by local insertion and deletion. For far centers the first term of
+\eqref{difference} remains contractive after division by $\omega_i(x)$,
+which depends only on the fixed insertion site. In the other term,
+\[
+ |m e^{\Delta F^+}-1|\le C_j(1+D_t)\omega_i(z).
+\]
+Indeed near or outside the boundary the reciprocal weight is bounded
+by $C_j$, and deep inside use the insertion bound again. Splitting
+at distance $d_i^\Omega(x)/2$ gives
+$\int K(x,z)\omega_i(z)\,dz\le C\omega_i(x)$ by the Lipschitz
+property of depth and the kernel tail. Thus
+$D_t\le C_j+C_j\int_0^t(1+D_s)\,ds$. Gronwall proves the first
+bound of \eqref{localrestrict}; inserting it in the rate formula
+proves the second. This completes the induction.
+\end{proof}
+
+\subsection{Cutting a component at the boundary of a block cube}
+Fix a sufficiently large $j$ for \eqref{negative}. Write
+$\mathbb P_L^\xi$ for the restricted terminal law with the bits
+through $m_j$ installed. Use the blocks of Section~\ref{animals}.
+About any chosen block let $Q_r$ be the blocks at maximum index
+distance at most $r$, with physical union inside $B_{L/4}$. Let
+$A_1\subset Q_r$ be a connected set containing the center,
+$n_b=|A_1|$, $b_\partial=|A_1\cap(Q_r\setminus Q_{r-1})|$, $r\ge1$.
+\begin{lemma}\label{cutlemma}
+Uniformly in the center, set and exterior, for all sufficiently
+large $L$ at fixed $j$,
+\begin{equation}\label{cut}
+ \mathbb P_L^\xi\{A_1\text{ is the occupied component of the center in }Q_r\}
+ \le e^{-\zeta_j n_b+C_j b_\partial},\qquad
+ \zeta_j=c_5\beta(j+1)/2 .
+\end{equation}
+For a full component contained in the interior region $B_{L/4}$,
+the same bound holds without the boundary term.
+\end{lemma}
+\begin{proof}
+Separate the particles $X$ in $A_1$ from the remaining particles $Y$.
+The unordered measure factors on these disjoint regions. We compare
+with the weight after deleting $X$. The earlier exit differences
+in \eqref{restrictedfactor} agree since $A_1$ lies far inside every
+center domain. By \eqref{localrestrict} the change of $F_{j-1,1}$
+is at most $C_j L^{-197}R_j^3 n_b$. For the full correction,
+\begin{align}
+ |U_j(X\cup Y)-U_j(Y)-U_j(X)|
+ &\le C\delta\sum_{x\in X,y\in Y} K(x,y)\nonumber\\
+ &\le C R_j^{-194} n_b+C_j b_\partial .\label{mixedcut}
+\end{align}
+The first line follows by telescoping twice using $U_j(\varnothing)=0$.
+In $Q_r$ every block outside $A_1$ adjacent to it is empty. Thus
+points in blocks off the boundary layer have distance at least
+$R_j$ to $Y$. Each block contains at most $CR_j^3$ points, and
+the kernel sum per point is $O(R_j^{-197})$ off the layer and
+bounded on it. For a full component the separation holds throughout.
+Replacing $U_j(X)$ by its Euclidean version costs
+$C L^{-197}R_j^3 n_b$ by insertion in a common ball.
+
+Cross pairs can increase the log weight by at most $C_j b_\partial$,
+by counting only negative interactions. In each earlier exit the
+integrand vanishes on the empty configuration; mixed terms can come
+only from centers seeing both sets. The support diameter is below
+$R_j/4$, so these centers lie within $O(R_j)$ of the boundary blocks
+of $A_1$. Their total log cost is at most $C_j b_\partial$ by
+\eqref{exit}. The exits of $X$ alone equal the full-space integrals.
+
+The bit probabilities require a comparison after summation, since
+individual strings can have zero weight. For fixed positions, hold
+fixed the strings of points on either side at distance at least
+$R_j/3$ from the other side. Their probability factors are the
+same before and after separation. The remaining points are in the
+boundary blocks or their neighbors, at most $CR_j^3 b_\partial$
+in number. For their strings the joint product of bit probabilities
+sums to one both in the combined configuration and in the two
+separate ones. In the separated weights the oscillation of the
+remaining log factors as these strings vary is at most $C_j b_\partial$:
+use deletion and reinsertion with $N_1$ for $U_j$, the same local
+volume bound for exits, and \eqref{localrestrict} for the restricted
+correction retained on $Y$. Thus after the pointwise comparisons
+of the other factors, the sum against the combined bit probabilities
+is bounded by $e^{C_j b_\partial}$ times the sum against the separated
+ones, by comparing the supremum and infimum of the remaining
+positive weight. Common zero factors are kept. All strings being
+summed in this comparison are in the interior.
+
+Consequently the integral for the event is at most the integral
+after deletion times
+\[
+ \exp\{C_j b_\partial+(C R_j^{-194}+C_j L^{-197}R_j^3)n_b\}
+ \int_{\{\text{occupied blocks exactly }A_1\}}W_j^{\R^3}\,d\pi .
+\]
+Here we relaxed the cross separation constraint. The deleted integral
+is part of the full denominator, with the blocks of $A_1$ empty.
+Use \eqref{animal}, then take $L$ sufficiently large, to obtain
+\eqref{cut}. If all neighbors outside $A_1$ are required empty,
+the same argument has no boundary costs.
+\end{proof}
+
+\subsection{Occupation of a specified block}
+For a block centered in $B_{L/10}$ choose $m\asymp L/R_j$ with
+the constant small enough that $Q_{2m}\subset B_{L/4}$. If the
+occupied center has no path to the outer layer of $Q_m$, its full
+component is inside. The number of connected sets of $n_b$ blocks
+containing a specified block is at most $26^{2n_b}$ by walking a
+spanning tree in both directions. Thus this case costs at most
+$\sum_{n_b\ge1}26^{2n_b}e^{-\zeta_j n_b}$ in probability.
+
+If there is such a path, let $A(r)$ be the component in $Q_r$.
+For $m<r\le2m$,
+\[
+ |A(r)|\ge m,\qquad
+ |A(r)\cap(Q_r\setminus Q_{r-1})|\le |A(r)|-|A(r-1)|.
+\]
+Let $\epsilon_j'=\min(1/2,\zeta_j/[2(1+C_j)])>0$ with $C_j$ from
+\eqref{cut}. At some such $r$ the boundary count is at most
+$\epsilon_j'|A(r)|$. Otherwise the sizes would grow by a factor
+greater than $(1-\epsilon_j')^{-m}$ in $m$ layers, exceeding
+$(4m+1)^3$ for large $L$. The layer can depend on the configuration.
+Summing \eqref{cut} over all possible layers and sets bounds the
+probability in this case by
+\[
+ m\sum_{n_b\ge m}26^{2n_b}e^{-\zeta_j n_b/2}=o_L(1).
+\]
+This is where it matters that $L$ can be taken large after $C_j$
+has been fixed. Together the two cases give
+\begin{equation}\label{specified}
+ \limsup_{L\to\infty}\sup_{\xi,\,\text{center in }B_{L/10}}
+ \mathbb P_L^\xi\{\text{center block occupied}\}
+ \le C e^{-c\beta(j+1)}
+\end{equation}
+with $c,C$ independent of $j$.
+
+\subsection{Returning to the original conditional law}
+On the same torus compare two reverse processes. The first starts
+from $\mathbb P_L^\xi$ and uses the restricted reverse kernels; the
+second starts empty and uses the full reverse kernels for these
+$j$ steps. Denote the second output by $P_{L,j}^{\emptyset}$,
+independent of $\xi$. First forget the last batch of bits.
+Every bounded-size cell of the comparison in \eqref{propagate}
+within $B_{L/12}$ meets boundedly many $R_j$ blocks. Thus its initial
+discrepancy probability is controlled by \eqref{specified}, uniformly
+in its location. Elsewhere use one.
+
+Compare the two rates first at the same configuration by
+\eqref{localrestrict}, then compare the full rates at different
+configurations by \eqref{rateremote}. This gives the matrices of
+\eqref{propagate} with an extra source at most $C_j$ per cell,
+at most $C_j L^{-197}$ within $B_{L/12}$, by integrating centers
+that can touch the cell. By the uniform weighted row bound, initial
+discrepancies and sources at distance $\ge cL$ from $D'$ contribute
+$O_j(L^{-6})$ in that window. For the interior sources the time
+integral is $O_j(L^{-197})$. The first output in the window has
+law $(\gamma_{B_L}^\xi)_{D'}$ by \eqref{restrict}. It follows that
+\[
+ \limsup_{L\to\infty}\sup_\xi
+ \|(\gamma_{B_L}^\xi)_{D'}-(P_{L,j}^{\emptyset})_{D'}\|_{\rm TV}
+ \le C_{D'}e^{-c\beta(j+1)} .
+\]
+The constant here is independent of $j$ because the ordered products
+in \eqref{propagate} have a common bound. Compare two exteriors to
+this same reference and let $j\to\infty$ to prove \eqref{uniformtv}.
+Integrating against the exterior distributions of any two Gibbs
+states proves equality of all bounded-window marginals. This completes
+the proof of the transition assertions under A--D, hence of
+Theorem~\ref{main} by Section~\ref{static}.

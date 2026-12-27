@@ -1,0 +1,302 @@
+\section{Evolution of the density and closure of the induction}\label{evolution}
+
+\subsection{Forward and reverse jumps}
+Run each step for one unit of time with center measure $dz/R^3$.
+For $Y=C\cup A'$ going to $X=C\cup D'$ the rate at a center and
+channel is
+\begin{equation}\label{forward}
+ \kappa\beta u_C(A')\frac{\Theta(Z_n)}{Z_n}
+   v_C(D')\Gamma_C(D')e^{\widehat H_C(D')}\,d\pi(D').
+\end{equation}
+For crystalline filling $\Theta$ is a smooth ascending step in $\log Z_n$ between
+$-2P$ and $-P$ with $P$ from Lemma~\ref{fill}; set the quotient to
+zero at zero. For empty replacement take $\Theta=1$; the rate is
+$\kappa\beta u_C(A')\delta_\varnothing(dD')$. Sum over the enabled
+choices. Lemma~\ref{fill} makes the total exit
+exactly \eqref{exit}. On positive old and new choices, the factor in
+\eqref{density} other than $e^{J_0+U_j}$ equals a common retained
+factor times the corresponding $\Gamma_C$. This identity holds also
+when the common factor vanishes.
+
+Write the time-$t$ density as $e^{A c_{j,\Gamma}}W_j\exp(-tS_j+U_t-U_j)$, using $U_t$
+as a within-step variable initialized at $U_j$, and $\Delta f=f(Y)-f(X)$.
+Solve
+\begin{align}
+ \partial_t U_t(X)&=\int\frac{dz}{R^3}
+  \sum_{D'\subset X,\ {\rm channels}}\int
+          a_{z,t} e^{\Delta(J_0+U_t)}\,d\pi(A'),\label{flow}\\
+ a_{z,t}&=\kappa\beta u_C(A')\frac{\Theta(Z_n)}{Z_n}v_C(D')
+      \Gamma_C(A')\exp(\widehat H_C(D')-t\Delta S_j),\quad C=X\setminus D'.
+ \nonumber
+\end{align}
+Denote the kernel on the right before center integration by
+$b_{j,t}(X,dY;z)$, keeping the update variables when comparing
+kernels. The empty channel has only $D'=\varnothing$, $C=X$, and
+requires $X$ outside the cut. Its reverse jump adds the integrated
+cluster $A'$.
+Multiplication by the time-$t$ density gives exactly the incoming
+measure from \eqref{forward}. Indeed
+\[
+ \int\sum_{D'\subset X} f(X\setminus D',D')\,d\pi(X)
+   =\iint f(C,D')\,d\pi(C)\,d\pi(D')
+\]
+by the binomial coefficients, also with marks. For the empty atom
+the coefficient is one. The outgoing derivative
+is $-S_j$ times the density. On each finite torus rates are bounded,
+so the linear equation on finite measures has a unique solution by
+iteration in total variation. Consequently once \eqref{flow} is solved
+it gives the forward image, preserving total mass. Its nonnegative
+integrand with the center measure is also the reverse rate from $X$
+to $Y$: the same flux identity with time running from one to zero
+recovers the initial law. This derivation applies without taking a
+quotient at a configuration of zero density. Bit installation is
+reversed by forgetting the new bits.
+
+\subsection{Derivatives of the local coefficient}
+Only centers within $CR$ of the change can see it, hence
+$|\Delta S_j|\le C_{\rm rate}\kappa\beta$. The coefficient including
+the denominator uses only a fixed multiple of the $R$-ball; in all
+exit differences cancel unaffected centers first. For any coordinate
+multi-index $|\gamma|\le7$ of the output $X$,
+\begin{align}
+ \sum_{D',\,{\rm channels}}\int|\partial_X^\gamma a_{z,t}|
+                 e^{\Delta(J_0+U_j)}\,d\pi(A')
+ &\le {\rm poly}(1+\beta+R)\,
+ e^{2E_R+C_{\rm rate}\kappa\beta-c_3\beta-c_4\beta(j+1)}
+ =:\delta_j .\label{incoming}
+\end{align}
+For order zero change $\widehat H_C(D')+\Delta(J_0+U_j)$ to
+$\widehat H_C(A')$ at cost $2E_R$. Use \eqref{ratio} in each channel
+and the $CR^3$ bound on new candidates plus the single empty choice.
+This argument even allows
+$\Theta$ replaced by $\one_{\{Z_n>e^{-2P}\}}$.
+
+We justify the polynomial loss for derivatives. Set aside the constant
+in positions $\beta\mu |A'|$ in $\Gamma_C(A')$: when $\mu<e_0$ only
+the empty channel is enabled and only an upper bound on this exponent
+is needed. All other smooth exponents
+in $a_{z,t}$ and their derivatives through order seven are polynomially
+bounded: the earlier cutoffs have inverse star transition widths
+$O((j+2)^2)$, the number of positive channels is polynomial, and the
+normalization $1+p_{i,z}$ is at least one. For $\widehat H$ use the
+convolution construction. Every cutoff factor $0<w\le1$ satisfies
+\begin{equation}\label{flat}
+ |\partial^\gamma w|
+ \le {\rm poly}(1+\beta+R)\,w(1+|\log w|)^a
+\end{equation}
+for a fixed $a$, with zero derivatives on its zero set. For the core
+this is \eqref{core}, since distances are bounded below. For a product
+$w_0$ of the local core factors the product rule gives the same bound
+with exponent seven times that of \eqref{core}, using
+$-\log h\le-\log w_0$ for each factor. For $S,1-S,e^{-\psi},1-e^{-\psi}$
+differentiate the defining formulas near their zeros: at a flat
+exponential endpoint inverse distance is bounded by a fixed power of
+$1+|\log w|$, and near the wall boundary $\psi$ grows as the inverse
+eighth power of the margin. Elsewhere ordinary bounded derivatives
+suffice. Products use additivity of negative logarithms. Split
+$1-\prod w_i=\sum_i(1-w_i)\prod_{h<i}w_h$. For a nonnegative sum
+bounded by one use its fractions $p_i$ and
+$\sum p_i|\log p_i|^a\le C_a\#\{i\}$. This handles both bit probabilities
+and the trigger. Geometric placements at a gate form at most one
+positive orbit. The inverse of $1+p_{i,z}$ has derivatives bounded by
+a polynomial times itself.
+
+On $Z_n>e^{-2P}$ split its cutoff product $w$ according to whether
+$-\log w\le H_0'$ for a large polynomial $H_0'$. On this part the
+derivative integrals are bounded by a polynomial times $Z_n$; on the
+complement by $\exp(P_3-H_0'/2)$ for another polynomial $P_3$.
+Indeed every fixed power of $1+|\log w|$ can be absorbed into half
+the exponential, and the log volume including label choices and strings
+is $O(R^3(1+\log R))$ by packing. Take $H_0'$ large enough that the
+last term is below $Z_n$. Thus the cutoff quotient in \eqref{flow}
+costs at most a polynomial times $1/Z_n$ on differentiation. Repeat
+the split for the remaining factors in \eqref{flow}, now absorbing
+$2P$, the polynomial bound for $|\Delta(J_0+U_j)|$ by insertion,
+and the exponent in \eqref{incoming}. On the first part use the
+enlarged order-zero estimate. This proves \eqref{incoming}. Crossing
+the core in an integral gives the flat zero extension from $h$;
+moving surface constraints were handled in Section~\ref{selectors}.
+At the empty channel cut, the factor $a_g$ vanishes throughout a
+neighborhood of the cut on the retained side of the reverse integral.
+These bounds justify differentiation under the local integrals.
+
+\subsection{Keeping all seven derivatives}\label{seven}
+Choose $C_{\rm rate}\kappa<c_3/4$. The fixed polynomial multiples of
+$\delta_j$ below are $\le e^{-2d_1\beta(j+1)}$ for a sufficiently
+small fixed $d_1>0$ and large $\beta$, since
+$\log R=O(1+\log\beta+j\log B_0)$. Put
+$D'=1+C\beta+\sum_{p\le7}N_p(U_j)$. For a fixed polynomial $P_4$,
+enlarged finitely often, we prove throughout the step
+\begin{align}
+ 0\le U_t-U_j&\le C\delta_j\vol(\R^3/\Gamma)/R^3,\qquad
+ \max_{p\le6} N_p(U_t-U_j)\le\delta_j P_4(D',R),\nonumber\\
+ N_7(U_t)&\le N_7(U_j)+\delta_j P_4(D',R),\label{evolve}\\
+ 1+D_{\rm vol}(U_t)&\le(1+D_{\rm vol}(U_j))e^{\delta_j P_4(D',R)} .
+ \nonumber
+\end{align}
+Here $\Gamma=LQ\Lambda$. A fixed torus has finitely many sectors. With
+the supremum norms of bounded continuous derivatives through order seven
+the right side of \eqref{flow} is locally Lipschitz by the product rule
+and the preceding domination: every existing coordinate is retained
+unchanged or deleted and every new one is an integration variable.
+This gives a local solution. Work until $N_1(U_t-U_j)$ reaches
+$cR^{-3}$ or a higher norm grows by one. A filling involves $CR^3$
+deletions and insertions at most, so $|\Delta(U_t-U_j)|\le C$ and
+\eqref{incoming} holds with the current exponential up to a constant.
+This proves the value bound and, uniformly in $X,z,t$,
+\begin{equation}\label{rate}
+ \int b_{j,t}(X,dY;z)\le C\delta_j=:\varepsilon_j .
+\end{equation}
+In particular the value at the empty configuration may increase.
+
+Call an operation near if within $A'R$ of $z$, taking this radius
+to contain all coefficient dependencies and at least three times
+the change radius. For a single far operation the exponent increment
+is bounded by $CD'R^3 K(x,z)$ by telescoping changes with $N_2$.
+A near coordinate derivative costs $CD'$ and a near deletion is
+expanded into its two terms. Integrating the center proves the
+first-order bound.
+
+For $2\le p\le7$ expand near deletions first. For far differences
+interpolate the exponent values $u_\xi$ at the difference cube by
+\[
+ \widetilde u(s)=\sum_\xi u_\xi\prod_i s_i^{\xi_i}(1-s_i)^{1-\xi_i},
+ \qquad 0\le s_i\le1.
+\]
+Integrate the mixed derivative of $e^{\widetilde u}$ over the cube.
+Coordinate derivatives commute with this operation. The exponential
+is bounded by the sum of vertex exponentials; each differentiated
+group of exponent variables gives a convex combination of the
+corresponding mixed operations over the other vertices. Far deletions
+do not affect the coefficient or the change labels.
+
+When all operations are far and occur in a single group, the term
+for the list $I'$ is exactly
+\[
+ \int b_t(X,dY)\,[\partial_{I'}U_t(Y)-\partial_{I'}U_t(X)],\qquad b_t\ge0 .
+\]
+The rate integrates the common coefficient times $e^{\widetilde u}$
+over the interpolation parameters and centers. The analogous $J_0$
+term vanishes by finite range, also for insertions. All operation
+points and feasibility of their difference cube are preserved. For
+fixed operation points $T(I')$ is unchanged; thus this is a bounded
+jump generator on the remaining coordinates, contractive in supremum
+norm after division by $T(I')$. For instance an Euler step shorter
+than the reciprocal maximum rate is a convex averaging operator;
+integration in time gives the same contraction with the time integral
+of any source bound added.
+
+In all other terms a purely far group $I''$ has at most $p-1$
+operations. Telescope the change using one further insertion, at cost
+$CD'R^3 T(I'',z)$: the changed points are within a third of the near
+radius, so their distances to far points are comparable to those from
+$z$. A group containing a near derivative instead uses its own order
+bound and attaches a near vertex to $z$ by
+$1\le CR^{200}K(x,z)$. Attach each expanded near deletion and each
+operation on the coefficient in the same way, using \eqref{incoming}.
+The trees join at $z$; integrate out this vertex by the tree estimate
+of Section~\ref{scales}. After division by $T(I')$ the resulting sources
+are bounded by $C\delta_j(D')^pR^{203p}$. This and the contraction
+prove the seventh-order estimate. Through order six even the single
+far group admits the extra insertion, giving the stronger increment
+bound. The bounds strictly improve the stopping conditions and the
+value bound excludes blowup in any fixed volume.
+
+\paragraph{Comparison of periods.}
+Fix two periods and a common ball $B'$ with empty exterior. Let $D_t''$
+be the supremum of first-operation discrepancies divided by $\varpi$
+for this comparison, over configurations, operations and positions.
+Outside the region of centers in $B'$ at distance $>2A'R$ from its
+boundary, estimate the two flows separately. If $x$ is within $4A'R$
+of the boundary, the first-order bound suffices with loss
+$CR^{197}\varpi(x)$. Otherwise the kernel tail begins at half the
+boundary distance, since the corresponding ball about $x$ embeds in
+the common interior.
+
+Inside the common region the coefficients are identical. The exponents
+there differ by at most $CR^3 D_t''\varpi(z)$ by telescoping, as the
+changes stay well inside. For near $x$ use
+$\varpi(z)\le CR^{197}\varpi(x)$ and compare the differentiated
+exponents at the two configurations separately by $D_t''\varpi(x)$.
+For far $x$ the common rate multiplying the jump of the discrepancy
+is again contractive, now divided by $\varpi(x)$. The remaining
+difference of exponentials is bounded by
+$(e^u+e^{u'})|u-u'|$ times the far first-increment bound, with the
+same interpolation for a deletion. Since
+$\int_{B'}K(x,z)\varpi(z)\,dz\le C\varpi(x)$ by splitting at half the
+boundary distance, we get
+\[
+ D_t''\le D_0''+\delta_j P_4(D',R)\int_0^t(1+D_s'')\,ds .
+\]
+Gronwall and the supremum over comparisons prove \eqref{evolve}.
+
+\paragraph{Removing the common log weight.}
+At the end of the step set
+\begin{equation}\label{subtract}
+ c_{j+1,\Gamma}=c_{j,\Gamma}+A^{-1}U_{t=1}(\varnothing),\qquad
+ U_{j+1}=U_{t=1}-U_{t=1}(\varnothing).
+\end{equation}
+The value bound gives the required increment of $c_{j,\Gamma}$.
+All operations in \eqref{ind}, all jump differences, and the two
+sector probabilities are unchanged. The constant is common to the
+entire period, including the empty atom.
+For a finite Euclidean configuration let common balls increase to
+infinity. First operations are uniformly Cauchy; empty-set normalization
+recovers values by insertion, also uniformly in time if the current
+empty value is subtracted. The seventh-order bounds give convergence
+through order six on compact separated sectors by successive compactness
+and uniqueness of the value limit. The volume comparison persists.
+The rules commute with rigid motions on the corresponding periods:
+for a reflection invert all basis labels as well, using the inverted
+test partition. The Euclidean version is therefore invariant. Summing
+\eqref{evolve} after \eqref{subtract} gives \eqref{ind}.
+
+\subsection{Order of choices}
+There are two dependencies worth spelling out. First, $N$ uses the
+curvature and strip estimates, independently of the displacement
+threshold $C_1\lambda$. The endpoint errors depending on this threshold
+are made small by increasing $\beta_0$. The fixed gain $c_0$ comes
+from the second line of \eqref{code}, which is uniform in the slope
+mesh. Thus reducing $\lambda$ after choosing $N$ does not reduce the
+gain used to absorb $C_N\lambda^2$. The gain per level $c_2$ may
+decrease with $\lambda$ or $\kappa$; it only has to remain positive.
+
+Second, at step $j$ the spacing comparison \eqref{drift} uses only
+completed increments. Neither the choice of spacing nor the proof
+of \eqref{total} uses the incoming estimate for that step. With this
+understanding, the choices can be made in the following order.
+\begin{center}\small
+\begin{tabular}{@{}p{.31\linewidth}p{.62\linewidth}@{}}
+\toprule
+Choice & Constraint\\\midrule
+Potential, $q_c$, loss bounds, $q_*,I$ & First obtain the static
+gap and pinning inequality; fix any perturbation before choosing Taylor radii.\\
+$\epsilon_1,\epsilon$, buffers & Preserve the list and core margins in
+\eqref{pair} and \eqref{strong}.\\
+Chart and shell factors, $C_H$, $A_1,A_2,A,c_z,c_1$ & Provide all
+overlaps, continuation and interior margins; choose the fit multiple before $A$.\\
+$\tau$, position mesh, $b$, $\delta$ & Make the rigidity errors small
+in the fixed shapes, and the descent error small compared with $c_1\tau$.
+Fix the norm budget in \eqref{ind}.\\
+$L_0,L_*,N,C_1$, net constants, $B_0$ & Cover coefficient supports;
+absorb gradient discrepancies in the two exchanges; ensure previous
+supports and comparison periods fit. Require exit and bit dependence
+diameters from earlier steps below $R_j/4$.\\
+$c_0,\eps_p,\lambda,\gamma,\kappa$ & Reserve the fixed gain from \eqref{code};
+absorb $\eps_p+C_N\lambda^2$ in it, choose the slope mesh, then make
+$C_{\rm rate}\kappa<c_3/4$.\\
+$d_1,d_2,\beta_0$ & Use the resulting positive $c_2,c_4$ for the rate
+exponent; absorb polynomial and logarithmic losses last.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take $C_{\rm rate}$ large enough also to bound the change of the
+exit integral restricted to \emph{any} subset of centers, by the
+same support estimate. In particular the choices give
+\begin{equation}\label{summable}
+ \sum_{i\ge0}(1+\beta)\varepsilon_i(1+R_i)^{20}
+        e^{C_{\rm rate}\kappa\beta}\le Ce^{-c\beta}.
+\end{equation}
+The extra exponential will be used when centers are restricted.
+The bit radii at step $j$ itself are also less than $R_j/4$ for
+large $\beta$ since $m_j\le\sqrt{R_j}$.

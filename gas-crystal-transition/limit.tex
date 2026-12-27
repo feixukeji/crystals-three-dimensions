@@ -1,0 +1,507 @@
+\section{Selecting the phase and restoring the defects}\label{limit}
+
+\subsection{Conditioning and the cost of fixing the phase}
+Fix $\beta,\mu$ and take the comparison periods $M\ell_j\Lambda$ with
+$j\to\infty$. Write $P_j^0$ for the original unmarked periodic gas
+and $P_j^f$ for the normalized density \eqref{density} after installing
+bits through $m_j$ and completing steps $0,\ldots,j-1$. By
+\eqref{forward}--\eqref{flow} there is a reverse Markov kernel
+$\mathcal R_j$ with $P_j^f\mathcal R_j=P_j^0$. First forget the last batch of bits;
+then reverse each step and forget its new bits in decreasing order.
+The period is large enough for every step in this list.
+
+Use the terminal events
+\[
+ E_g=\{\varnothing\}\quad(h_\infty^*\le0),\qquad
+ E_s=H_j^c\setminus\{\varnothing\}\quad(h_\infty^*\ge0),
+\]
+using each separately in case of equality. For either allowed choice
+$\alpha=g,s$,
+\begin{equation}\label{conditioning}
+ -\log P_j^f(E_\alpha)\le C(1+\log M+\log\beta)+o(1).
+\end{equation}
+Indeed the sign is eventually strict if the limit is nonzero, and
+otherwise \eqref{balanceerror} applies. Now use \eqref{total} and
+\eqref{solidsector}--\eqref{solidlgt}; $e^{A c_{j,\Gamma}}$ cancels. In the gas case
+take $\widehat P_j^f=P_j^f(\cdot\mid E_g)=\delta_\varnothing$.
+In the solid case we further select an orientation and an origin
+within $E_s$. On the complete lattice use
+\begin{equation}\label{trial}
+ \nu_j(dv)=Z_M(1/M)^{-1}\exp[-K_{0,M}(v)-|v|^2/(2M^2)]\,dv .
+\end{equation}
+This mass is larger than the one used to compute the free energy.
+The field is centered with $\PP(|v_i|>h')\le Ce^{-c(h')^2}$ by the
+Fourier and tilt bounds. Condition on $\max|v_i|\le R_j^\rho$, whose
+probability tends to one. Put $x_i=\ell_j i+v_i/\sqrt\beta$, give
+every particle zero bits and forget the labels. Denote the image by
+$\widehat P_j^f$. The top fit and the walls give edge error
+$\le Cb+CR_j^\rho/m_j$ in physical units. Thus for large $j$ all gates
+are one, all earlier crystalline triggers vanish by \eqref{drift},
+every empty-channel annulus meets the lattice, and the core
+factors are one. The periodic interpolation is a small Lipschitz
+perturbation of the identity, so no other interactions enter.
+
+In one labeled lift, with $n=M^3$, the complete weight identity
+following \eqref{strong} reads
+\[
+ \log W_j(X,0)-\tfrac32 n\log\beta
+ = n[\beta(\mu-e(\ell_j))+u_*(\ell_j)-\tfrac32\log\beta]
+       -K_{0,M}(v)+O(M^{-10}).
+\]
+The left side includes the Jacobian from positions to $v$. Thus the
+only variable log discrepancy up to this error is the negative mass
+term. Label multiplicity is at most $CM^3$ as in \eqref{ot}. Also
+\[
+ 0\le\log Z_M(M^{-3/2})-\log Z_M(1/M)
+ \le CM^3\int_{M^{-3/2}}^{1/M}m\,dm\le CM,
+\]
+since the point variance stays bounded on this interval. Applying
+\eqref{solidsector} and \eqref{massresult} and dropping the negative
+mass term gives on the trial support
+\[
+ \log\frac{d\widehat P_j^f}{dP_j^f(\cdot\mid E_s)}
+ \le \log Z_j(E_s)-P_j^*+C(1+M+\log M)
+ \le C(1+M+\log M+\log\beta).
+\]
+The first term is the integral of the whole crystalline sector,
+including other labelings and particle counts. For
+$\widehat P_j^0=\widehat P_j^f\mathcal R_j$, conditional Jensen under
+the common kernel and the entropy chain rule now give in both cases
+\begin{equation}\label{relative}
+\begin{aligned}
+ \Ent(\widehat P_j^0\mid P_j^0)&\le\Ent(\widehat P_j^f\mid P_j^f)\\
+ &=\Ent(\widehat P_j^f\mid P_j^f(\cdot\mid E_\alpha))
+       -\log P_j^f(E_\alpha)=o(M^3).
+\end{aligned}
+\end{equation}
+Both the trial and the restored laws are invariant under inversion
+and under
+$\ell_j\Lambda$, by translation of the indices and covariance of
+the rates under translation of the particles and the center. For
+inversion use $v_i\mapsto-v_{-i}$ in \eqref{trial}. The gas laws are
+invariant under all translations.
+
+By \eqref{incoming} and \eqref{evolve} a reverse rate integrated over
+all changes at a given center in step $i$ is at most
+$\varepsilon_i=C\delta_i$ for every input. A bounded window $D'$ is
+touched at that step with probability at most
+\begin{equation}\label{rare}
+ C\varepsilon_i(1+\diam(D')/R_i)^3,\qquad
+  \sum_i(1+\beta)\varepsilon_i(1+R_i)^{20}\le Ce^{-c\beta},
+\end{equation}
+by integrating possible centers and using exponential decay in
+$\beta(i+1)$. A touch includes any insertion or deletion in the
+window, including the insertion of a cluster by a reverse empty
+replacement. The bound is uniform in the starting configuration,
+so there is no conditioning probability in its denominator.
+The periodic lifts of $\widehat P_j^0$ have a locally weakly
+convergent subsequence in the vague topology, by the packing bound
+and diagonal compactness. Its limit $P_\beta$ is invariant under
+$\LL=\ell_\infty\Lambda$ by \eqref{drift}.
+
+\subsection{The Gibbs equations from local entropy}
+Take a bounded open box $D'$ and a larger box $A'$ containing its
+closed $2.1$-neighborhood. Place at least $c_{A'}M^3$ translates of
+this pair by $\ell_j\Lambda$ in the torus with disjoint larger boxes
+and with smaller boxes farther apart than $2.1$. A fixed sparse
+sublattice with a period boundary strip removed suffices. Given the
+complement of the union of small boxes the original law has product
+conditional distribution there, by finite range. The relative entropy
+chain rule, followed by the lower bound for entropy relative to a
+product by the sum of marginal relative entropies, yields a sum over
+boxes. Reduce the conditioning in each summand to its own
+$A'\setminus D'$ by convexity: the comparison kernel depends only
+on this region. All terms are equal by discrete translation invariance,
+so, with $\gamma_{D'}$ given by \eqref{DLR},
+\begin{align*}
+ \Ent(\widehat P_j^0\mid P_j^0)
+ \ge c_{A'} M^3 \E_{\widehat P_j^0}
+ \Ent\big(\widehat P_j^0(dX_{D'}\mid X_{A'\setminus D'})
+                        \mid\gamma_{D'}(dX\mid X_{A'\setminus D'})\big).
+\end{align*}
+The expected single-box total variation distance tends to zero by
+\eqref{relative} and Pinsker's inequality.
+
+Inserting one point and canceling the factorial shows that the
+conditional intensity is at most
+$C_\beta=\exp\{\beta(\mu+(1+4.2/\eta)^3\|W_-\|_\infty)\}$,
+where $W_-=\max(-W,0)$. Use the total variation estimate first for
+continuous compactly supported counting tests inside the small box,
+bounded by packing. The limit intensity is therefore dominated by
+$C_\beta\,dx$; in particular fixed box boundaries are empty almost
+surely. At exteriors without boundary points the conditional integration
+of any continuous local test is continuous. Indeed there are finitely
+many sectors, $e^{-\beta V}$ extends continuously by zero, domination
+follows from packing, and the denominator is at least one. This works
+even for exterior pairs at the core distance.
+
+Taking $A'$ large enough also to contain the support of the test and
+passing to the limit gives $P_\beta\gamma_{D'}=P_\beta$. A monotone
+class argument and consistency inside larger boxes give \eqref{DLR}
+on all bounded Borel sets. In particular core equalities have probability
+zero. An empty collar wider than the range shields any finite admissible
+pattern inside; a small open set of positions then has strictly positive
+weight in \eqref{DLR}. This verifies the defect assertion in
+Section~\ref{intro}.
+
+In the gas case the input is empty. By \eqref{rare} and packing, the
+mean number in a unit cube is $\le Ce^{-c\beta}$, also in the limit.
+Average this translation invariant Gibbs state over rotations with
+Haar probability; covariance of \eqref{DLR} preserves the Gibbs
+property and the intensity bound. In the rest of this section and
+Section~\ref{mixing} we use $P_\beta$ for the crystalline limit.
+
+\section{Mixing and positional correlations}\label{mixing}
+For fixed $\beta$, rarity of the changes alone gives only an error
+uniform in separation. To obtain a limit we first prove mixing of
+the input, then approximate the reverse process by local randomizations.
+
+\subsection{Mixing of the complete lattice}
+Consider two fixed-size index windows far apart on the period before
+conditioning \eqref{trial}. Take disjoint enlarged coordinate boxes
+of side comparable to $r$ around them, with $r$ a small fraction of
+their separation and at most $cM$. Couple three stationary fields as
+in Section~\ref{coupling}. The first shares its noises in the first
+box with the second and in the other box with the third. All remaining
+noises are independent. Start the second and third independently;
+their joint marginal stays a product, also under the stationary time
+average. For each pair \eqref{couple} at $m=1/M$ gives
+\[
+ \E\sum_{\text{inner box}} |U-V|^2\le C(r^2+r^3/M)\le Cr^2 .
+\]
+The three-way coupling survives removal of the extensions by weak
+compactness and lower semicontinuity. Average a common shift of the
+two windows over an index cube of side $cr$. Each index occurs with
+bounded multiplicity, hence the mean squared discrepancies on the two
+windows with the independent copies average at most $C_{\rm win}/r$.
+The joint expectation for the first field and the product expectation
+for the independent fields are invariant under this shift. For bounded
+Lipschitz cylinder functions their covariance is therefore
+$O_{\rm win}(r^{-1/2})$ by Cauchy. The conditioning in \eqref{trial}
+changes expectations by $o(1)$.
+
+Along a further subsequence the displacement fields have a local
+limit by point tails. Taking the volume limit first gives mixing for
+bounded Lipschitz cylinder tests, and then for all $L^2$ functions
+by finite-dimensional approximation and conditional expectations.
+The map to unlabeled configurations is measurable and equivariant
+under lattice translations. Its image $P^f$ is the local limit of the
+input trial laws with the deterministic bits suppressed: for a fixed
+window the probability that a site beyond index distance $s$ enters
+is bounded for large $s$ by
+$\sum_{l\ge s}C(1+l)^2e^{-c\beta l^2}$, also for periodic lifts.
+Approximate first by finitely many indices. The limiting input is
+strictly separated from the core by the uniform edge control.
+
+\subsection{Propagation of a difference}
+The exponential in \eqref{flow} sees the whole configuration.
+To control this dependence divide the period into basis cells of
+side $\ell_j$ (or any sides between $1/2$ and two fitting the period)
+and call a cell discrepant if its marked configurations
+in two copies differ. In reverse step $i$ put $R=R_i$. If the
+$A'R$-ball about $z$ with a one-cell margin contains no discrepancy,
+the choices, integration variables and local coefficients agree.
+The total variation difference of rate measures in these variables
+is bounded by
+\begin{equation}\label{rateremote}
+ C\varepsilon_i(1+\beta)R^3
+       \sum_{b\ {\rm discrepant}}(1+\dist(b,z))^{-200}.
+\end{equation}
+Delete each exterior to its common part and restore the other one,
+so each intermediate configuration is separated. For each changed
+exterior particle use the second insertion bound \eqref{evolve}
+against the $O(R^3)$ interior changes; there are boundedly many
+particles per cell. The exponential difference inequality and the
+two total rate bounds give \eqref{rateremote}. With any nearby
+discrepancy use $2\varepsilon_i$.
+
+Couple jumps using the common part of these finite measures and
+separate jumps for the remainders. For nearby discrepancies one may
+use separate jumps throughout. A common local change creates no new
+discrepancies. A different jump affects only cells within $CR$ of
+the center. In increasing reverse time the probabilities $p_a$ of
+cell discrepancies thus satisfy $p'\le K_i p$ in integral form with
+\[
+ (K_i)_{ab}=C\varepsilon_i\left[
+  \one_{\{\dist(a,b)\le C'R\}}+
+  (1+\beta)R^3(1+\dist(a,b))^{-200}\right].
+\]
+Here use distances between cell origins, enlarging $C'$ for centers
+able to affect $a$. The center measure of such centers is bounded.
+Consequently
+\begin{equation}\label{propagate}
+ \sup_a\sum_b (1+\dist(a,b))^6(K_i)_{ab}
+     \le C(1+\beta)\varepsilon_i(1+R_i)^9=:\lambda_i',
+                 \qquad\sum_i\lambda_i'<\infty .
+\end{equation}
+The weighted row norm is submultiplicative by the triangle inequality.
+Thus the ordered product of $e^{K_i}$ on any segment has norm bounded
+by $\exp(\sum_i\lambda_i')$. Forgetting bits does not increase
+discrepancies.
+An extra rate of unmatched jumps gives an additive source vector
+whose entry for a cell is the integrated extra rate able to touch
+it. The same bound applies to propagation from each time of insertion
+of a source, by variation of constants.
+
+\paragraph{Two truncations.}
+Omit steps $i\ge n$, forgetting their bits. By \eqref{rare} the
+per-cell discrepancy just before step $n-1$ is bounded by
+$C\sum_{i\ge n}\varepsilon_i$. By \eqref{propagate} the final
+discrepancy probability in a fixed window is at most a window-dependent
+constant times this sum, uniformly for $j>n$.
+
+Next, for fixed $n$ retain the input in a ball of radius
+$D\gg A'R_{n-1}$ about the observation window, delete the rest and
+run only centers at distance at least $D/4$ inside its boundary,
+still using the original period. Initial discrepancies are at distance
+$\ge D-O(1)$ and omitted centers add a source bounded by $C\varepsilon_i$
+only at distances $\ge D/2$. Variation of constants with
+\eqref{propagate} bounds the window error by $O_{\rm win}(D^{-6})$.
+For two windows more than $4D$ apart first truncate to the union of
+the balls. In each ball's rates delete the other ball: by
+\eqref{rateremote} the extra error per center is
+$C_n\varepsilon_i D^{-197}$ by the kernel tail, with the same bound
+on the per-cell source. The two center domains are disjoint and
+the resulting generator is a sum of generators each seeing only one
+ball. Thus conditional on the inputs the two randomizations are
+independent with error still tending to zero.
+
+In these comparisons no matching of nearby particles is needed.
+Each coupled jump agrees exactly on the common part of its rate
+measure. A discrepancy elsewhere only changes the probability of
+using the remainder, as quantified by \eqref{rateremote}. In particular
+the truncation estimates apply to arbitrary bounded observables in
+the windows, with the error multiplied by twice their supremum norm.
+
+For fixed $n,D$ these truncated kernels pass to the limit on continuous
+bounded local tests. Indeed the volume comparison in
+Section~\ref{seven} gives convergence of $U_t-U_t(\varnothing)$ uniform in time on
+fixed compact separated sectors, and the local coefficients already
+use the common Euclidean approximation. To see continuity at a strictly
+separated input without points on the ball boundary, dominate the jumps
+by Poisson proposals of intensity $C\varepsilon_i\,dz/R_i^3$ with
+the unused probability assigned to no jump. Their number has a
+uniform Poisson tail at fixed $n,D$. For any finite proposal sequence
+sum over the finitely many retained subsets and integrate inserted
+coordinates. At loss of a placement the cutoffs extend by zero;
+crossings of the core use the flat factor $h$. All new points are
+strictly separated almost surely on accepted changes. The denominator
+is cut off by $\Theta$, and the integrands and sector counts are bounded
+for fixed $n,D,\beta$. Successive dominated convergence followed by
+the proposal tail bound proves the claim. Choose radii avoiding the
+at most countably many with positive probability of a boundary point
+under $P^f$; the translated ball uses the same radius.
+
+For bounded continuous local functions $f,g$ take separated windows
+at displacement $\ell_j v$, $v\in\Lambda$. At fixed $n,D$ first
+let $j\to\infty$, replacing their conditional joint expectation by
+the product of the two ball functions with the errors just estimated,
+uniform for $|\ell_\infty v|>5D$. The limiting functions are translates
+of fixed bounded functions of the input. Use mixing of $P^f$ as
+$|v|\to\infty$, and then let $D\to\infty$ and $n\to\infty$.
+The single-window expectations have the same approximation bounds.
+Thus
+\begin{equation}\label{mix}
+ \lim_{\substack{y\in\LL\\|y|\to\infty}}\E_{P_\beta} f(X)g(X-y)
+                         =\E_{P_\beta}f\,\E_{P_\beta}g .
+\end{equation}
+Density of continuous local functions and translation isometry
+extend this to $L^2$.
+
+\subsection{The jump in density and the sign of the bulk term}
+In the limit input, the particle at the origin label has probability
+$\le Ce^{-c\beta r^2}$ of displacement exceeding $r$. Summing the
+tails of other labels gives probability $\le Ce^{-c\beta}$ of another
+entering $C_0$. Couple input and output using \eqref{rare}, passing
+jointly to a subsequence. Agreement on a slightly larger open window
+is closed for vague convergence, by testing with continuous functions
+supported in it. Therefore for $0<r<\ell_\infty/3$,
+\begin{equation}\label{peak}
+ P_\beta\big(\{N_{B(0,r)}=N_{C_0}=1\}^{\,c}\big)
+       \le Ce^{-c\beta r^2}+Ce^{-c'\beta}.
+\end{equation}
+Integrating the tail and using bounded cell counts gives
+$\E\sum_{x\in X\cap C_0}|x|^2\le C/\beta$. A fixed radius gives
+$\rho_s=r_{\rm s}(\ell_\infty)+O(e^{-c\beta})$.
+
+At any zero of $h_\infty^*$ the two constructions give subgradients
+$\rho_g,\rho_s$ of the pressure by Section~\ref{balance}. They are
+separated uniformly for large $\beta$. This proves the derivative
+inequalities in Theorem~\ref{main}. Subgradients at increasing
+parameters are ordered, so there can be only one such zero. The same
+ordering excludes a gas constructed above $\mu_c$ or a crystal
+constructed below it: the former would have smaller density than
+the crystal at $\mu_c$, the latter larger density than the gas
+there. Thus
+\begin{equation}\label{sign}
+ h_\infty^*<0\quad(\mu<\mu_c),\qquad
+ h_\infty^*>0\quad(\mu_c<\mu\le K).
+\end{equation}
+In particular, for each fixed $\beta,\mu$ strictly on the gas side,
+\eqref{negative} holds for all sufficiently large $j$.
+
+\subsection{The limiting displacement at low temperature}
+To locate the maximum exactly, first take a sequence $\beta\to\infty$,
+$\mu_c\le\mu\le K$, passing to a subsequence with
+$\ell_\infty\to\ell_*$. At each temperature take the infinite-volume
+input constructed above. We claim that every subsequential local
+limit of its scaled displacement field $v$ is the centered Gaussian
+field with covariance symbol $H_{\ell_*}^{-1}$. Write $\mathscr H_\ell$
+for the lattice operator with symbol \eqref{phonon} and put
+$\omega(k)=\sum_{p\in D}|e^{ik\cdot p}-1|^2$. For a finitely
+supported vector $u$, let $\widehat u(k)=\sum_i u_i e^{-ik\cdot i}$.
+Then
+\begin{equation}\label{covbound}
+ \E v_i=0,\qquad
+ \E|\langle u,v\rangle|^2
+      \le C\langle|\widehat u|^2/\omega\rangle_k .
+\end{equation}
+Indeed apply the variance inequality to \eqref{trial} before
+conditioning. The zero mode contributes $O_u(M^{-1})$, and the
+remaining sum converges by integrability of $|k|^{-2}$ in dimension
+three, using dyadic shells near zero. The conditioning disappears
+in the volume limit at fixed temperature. Uniform point tails give
+convergence of moments in both limits.
+
+For a smooth bounded cylinder function $f$ with bounded first
+derivatives we have
+\begin{equation}\label{ibp}
+ \E\partial_{i,a} f(v)=\E f(v)(\mathscr H_{\ell_*}v)_{i,a}.
+\end{equation}
+To see this, integrate by parts in the unconditioned \eqref{trial}.
+The wall factors extend by zero with zero derivative; equivalently
+use the quadratic extensions followed by \eqref{wallmom}. The mass
+force is $O(M^{-2})$ in $L^1$. At scale $s$, at most $Cs^3$ walls
+involve a given site. By \eqref{wallmom} even after multiplication
+by $Cs^\alpha/\sqrt\beta$ and summation their total force is
+$O(e^{-c\beta})$ in $L^1$. Each correction list contributes at most
+$C\delta t^{-160}(1+t)^2/\beta$ by \eqref{smoothbound} and the
+difference moments; there are $O(t^3)$ relevant roots. The finite
+pair forces differ from the quadratic forces by $O(\beta^{-1/2})$
+in $L^1$ by Taylor expansion, with an exponentially small error off
+the cutoff plateau. These bounds apply before either limit. Only
+the finite-range linear force remains, proving \eqref{ibp}.
+
+Choose finitely supported real $q_n$ with
+$\widehat q_n\to H_{\ell_*}^{-1}\widehat u$ in $L^2(\omega\,dk)$:
+cut out a small ball at zero and approximate by trigonometric
+polynomials, preserving conjugate symmetry. The norm is finite by
+\eqref{korn}. Then $\mathscr H_{\ell_*}q_n\to u$ in the norm on the
+right of \eqref{covbound}, and
+$\langle q_n,u\rangle\to
+ \langle\widehat u^*H_{\ell_*}^{-1}\widehat u\rangle_k=:a_u$.
+Multiply \eqref{ibp} with $f=e^{it\langle u,v\rangle}$ by the
+components of $q_n$, sum and take the limit. The characteristic
+function solves $\phi'(t)=-t a_u\phi(t)$, proving the claim.
+In particular there is no random constant translation in this limit.
+By the coupling in \eqref{peak} and bounded counts, the expected
+point measure of the restored crystal in $C_0$, pushed forward under
+$x\mapsto\sqrt\beta x$, converges along this subsequence to the
+Gaussian probability with covariance
+$\Sigma=\langle H_{\ell_*}^{-1}\rangle_k>0$.
+
+\subsection{The exact maximum of the density}
+
+By \eqref{DLR} and cancellation of the factorial on insertion, the
+continuous intensity is
+\[
+ \rho_\beta(x)=\E e^{\beta A(x)},\qquad
+ A(x)=\mu-\sum_{y\in X}V(|x-y|).
+\]
+Continuity follows by domination as for the conditional kernels.
+When $A(x)\ge-1$ each core term is at most
+$1+|\mu|+(1+4.2/\eta)^3\|W_-\|_\infty$.
+All relevant distances then have a fixed gap above the core since
+$B$ diverges. By the derivative bound away from the core and packing
+in a slightly enlarged ball, $A$ has a uniform Lipschitz bound in
+$B(x,1/\beta)$ for large $\beta$ on this event. Comparing to the
+average there configuration by configuration gives
+\[
+ \rho_\beta(x)\le e^{-\beta}+C\beta^3\E N_{B(x,1/\beta)}.
+\]
+At any fixed positive distance from the lattice this gives an
+exponentially small bound by \eqref{peak} on the bounded number of
+neighboring cells. Near zero we need control of two derivatives:
+symmetry and concentration alone would allow two nearby maxima.
+
+Write $p_\beta(y)=\beta^{-3/2}\rho_\beta(y/\sqrt\beta)$. For a
+fixed sufficiently small $d_2>0$ we show
+\begin{equation}\label{lone}
+ \sum_{|\gamma|\le6}
+  \int_{|y|<d_2\sqrt\beta}|\partial^\gamma p_\beta(y)|\,dy\le C.
+\end{equation}
+Write $L(x,X)=e^{\beta A(x)}$. Inserting a point in \eqref{DLR}
+gives, for nonnegative measurable $F$,
+\[
+ \E\int L(x,X)F(x,X)\,dx
+     =\E\sum_{x\in X}F(x,X\setminus\{x\}).
+\]
+For fixed $\beta$ differentiation under the expectation is allowed
+through order six by \eqref{core} and packing. Put $x=y/\sqrt\beta$
+and $B_\Sigma=\sum_{z\in X}B(|x-z|)$. Where $L>0$,
+$|\partial_y^\gamma L|/L$ is bounded by a polynomial in $\beta$
+and $1+\beta B_\Sigma$, by \eqref{core} and bounded smooth derivatives.
+At zeros all derivatives vanish. For $B_\Sigma>C_0'$ with
+$C_0'>2(1+|K|+(1+4.2/\eta)^3\|W_-\|_\infty)$, multiplication
+by $L$ makes the contribution exponentially small. Else the ratio
+is polynomially bounded in $\beta$.
+
+Change variables back to $x$, canceling the factor $\beta^{-3/2}$,
+and apply the insertion identity to the ratio. On the sum side
+evaluate the ratio at $(x,X\setminus\{x\})$ and the following event
+on $X$ itself. In a fixed collection of lattice cells covering the
+interaction neighborhood of $B(0,d_2)$ with room to spare, require
+one particle per cell within $d_3$ of its site, where
+$0<d_3<d_2\ll\inf I/3$ preserves all pair-list and core margins.
+The probability of failure is $O(e^{-c\beta})$ by \eqref{peak};
+packing then absorbs the polynomial bound. On success only the
+particle at the central site contributes. Write $v'_i$ for the
+scaled deviations in these cells. At that particle
+\[
+ |\nabla_y\log L|\le C\sum_i|v'_i|,\qquad
+ |\partial_y^\gamma\log L|\le C\beta^{1-|\gamma|/2}
+              \quad(2\le|\gamma|\le6).
+\]
+Indeed the forces at ideal positions cancel in opposite pairs,
+and the Hessians are bounded within the margins. All fixed moments
+of the $v'_i$ on success are bounded by integrating \eqref{peak}.
+The chain rule proves \eqref{lone}.
+
+In the scaled ball one unit inside the boundary, \eqref{lone}
+gives a uniform $C^3$ bound: multiply each derivative through order
+three by a translated unit cutoff and integrate its mixed derivative
+once along each coordinate axis. Hence on compact sets $p_\beta$
+converges in $C^2$ along the subsequence to the Gaussian density,
+by compactness and the weak limit just proved. Outside a large fixed
+scaled ball and inside $|y|<d_2\sqrt\beta/2$, the supremum tends
+uniformly to zero as the fixed radius increases: a height bounded
+below would give a ball of uniformly positive mass by the Lipschitz
+bound, contradicting the tails in \eqref{peak}. For physical distances
+at least $d_2/3$ use the exponential bound above. The Gaussian has
+a unique maximum at zero and strictly negative definite Hessian
+near zero. Uniform convergence confines every maximum to that
+neighborhood; strict concavity and inversion symmetry locate it
+at zero. This is uniform in the stated range of $\mu$, since any
+counterexample sequence admits the subsequence used in the proof.
+
+\subsection{Periods and correlations}
+
+Let $A_k=\E\sum_{x\in X\cap C_0} e^{ik\cdot x}$. Then
+\[
+ 1-C_{k_0}/\beta\le\Re A_k\le |A_k|\le1+Ce^{-c\beta}
+\]
+by the second moment and \eqref{peak} with fixed radius. Take three
+basis vectors of $2\pi\Lambda^*$ and increase $\beta_0$ so these
+coefficients are all nonzero. A period $t$ of the intensity must
+satisfy $e^{ik\cdot t}=1$ for all three, hence belongs to $\LL$.
+Every period of the law is a period of the intensity, and the law
+is already $\LL$-invariant. This proves both period assertions.
+
+Apply \eqref{mix} to the complex cell sum and its conjugate to obtain
+\eqref{corr}. For the smooth windows in Theorem~\ref{main}, the
+complex sum weighted by $\varphi(x-y)$ has expectation $A_k$ for
+every $y$, by splitting the intensity integral into lattice cells.
+Write $y=v+t$ with $v\in\LL$ and $t$ in a closed fundamental cell.
+The family indexed by $t$ is compact in $L^2$ by bounded local
+counts and continuity. A finite net makes \eqref{mix} uniform over
+that family. This proves the same limit in all real directions.

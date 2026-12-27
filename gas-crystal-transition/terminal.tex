@@ -1,0 +1,480 @@
+\section{What the forward evolution determines}\label{terminal}
+
+Call a law stationary if it is invariant under all translations.
+We work under A--D at fixed $\beta$ and $\mu\le K$. Starting with a
+stationary Gibbs state $P$, let $X^{\rm in}$ be its configuration and
+$X_j$ the input to step $j$, with bits through $m_j$. We will show
+that in any fixed window the positions stabilize, and that their
+limiting law determines $P$. We will also identify what two nonempty
+limits have in common.
+
+\subsection{From a Gibbs state to a law of paths}
+On the period $\Gamma=M\ell_j\Lambda$ write $A=a(M\ell_j)^3$ and
+let $P_\Gamma$ be the original periodic probability. Take the marginal
+of $P$ in the part $D'$ of a fundamental parallelepiped at distance
+greater than three from its boundary, leaving the rest empty. Denote
+this law on the torus by $Q_\Gamma$. Then
+\begin{equation}\label{seamentropy}
+ \Ent(Q_\Gamma\mid P_\Gamma)=o(A)\qquad(M\to\infty).
+\end{equation}
+Indeed condition first on the exterior of $D'$ in $P$. The empty
+collar has reference mass one and prevents interactions across the
+period cut. By \eqref{DLR} the log density ratio on the conditional
+support is at most
+\[
+ \log\Xi_\Gamma-\log\Xi_{(D')^{-3}}+C\beta M^2 ,
+\]
+where the second integral is free with a further boundary layer of
+width three removed. It bounds the conditional denominator from below;
+only the negative part of the cross energy needs a bound, given by
+packing. Use Section~\ref{balance} and convexity of relative entropy.
+We use the same letters for the path laws obtained by adjoining to
+both measures the forward kernel of \eqref{bits}, \eqref{forward}.
+The entropy in \eqref{seamentropy} is unchanged, and bounds every
+marginal relative entropy.
+
+Here is the infinite-volume construction. At step $i$ use independent
+Poisson proposals of intensity $\kappa\beta\,dz\,dt/R_i^3$, with
+independent random numbers to sample the change, including rejection
+by \eqref{exit}. A proposal reads and changes points only within
+$CR_i$: in particular $\widehat H$ in \eqref{forward} is the common
+Euclidean function of Section~\ref{exchange}. To determine a fixed
+window, trace proposals back in time. The expected number of chains
+of length $l$ is at most $C_{i,{\rm win}}^{l+1}/l!$, since the first
+ball must meet the window, successive balls intersect and the times
+are ordered. Thus a finite random region suffices almost surely.
+Installing bits reads a further $O(m_i)$ neighborhood and uses
+independent uniforms at the particles. Induction over finitely many
+steps and a countable exhaustion of space give a measurable process.
+One may order local data relative to the center to implement the
+sampling equivariantly under translations. The transition laws commute
+also with rotations by Sections~\ref{selectors} and~\ref{seven}.
+
+For fixed $j$, couple the construction through $X_j$ to that from
+$Q_\Gamma$ by using the same original points in $D'$ and the same
+randomness there. The probability of disagreement in a bounded window
+tends uniformly to zero as its depth inside $D'$ tends to infinity,
+by the chain bound. Consequently expectations of spatial averages on
+the torus tend to the corresponding stationary expectations. This
+applies to bounded measurable local tests, sums over local particles
+by packing, and counts of jumps with centers in a unit box by Poisson
+domination. The strip of bounded depth has vanishing volume fraction.
+
+Under $P_\Gamma$ the conditional path backwards from $X_j$ uses precisely
+the rates \eqref{flow}. Indeed the two flux measures agree at each
+jump, and on holding intervals the log density derivative is the
+reverse total rate minus the forward total rate. Multiplication over
+the intervals gives the reverse path formula, with deterministic
+forgetting at bit installations. Equivalently the flux identity can
+be integrated with tests of both endpoints, successively over ordered
+jump times; zero-density configurations carry no flux. By \eqref{rate}
+the number $J_i'$ of jumps in step $i$ therefore satisfies
+\[
+ \log\E_{P_\Gamma}e^{J_i'}\le(e-1)\varepsilon_i A/R_i^3 .
+\]
+Apply $\E_Q Z\le\Ent(Q\mid P')+\log\E_{P'}e^Z$ to the two path laws
+and take $M\to\infty$ at fixed step. The stationary mean number of
+jumps per unit volume is at most $C\varepsilon_i/R_i^3$. Each jump
+deletes and inserts at most $CR_i^3$ points. The intensity of these
+changes counted at their locations equals that counted at their
+centers: in a large cube the difference is bounded in expectation
+by the contribution of centers within $CR_i$ of its boundary.
+Thus the expected number per unit volume of point changes from $X_j$
+onward is bounded by
+\begin{equation}\label{changetail}
+ b_j'=C\sum_{i\ge j}\varepsilon_i,\qquad b_0'\le Ce^{-c\beta}.
+\end{equation}
+In each bounded window there are almost surely only finitely many
+point changes. Retained points keep their old bits. Write $Y_\infty$
+for the eventual point set and call the eventual values of each
+installed bit on these points the terminal bits.
+
+\subsection{Recovering the initial state}
+\begin{lemma}\label{recover}
+Among stationary Gibbs states with zero terminal bits almost surely,
+the law of $Y_\infty$ determines the initial state.
+\end{lemma}
+\begin{proof}
+For $0\le\phi\in C_c(\R^3)$ put
+\[
+ f_y(X)=\exp\{-\textstyle\sum_{x\in X}\phi(x-y)\},\qquad
+ F(X)=\int_{\R^3/\Gamma}f_y(X)\,dy,\qquad
+ L_{j,\Gamma}=\mathcal R_j F ,
+\]
+using periodic lifts in $f_y$. Use the reverse rates on every legal
+marked input, even one with zero bit weight. For the expectation $g_s$
+of the final $F$ over any remaining segment of the reverse path,
+including $L_{j,\Gamma}$ at its start, we claim
+\begin{equation}\label{uniforminsert}
+ \sup_{x,X}|D_xg_s(X)|\le C_\phi
+\end{equation}
+uniformly in $M,j,s$. Here $D_x$ is any legal marked insertion.
+One insertion changes $F$ by at most $|\supp\phi|$ by integration
+over its translates. For the coupling of Section~\ref{mixing}, the
+matrix majorant $K_i$ in \eqref{propagate} is symmetric. Hence its
+column sums have the same bound as its row sums, and the column
+norm of any ordered product of the exponentials is at most
+$\exp(\sum_i\lambda_i')$. Starting from one discrepant cell the
+expected total number of discrepant cells is bounded by this constant.
+Each contains boundedly many points in either copy. This proves
+\eqref{uniforminsert}, including segments starting within a step.
+
+In increasing reverse time $s$, $g_s$ evaluated at the current state
+is the conditional expectation martingale with terminal value $F$.
+A jump in step $i$ changes $g_s$ by at most $C_\phi R_i^3$ by
+deletion down to the common part and insertion. Deterministic bit
+removal gives no martingale jump. For fixed $j$ and
+$|w|C_\phi\max_{i<j}R_i^3\le1$ we have
+\begin{equation}\label{martmgf}
+ \log\E_{P_\Gamma}\!\left[
+ e^{w(F(X^{\rm in})-L_{j,\Gamma}(X_j))}\mid X_j\right]
+ \le C_{\phi,j}Aw^2 .
+\end{equation}
+Indeed $g_s$ solves the backward equation for the bounded reverse
+generator $\mathcal L_s$ in finite volume. Dividing
+$(\partial_s+\mathcal L_s)e^{wg_s}$ by $e^{wg_s}$ leaves just the
+rate integral of $e^{w\Delta g_s}-1-w\Delta g_s$. By \eqref{rate}
+this is at most $C_\phi w^2 A\varepsilon_i R_i^3$ on that step.
+Integrate the expectation inequality from any starting state.
+
+Apply the entropy inequality with both signs of $w$ to
+\eqref{martmgf}. After division by $A|w|$ the error is at most
+$\Ent(Q_\Gamma\mid P_\Gamma)/(A|w|)+C_{\phi,j}|w|$.
+First send $M\to\infty$ at fixed $j,w$, then $|w|\downarrow0$.
+Since $\E_{Q_\Gamma}F(X^{\rm in})/A\to P f_0$, this proves
+\begin{equation}\label{recovermean}
+ \lim_{M\to\infty}A^{-1}\E_{Q_\Gamma}L_{j,\Gamma}(X_j)=P f_0 .
+\end{equation}
+
+For two initial states with the same terminal point law, sample a
+common $Y_\infty$ and conditionally independently sample the two
+histories, including their random numbers, given this set. These are
+regular conditional laws on standard Borel spaces. Couple each history
+to its own torus approximation as above, supplementing the randomness
+at the cut. In the interior the two infinite-volume inputs at step $j$
+can differ only by changes counted in \eqref{changetail}: points
+retained in both histories to the end already have identical old
+bits. Thus the limsup, as $M\to\infty$, of the expected marked
+symmetric difference per volume on the two tori is at most $2b_j'$.
+Use \eqref{uniforminsert} along the deletion and insertion path
+between them and then \eqref{recovermean}. The initial expectations
+of $f_0$ differ by at most $2C_\phi b_j'$. Now let $j\to\infty$.
+The Laplace functional determines the point law.
+\end{proof}
+
+\subsection{The normalizing integral on larger periods}
+Let $Z_{j,M}=\int W_j\,d\pi$ for $M\ge M_j$, with the common factor
+removed as in \eqref{density}. We need the following order of limits:
+\begin{equation}\label{denominator}
+ \lim_{j\to\infty}\lim_{M\to\infty}
+ \frac{\log Z_{j,M}-M^3(h_j^*)_+}{A}=0 .
+\end{equation}
+In particular on the strict solid side the empty atom alone gives
+too small a denominator. By \eqref{subtract} and translation invariance
+the increment of $c_{i,\Gamma}$ is
+\[
+ \frac1{R_i^3}\int_0^1\int b_{i,t}(\varnothing,dY;0)\,dt .
+\]
+For fixed $i$ it has a limit $\alpha_i$ as the shortest period tends
+to infinity. All changed points are in a fixed ball and the local
+coefficients coincide. Telescope the exponent difference from the
+empty set by at most $CR_i^3$ insertions. The comparison of periods
+in Section~\ref{seven} bounds the discrepancy of each insertion by
+$C_i(1+d)^{-197}$ in a common ball with margin $d\to\infty$.
+The rate bound gives domination by $\varepsilon_i/R_i^3$ for the
+increment. Apply dominated convergence to the sum on the standard
+periods $M_j\ell_j\Lambda$ in the formula preceding
+\eqref{presslimit}. This gives the identity
+\begin{equation}\label{exactpressure}
+ \beta p=\sum_{i\ge0}\alpha_i+r_{\rm s}(\ell_\infty)(h_\infty^*)_+ .
+\end{equation}
+For fixed $j$, $\log Z_{j,M}=\log\Xi_\Gamma-Ac_{j,\Gamma}$, so its
+limit per volume is $\beta p-\sum_{i<j}\alpha_i$.
+Now \eqref{bulkdrift} proves \eqref{denominator}.
+
+\subsection{A local observation at a particle}
+For a nonnegative compactly supported Lipschitz function $\varphi$
+supported in $B(0,d)$ set
+\begin{equation}\label{rooted}
+ f(X,x)=\int_{\SO}\exp\{-\textstyle\sum_{y\in X}
+                 \varphi(Q(y-x))\}\,dQ,\qquad
+ T_f(X)=\sum_{x\in X}f(X,x).
+\end{equation}
+On a torus take one root per period image class and use the lift
+for its neighbors. Only proper rotations are averaged. Use the same
+formula on a finite list of relative vectors, including zero, and
+denote the resulting function by $f_{\rm list}$. It is bounded by
+one and Lipschitz on lists of fixed size, even with repetitions.
+Take the list of indices $p\in\Lambda$, $|p|\le C(1+d)$, with a
+sufficiently large fixed factor. By the interior chart estimates
+of Section~\ref{criterion}, at every root of depth greater than a
+constant $C_f$ in a record this list contains all particles in the
+support of the test. Indeed continue the inverse chart on a ball
+containing the observation ball with a proportional margin. Its
+gradient is bounded, and the image contains the required index
+ball on enlarging the margin. The common labels and small pointwise
+errors preserve the inclusion for every sample.
+
+On the complete comparison lattice of side $L$ at mass $L^{-3/2}$,
+take the expectation
+\begin{equation}\label{listref}
+ a_{j,L}(f)=\E f_{\rm list}
+ \big((\ell_j p+\beta^{-1/2}(v_p-v_0))_{|p|\le C(1+d)}\big).
+\end{equation}
+Fix any accumulation value $a_j(f)$ as $L\to\infty$, once for each
+$j,f$. This number is common to all records, periods $M$ and input
+states. Only differences enter \eqref{listref}, so the constant mode
+at this mass cancels. We will compare states using the same numbers
+without having to identify a limiting displacement field.
+
+\begin{lemma}\label{observe}
+For each real $\xi$ one may add $\xi\E(T_f-a_j(f)n)$ to the left
+side of \eqref{comparison} at the cost of adding
+\[
+ C(D_*+\J+1+|\M|)+C_{\beta,f}\xi^2 M^3
+\]
+to the right side, for $M$ sufficiently large for the test.
+The first constant is independent of $f$.
+\end{lemma}
+\begin{proof}
+Use the coupling of \eqref{tangententropy} with extended walls,
+$L\ge M$ and $m=L^{-3/2}$. Put $B'=M_1+m^2 I$ as a quadratic form
+and $\mathcal E_1=\E M_1(u-v)$. In \eqref{tangentcost} write
+$l_c=l(v)-\E l(v)$. The force estimate proved immediately after
+that equation is
+$\E\|l_c\|_{(B')^{-1}}^2\le C(D_*+k+|\M|)$.
+It includes all shells by \eqref{pair}, \eqref{smoothbound}:
+the difference of the two pair forces is bounded by
+$C(|\Delta Dv|+|a||D^0v|)$ by first changing the difference,
+then the offset, and the bounded paths to the four shells give the
+same dual estimate. Use only half of the convexity term:
+\[
+ \E\langle l_c,u-v\rangle-c\E\|u-v\|_{B'}^2
+ \le (2c)^{-1}\E\|l_c\|_{(B')^{-1}}^2-(c/2)\mathcal E_1 .
+\]
+The remaining estimates from \eqref{firstvar} through \eqref{stress}
+use just the intrinsic marginal and the mean geometry. Thus this
+negative term is still available before either limit is taken.
+
+Write $a_{j,L}^{\rm ext}$ for \eqref{listref} with the same wall
+extension. We claim
+\begin{equation}\label{listcost}
+ |\E(T_f-a_{j,L}^{\rm ext} n)|
+ \le C_{\beta,f}M^{3/2}(D_*+\J+\mathcal E_1)^{1/2}.
+\end{equation}
+The fixed roots and those of depth $\le C_f$ number at most
+$\min(C_f' k,CM^3)$ by packing; boundedness suffices for them.
+Increase $C_f$ so that at each remaining root the list and paths
+to its vertices fit in the inner box of its group in
+Section~\ref{coupling}. Rotate each actual list by $Q_i^T$, which
+preserves \eqref{rooted}. Its difference from the list
+$\ell_j p+\beta^{-1/2}D^0_{i,i+p}v$ is
+\[
+ a_{it,p}+\beta^{-1/2}D^1_{i,i+p}(u-v)
+              +\beta^{-1/2}(D^1-D^0)_{i,i+p}v ,
+\]
+in the common chart, at one fixed dyadic size $t$ covering the list.
+For the first term the sum over roots of squared maxima is at most
+$C_f(D_*+k)$ by \eqref{listframes}. For the second, telescope the
+physical vectors along the paths. Their lengths and overlap are
+bounded in terms of $f$, so the analogous sum in expectation is
+$\le C_{\beta,f}\mathcal E_1$. For the last term the expected
+squared maximum at one root is $\le C_{\beta,f}\theta_{it}^2$ by
+the point variance bound from \eqref{point}, \eqref{strong}.
+Apply \eqref{listframes} again.
+
+Now couple the intrinsic field separately on each group to the
+complete field. The first inequality of \eqref{couple} bounds the
+expected sum of squared edge discrepancies by $C$ in the inner box.
+Summing along the same short paths costs $C_f$ per group for the
+squared errors in all relative lists there. There are $O(\J)$
+groups. The complete expectation is the same at each root by index
+translation and cubic symmetry, with changes of direct axes permuting
+the list. Separate couplings suffice since we compare sums of
+expectations. Lipschitz continuity and Cauchy--Schwarz over at most
+$CM^3$ roots prove \eqref{listcost}.
+
+By Young's inequality the right side of \eqref{listcost} times
+$|\xi|$ is at most
+\[
+ (c/4)\mathcal E_1+D_*+\J+C_{\beta,f}'\xi^2M^3 .
+\]
+Absorb the first term. Remove the extensions at fixed sizes as in
+Section~\ref{frames}, using bounded convergence for the list test,
+then send $L\to\infty$ along the chosen subsequence. No limit of the
+coupling cost is needed. With no free particles use $n=k\le CM^3$
+and the same Young inequality directly.
+\end{proof}
+
+\subsection{The integral with rewards}
+Let $D_0$ count current star failures as in Section~\ref{records}
+and $B_s$ count the particles with bit one at a fixed installed
+scale $s$. For a large fixed $d_0'$ put
+\[
+ V_{\rm hole}(X)=|\{y:B(y,d_0')\cap X=\varnothing\}| .
+\]
+Write $h'=h_j^*$ and for a sufficiently small constant $c>0$ set
+\begin{equation}\label{reward}
+ B_{j,s}=c\left[\beta D_0+\frac{\beta B_s}{(1+s)^3}
+           +(h')_+V_{\rm hole}+\min(1,(-h')_+)\,n\right].
+\end{equation}
+\begin{proposition}\label{rewarded}
+Uniformly for $M\ge M_j$ sufficiently large for the test,
+\begin{align}
+ \log\int W_j e^{B_{j,s}+\xi(T_f-a_j(f)n)}\,d\pi
+ &\le M^3(h')_++C(1+\log M+\log\beta+M^3/R_j^3)
+        \nonumber\\
+ &\quad+C_{\beta,f}\xi^2 M^3 .\label{rewardbound}
+\end{align}
+On $E_s=H_j^c\setminus\{\varnothing\}$ with both rewards omitted
+one has, for all $M\ge M_j$,
+\begin{equation}\label{largeclean}
+ \log Z_{j,M}(E_s)\le M^3h'+C(1+\log M+\log\beta+M^3/R_j^3).
+\end{equation}
+Here the subscript in $E_s$ denotes the solid sector.
+\end{proposition}
+\begin{proof}
+Split into the empty atom, $H_j$, and the remaining nonempty sector.
+On each sector of positive integral normalize the displayed integrand
+\emph{including} the rewards. Its log integral equals the entropy of
+this law plus the expected log integrand. All rewards are bounded
+in fixed volume. The chain rule of Section~\ref{records} applies to
+this law: the prefix bound holds for any distribution, the independent
+reference is drawn from its conditional law before the last subdivision,
+and the conditional bit entropy plus expected log bit weight is still
+bounded by the log sum over the allowed support. Keep the bit reward
+separate. Apply Lemma~\ref{observe} to the final conditional free
+coordinates, and use the same volume identity preceding \eqref{large}.
+This adds just $C_{\beta,f}\xi^2 M^3$ and increases the constant of
+the existing errors by an amount independent of the test.
+
+For each record the geometry of the mean gives
+\begin{equation}\label{holes}
+ V_{\rm hole}(X)\le a\ell_j^3(M^3-J),\qquad n\le C(J+k).
+\end{equation}
+Indeed every point of a counted cell at $Y$ lies within bounded
+distance of a vertex, hence of its sample position. Choose $d_0'$
+larger than this bound. Each free vertex is in a complete fan of
+counted cells, with volumes bounded below and bounded incidence.
+On $H_j$, $B_s\le Cs^3 M_s$ by the size of a selection box.
+Thus \eqref{code} pays for the first two rewards and the $k$ part
+of the last one from a small fixed fraction of
+$\beta c_*(D_*+b_*)$ in \eqref{gap}. The rest of the two volume
+rewards is at most $\mathcal V/4$ by \eqref{holes}. To see that
+there is room, divide the static gap first into fixed positive
+fractions for the rewards, the reserve proportional to $\beta W_+$,
+delayed choices and the two failures in \eqref{slopetest}, leaving
+one for $CD_*$. The charges for a reserved wall and successful
+replacements are unchanged. Closed channels use at most
+$\mathcal V/2$. The estimate \eqref{large} therefore holds with
+smaller positive coefficients and $\mathcal V/4$ in place of
+$\mathcal V/2$, apart from the quadratic error. In particular the
+logarithmic multiple of $W_0'+I'$ is still absorbed at low temperature
+by \eqref{nets} and $W_0'\le CW_+$. The total number of boxes at
+levels above $R_j$ is bounded by $CM^3/R_j^3$ by a geometric sum.
+This proves the required bound on $H_j$.
+
+On $E_s$ use the artificial fixed root of Section~\ref{records};
+only auxiliary choices above $m_j$ occur. All stars pass, all bits
+are zero and the tiling persists at $Y$, so $J=M^3$ and
+$V_{\rm hole}=0$. In particular the principal term is $M^3h'$.
+For arbitrarily large $M$ we count the tree by levels:
+\[
+ \B\le C k(1+\log R_j)+CM^3/R_j^3,\qquad
+ k\le1+\sum_{s'>m_j} M_{s'} .
+\]
+The first term counts at most $k$ occupied boxes per smaller level;
+the second counts all larger boxes. By \eqref{code}, including the
+bound for $\J$, the cost per auxiliary choice is at most
+$C(1+\log s'+\log R_j+\log\beta)$ besides the $CD_*$ error.
+It is absorbed by a fixed multiple of $\beta\sqrt{s'}$ from the gap,
+since $s'>m_j\ge\sqrt{R_j}/2$. The extra root and the remaining
+logarithm in \eqref{comparison} cost $C(1+\log M+\log\beta)$.
+This proves \eqref{largeclean}. With the rewards, the particle term
+is covered by $M^3(-h')_+$ since $n\le CM^3$. Finally the empty
+atom gives log weight $c(h')_+ A\le M^3(h')_+$ for small $c$.
+Adding the three integrals proves \eqref{rewardbound}.
+\end{proof}
+
+\subsection{The point process seen from a particle}
+For stationary $Y$ of intensity $\rho(Y)$ put
+$t_f(Y)=\E\sum_{x\in Y\cap[0,1)^3} f(Y,x)$.
+Write $\bar B_{j,s}$ for the expectation per volume of \eqref{reward}
+in the full-space process (use the empty-ball probability at zero
+for the volume fraction). Apply the entropy inequality to the
+$X_j$ marginal in \eqref{seamentropy} with the exponent in
+\eqref{rewardbound}. Its reference law is $W_j\,d\pi/Z_{j,M}$.
+At fixed $j,s,\xi$ let $M\to\infty$. The local coupling and the
+fixed-$j$ normalization in \eqref{denominator} give
+\begin{align}
+ \bar B_{j,s}+\xi\{t_f(X_j)-a_j(f)\rho(X_j)\}
+ &\le r_{\rm s}(\ell_j)(h_j^*)_+-\beta p+\sum_{i<j}\alpha_i
+       \nonumber\\
+ &\quad+CR_j^{-3}+C_{\beta,f}\xi^2 .\label{expectreward}
+\end{align}
+Except for the quadratic term the right side tends to zero by
+\eqref{exactpressure}. First take $\xi=0$. Each nonnegative
+contribution to $\bar B_{j,s}$ tends to zero for each fixed $s$.
+By \eqref{changetail} terminal bits are zero: apply the bound on
+the count of bits equal to one in each fixed window, then intersect over windows of
+an exhaustion and the countably many scales.
+
+Along a subsequence the current star failures eventually disappear
+in each fixed window almost surely, by summable bounds on growing
+windows. Positions there and in a fixed enlargement have stabilized.
+Since $\ell_j\to\ell_\infty$ and $a_j\to3\tau/8$, the limiting stars
+pass at this tolerance: the gap through $1.32$ in
+Section~\ref{criterion} separates the twelve neighbors from the
+other points also in the limit. If any particle is present, applying
+the ball tiling argument there on arbitrarily large balls gives
+coverage of all space by the continued FCC cells. In particular
+every ball of a fixed radius meets the set. Thus
+\begin{equation}\label{branches}
+ Y_\infty=\varnothing\quad\text{or}\quad
+ Y_\infty\ \text{tiles space by the cells of Section~\ref{criterion}} .
+\end{equation}
+By \eqref{sign} and the last two rewards, below $\mu_c$ the limiting
+intensity is zero, while above $\mu_c$ the probability of an empty
+ball of radius $d_0'$ at zero is zero. These conclusions pass to
+the limit by local stabilization.
+
+Next drop $\bar B_{j,s}$ and use both signs of $\xi$. A point change
+affects only boundedly many roots within the range of $f$, by packing.
+Thus $t_f(X_j)$ and $\rho(X_j)$ converge to their terminal values by
+\eqref{changetail}. Taking $j\to\infty$ in the limsup of the absolute
+error, then $|\xi|\downarrow0$, gives
+\begin{equation}\label{rootlimit}
+ t_f(Y_\infty)-a_j(f)\rho(Y_\infty)\longrightarrow0 .
+\end{equation}
+For every law supported on the tiled alternative the intensity is
+bounded below by the reciprocal volume of a covering ball. Dividing
+\eqref{rootlimit} by that intensity and comparing any two such laws
+eliminates the common sequence $a_j(f)$.
+
+For clarity, let $\mathcal A$ denote averaging a law over $\SO$.
+For $Y$ with the law of a tiled limit, the measure obtained by
+counting particles $x$ and recording $(x,\tau_{-x}Y)$ is, in
+expectation, $\rho(Y)\,dx$ times a probability on rooted sets.
+Indeed for each event of the rooted set its first marginal is
+translation invariant, and the unit cube determines the factor.
+This probability is the Palm law, including the root. For
+$\mathcal A\operatorname{Law}(Y)$ its Laplace functional at $\varphi$
+is $t_f(Y)/\rho(Y)$, by rotation of the first marginal. Hence the
+rotation-averaged Palm law $\Pi$ is common to all tiled limits,
+since nonnegative compactly supported Lipschitz tests determine it.
+
+Take a fixed ball $D'$ large enough to contain a particle surely.
+Sharing the contribution of a test $g$ equally among its roots there
+gives
+\begin{equation}\label{palminverse}
+ (\mathcal A\operatorname{Law}(Y))g
+  =\rho(Y)\int_{D'}dx\int\Pi(dZ)
+                \frac{g(\tau_x Z)}{N_{D'}(\tau_x Z)} .
+\end{equation}
+Set the quotient to zero at zero count. Taking $g=1$ recovers
+$\rho(Y)$; taking all bounded measurable $g$ recovers the entire
+averaged law. The forward map on laws is affine and commutes with
+rotations. Since rotation averages of stationary Gibbs states are
+stationary Gibbs states, Lemma~\ref{recover} proves that all initial
+states with almost surely tiled limits have the same rotation average.
+All those with almost surely empty limits agree even before averaging.

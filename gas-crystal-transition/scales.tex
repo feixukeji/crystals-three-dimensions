@@ -1,0 +1,385 @@
+\section{The sequence of finite-volume densities}\label{scales}
+
+Work on $\R^3/(LQ\Lambda)$, $Q\in\SO$, with separation $>\eta$.
+Each particle may carry a string of bits with counting measure, and
+$\pi$ includes this measure when bits are present. Set
+\[
+ R_j=\lceil\beta^2\rceil B_0^j,\qquad
+ m_j=2^{\lfloor\log_2\sqrt{R_j}\rfloor},\qquad
+ \alpha=1/8,\qquad \rho=1/16 .
+\]
+$B_0$ is a large fixed integer. Put $M_j=100R_j$.
+At step $j$ each particle has one bit for each dyadic $s$ from 1 to
+$m_j$. With $\Gamma=LQ\Lambda$ and $A=aL^3$ the input density is
+$e^{A c_{j,\Gamma}}W_j$, where
+\begin{equation}\label{density}
+ W_j=\exp\{\beta\mu n+J_0+U_j-\sum_{i<j}S_i\}
+          \prod_{\{x,y\}}h(|x-y|)\prod_{x,s\le m_j}w_{x,s}(\sigma_{x,s}),
+ \qquad J_0=-\beta E .
+\end{equation}
+Initially $U_0=c_{0,\Gamma}=0$. New bits are sampled independently given positions;
+previous functions ignore them. The nonnegative $S_i$ are exit rates.
+The correction $U_j$ accounts for inflow. Each evolution preserves the
+total integral including the common factor. We set $W_j(\varnothing)=1$
+by transferring the log weight of the empty configuration to this
+factor at the end of each step.
+
+\subsection{Locality}
+On an open sector of separated configurations, an operation is either
+one coordinate derivative or the difference between presence and absence
+of a particle with its entire string. Derivatives can repeat; a difference
+point occurs only once and is distinct from the derivative points.
+All corners of a difference cube are subsets
+of one separated configuration. For a list $I'$ of operations let
+\[
+ K(x,y)=(1+\dist(x,y))^{-200},\quad
+ T(I')=\sum_{\text{trees on }I'}\prod_{ab\ {\rm edges}}K(x_a,x_b),
+ \quad N_p(U)=\sup_{|I'|=p}\frac{|\partial_{I'}U|}{T(I')}.
+\]
+The singleton tree weighs one. The integral or separated sum of $K$
+outside radius $r$ is $O((1+r)^{-197})$. Integrating a vertex out of
+a tree costs a constant at bounded degree: partition by its nearest
+neighbor among incident vertices, reconnect the others to that neighbor
+using the triangle inequality, then integrate the remaining edge.
+
+Define $D_{\rm vol}(U)$ as the least bound on the difference of first
+operations at $x$ for identical configurations in a common ball $B'$,
+empty outside, on two periods, divided by
+$\varpi(x)=(1+\dist(x,\partial B'))^{-197}$. The ball diameter is at
+most a quarter of each shortest period. Arbitrary exteriors cost at most
+$C N_2$ more by successive deletion. We include Euclidean space on
+finite sets as an infinite period when taking limits. A gives
+$N_p(J_0)\le C\beta$ through order seven: all operations on a pair
+must be at its endpoints, at distance at most $2.1$, and a single
+endpoint has boundedly many partners. Its empty-exterior discrepancy
+vanishes.
+
+For a small fixed $\delta$ we require $U_j(\varnothing)=0$ and
+\begin{equation}\label{ind}
+ D_{\rm vol}(U_j)+\sum_{p=1}^7 N_p(U_j)\le\delta,\qquad
+ \max_{1\le p\le6}N_p(U_{i+1}-U_i)\le e^{-d_1\beta(i+1)}\quad(i<j).
+\end{equation}
+In addition $0\le c_{i+1,\Gamma}-c_{i,\Gamma}\le
+ R_i^{-3}e^{-d_1\beta(i+1)}$. We require a Euclidean invariant
+version of $U_j$ through order six. Step $i$
+is performed for $L\ge L_* R_i$, with $L_*$ fixed large enough for
+all its local rules. Thus for $B_0$ large the input to step $j$ is
+available on the smaller comparison period $L=100\ell R_j$. All rules
+are read on local lifts.
+
+\subsection{What a bit tests}
+In a lattice coordinate box $v+[-s,s]^3$ fit an affine function to
+positions by least squares with equal weights. Slopes are always expressed
+in Euclidean coordinates. Compare the fit on $v+[-2s,2s]^3$ with those
+on the 27 boxes of radius $s$ centered at $v+su$, $u\in\{-1,0,1\}^3$
+in basis coordinates. Evaluate the child minus parent fit at the child
+center and at its translates by $se_i$, $1\le i\le3$. For $s=1$ include
+the residual at each vertex of the radius-one box. Include the entire
+$G$-orbit with multiplicities. Call the resulting linear tests $C_\nu$,
+rooted at $v$. They kill affine functions. Uniformly in scale,
+\begin{equation}\label{fit}
+ |(C_\nu)_k|\le Cs^{-3},\qquad \sum_k |(C_\nu)_k|\le C,\qquad
+ |C_\nu v'|^2\le Cs^{-1}\sum_{\text{patch edges}}|\nabla_e v'|^2.
+\end{equation}
+Indeed the scaled normal matrix divided by the number of sites is
+uniformly invertible. Subtract the average and use discrete Poincar\'e
+for the last bound. Column sums at each scale are bounded since only
+$Cs^3$ roots occur. If all descending comparisons in a box satisfy
+$|C_\nu X|\le b s^{-\alpha}$, every vertex is within $Cb$ of the top
+fit. Follow a child containing the vertex at each level: four evaluations
+bound the affine discrepancy throughout that child by $Cb s^{-\alpha}$;
+sum the geometric series and the last residual. This controls every
+unit edge relative to the fitted slope.
+
+Use smooth steps made from $S$ in Section~\ref{intro}. An upper test at
+$A$ equals one through $A$, zero from $2A$ on, unless both endpoints
+are specified. For a prescribed star, multiply descending steps on all
+distance errors between two tolerances, and for every unassigned
+particle an ascending step between $1.26\ell$ and $1.31\ell$ for
+distance from the center. Use direct orientations, determined by the
+sign on the three basis steps; the determinant stays away from zero
+on the support. For a specified connected patch multiply the star tests
+and require distinct labels to occupy distinct particles. Use the
+patch of roots in $C_Hs\operatorname{conv}(D)\cap\Lambda$ with one extra
+layer of needed endpoints, $C_H$ a large integer. It is connected:
+in integer units the polytope has coordinate bound $C_Hs$ and
+$\ell^1$ bound $2C_Hs$; reduce two largest nonzero absolute coordinates
+at a time, splitting an even axial remainder by one step first.
+
+At a particle $x$ sum over these placements rooted there and divide
+by $|G^+|$, with tolerances $\tau,2\tau$, where $b\ll\tau\ll q_*$.
+Call the result $g_{x,s}$. The spacing used is that of the step at
+which $s$ is installed. Positive placements form one orbit with the
+same value by the shared-neighbor rule. In a complete good region the
+gate is one. Define
+\[
+ \psi(z)=
+ \begin{cases}
+ 0& |z|\le1/2,\\
+ \exp[-3/(|z|-1/2)](1-|z|)^{-8}&1/2<|z|<1,\\
+ +\infty&|z|\ge1 .
+ \end{cases}
+\]
+The first three radial derivatives are nonnegative (differentiate
+$e^{-3/t}$ on $0<t\le1/2$). Each penalty $\psi$ will be called a wall.
+On the placement put $r_{x,s}=\prod_{\nu\ {\rm at}\ x,s}
+\exp[-\psi(s^\alpha C_\nu X/b)]$ and set
+\begin{equation}\label{bits}
+ w(1)=g_{x,s}(1-r_{x,s}),\qquad w(0)=1-g_{x,s}+g_{x,s}r_{x,s}.
+\end{equation}
+Products with $g$ vanish in the absence of a placement. The orbit
+convention makes these expressions independent of coordinates.
+Loss of a placement occurs through a flat cutoff. All factors are
+smooth on separated sectors.
+
+\subsection{Spacing and the choice of replacements}
+Run the construction for every $\mu\le K$. Use
+$\bar\mu=\max(\mu,e_0)$ in choosing the spacing and for upper bounds
+on integrals. The density and all jumps always use $\mu$.
+Given \eqref{ind}, Sections~\ref{vib}--\ref{frames} construct a function
+$F_j$ using the Euclidean all-zero version of $U_j$ and the linear
+walls to scale $m_j$. The gates of the new bits are not needed to do
+this. We prove
+\begin{equation}\label{Fbound}
+ \|F_j\|_{C^{1,1}(I)}\le C,\qquad
+ \|F_{i+1}-F_i\|_{C^1(I)}
+ \le C(e^{-d_1\beta(i+1)}+e^{-c\beta m_i^{3/4}}).
+\end{equation}
+Set $s_j(\ell)=\ell F_j'(\ell)/3$. Choose $\ell=\ell_j$ in $I$
+by the first equation below and define $h_j^*$ by the second:
+\begin{align}
+ \beta(\bar\mu-\mu_0(\ell))-\tfrac32\log\beta+F_j(\ell)
+                   -s_j(\ell)&=0,\label{pressure}\\
+ h_j^*=\beta(\bar\mu-e(\ell))+F_j(\ell)-\tfrac32\log\beta
+                   &=\beta g(\ell)+s_j(\ell).\label{bulk}
+\end{align}
+Every forward difference quotient in \eqref{pressure} is at least
+$\beta c-C$; at $\ell^\circ=\mu_0^{-1}(\bar\mu)$ the
+size is $O(1+\log\beta)$. Thus there is a unique interior root within
+$O(\beta^{-1}\log\beta)$ of $\ell^\circ$. Put
+$a_i=\tau/4+(\tau/8)(1-1/(i+1))$, $a_i'=(a_i+a_{i+1})/2$.
+Subtracting consecutive equations and summing \eqref{Fbound} divided
+by the slope bound gives, for any fixed small $c',\lambda>0$ and
+sufficiently large $\beta$,
+\begin{align}
+ \beta|\ell_i-\ell_j|+|h_i^*-h_j^*|
+   &\le C e^{-d_2\beta(i+1)},\label{bulkdrift}\\
+  |\ell_i/\ell_j-1|\le c'(a_{i+1}-a_i),\qquad
+  R_i^{3/2}|\ell_i-\ell_j|&\le\lambda\quad(i<j).\label{drift}
+\end{align}
+Here $0<d_2<d_1$ is sufficiently small; for the change in $h_i^*$
+use the bounded derivative of $e$ in the first expression in \eqref{bulk}.
+Indeed $R_i^{3/2}\le C\beta^3 B_0^{3i/2}$ while $m_i\ge\sqrt{R_i}/2$.
+These estimates will also hold for the limit $\ell_\infty$.
+
+At each step $i$ use the threshold $b_i^p=\eps_p\beta/M_i^3$:
+\[
+ \begin{array}{ll}
+ h_i^*\ge-b_i^p &: \text{enable crystalline filling},\\
+ h_i^*\le b_i^p &: \text{enable replacement by the empty set}.
+ \end{array}
+\]
+These are the two channels. The entire subsequent drift is less than
+$b_i^p/4$ by \eqref{bulkdrift}. Thus once a channel closes it stays
+closed, and at every later step $|h_j^*|\ge3b_i^p/4$ with unchanged
+sign. For $\mu\le e_0$, $h_0^*=-\tfrac32\log\beta+O(1)$ by Taylor
+expansion at $\ell_{\rm e}$, so only empty replacement is used.
+
+Install the new bits now. Let $H_j$ be the event of a star failing at
+$(\ell_j,a_j)$ or a bit equal to one. In the comparison torus set
+$R=R_j,\ M=M_j,\ \ell=\ell_j$, $L=M\ell$, and write
+$P_j^*=M^3 h_j^*$ and $E_s=H_j^c\setminus\{\varnothing\}$.
+For the integral $Z_j$ of \eqref{density}, omitting $e^{A c_{j,\Gamma}}$,
+we shall prove
+\begin{align}
+ \log Z_j(H_j)&\le (P_j^*)_+-c_0\beta-c_2\beta(j+1),
+       \qquad Z_j(\{\varnothing\})=1,\label{total}\\
+ \log Z_j(E_s)&\le P_j^*+C(1+\log M+\log\beta),\label{solidsector}\\
+ \log Z_j(E_s)&\ge P_j^*-C(1+\log M)\qquad(\mu\ge e_0).\label{solidlgt}
+\end{align}
+Here $x_+=\max(0,x)$ and $c_0$ is independent of $\eps_p,\lambda$
+and the exit intensity $\kappa$. This separation of the two reference
+weights will be used both for local comparisons and for conditioning.
+
+\subsection{Two local replacements}\label{selectors}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,scale=.93]
+\foreach \x/\y in {0/0,4.6/0,0/-3.05,4.6/-3.05}{
+ \draw[gray!80] (\x,\y) circle (1.28);
+ \draw[densely dashed,gray] (\x,\y) circle (.68);}
+\foreach \x in {0,4.6}{
+ \begin{scope}[shift={(\x,0)}]
+ \foreach \i in {-4,...,4}\foreach \j in {-4,...,4}{
+   \pgfmathtruncatemacro{\q}{\i*\i+\j*\j}
+   \ifnum\q<19
+   \ifnum\q>5 \fill[ink] (.29*\i,.29*\j) circle (1.8pt);
+   \else \ifdim\x pt>0pt \fill[rust] (.29*\i,.29*\j) circle (1.8pt);\fi\fi
+   \fi}
+ \end{scope}}
+\foreach \x/\y in {-.46/.12,.09/.36,-.08/-.44,.39/-.11}{
+ \fill[rust] (\x,\y) circle (2pt);
+ \fill[rust] (\x,-3.05+\y) circle (2pt);}
+\foreach \y in {0,-3.05}
+ \draw[-{Stealth},thick] (1.55,\y)--(3.05,\y);
+\node[anchor=west,align=left] at (6.25,0) {Ordered shell:\\fill the interior};
+\node[anchor=west,align=left] at (6.25,-3.05) {Empty shell:\\remove the cluster};
+\end{tikzpicture}
+\caption{Two possible jumps, in schematic sections. Blue particles are
+retained. The dashed boundary separates the interior from the retained
+configuration. The reverse jumps restore the distribution of defects.}
+\end{figure}
+\paragraph{Crystalline channel.}
+At step $i$, abbreviate $R_i,\ell_i$ by $R,\ell$. For a center $z$,
+assign lattice labels $5R\le r(v)\le5R+\lfloor R/2\rfloor$ to retained
+particles. Keep each assignment as a separate choice. Triangulate the surface
+$r=5R$ by the increasing diagonal on every basis square and interpolate
+the positions. Retain the surface and all exterior points, denoted by
+$C$; the interior is an unordered integration variable. The assigned
+particles must be on or outside the surface. Denote by $I_C$ the assigned
+ones through radius $5R+\lfloor R/4\rfloor$. Using only the retained
+particles, form six means $z_{\pm,i'}$ over boxes of radius $\lfloor
+R/16\rfloor$ centered at $\pm n e_{i'}$, $n=\lfloor21R/4\rfloor$, and put
+\[
+ t_c=\tfrac16\sum z_{\pm,i'},\qquad
+ Fe_{i'}=(z_{+,i'}-z_{-,i'})/(2n),\qquad Q=\pol(F),\quad T(v)=t_c+\ell Qv .
+\]
+The old selection below cuts $F$ off smoothly in a small neighborhood
+of $\ell\SO$. All retained labels have an upper distance test $K_0R$
+from $z$ for a fixed sufficiently large $K_0$.
+
+For later exchanges set
+\begin{equation}\label{bands}
+ L_R=16\lceil\log_2 R\rceil,\qquad
+ w_l=\left\lfloor\frac R{20(1+l)^2}\right\rfloor,\quad
+ h_l=\left\lfloor\frac{w_l}{N(1+l)^3}\right\rfloor
+ \quad(1\le l\le L_R).
+\end{equation}
+Begin with $Q_0=\{3R\le r<4R\}$. Enlarge it at each end by $3w_l$
+layers to obtain $Q_l$; the middle $w_l$ layers in each addition
+are $S_l^-,S_l^+$. All lie in $2.9R<r<4.1R$ since
+$3\sum_{l\ge1}(1+l)^{-2}/20<.1$. The gaps exceed $10R^{7/8}$
+for large $\beta$. Divide each square shell into six rectangular pieces
+by assigning faces in coordinate order, then into rectangles of side
+lengths in $[h_l,2h_l]$. Include the inverted partition in the tests.
+
+The three scales inside a strip serve different purposes. The largest
+test sees only $O(m_i)$ layers. We treat walls within $R^{7/8}$ of
+either end using the flatness of the interpolation there. Even the
+smallest averaging rectangle is much wider than this end region:
+\[
+ m_i\asymp R^{1/2}\ll R^{7/8}\ll
+ h_{L_R}\asymp_N R/(1+\log R)^5,\qquad
+ h_l\le w_l/[N(1+l)^3]\le R/N .
+\]
+Thus a test cannot see two exchange strips. The number of levels grows
+logarithmically so the last error in the averaging argument of
+Section~\ref{exchange} is smaller than any volume term used there.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1.96cm,y=1cm]
+\fill[gray!17] (0,0) rectangle (1,.6);
+\fill[ink!12] (1,0) rectangle (5,.6);
+\fill[rust!20] (5,0) rectangle (5.5,.6);
+\foreach \x in {0,1,2,3,4,5,5.5,6.25}{\draw (\x,0)--(\x,-.075) node[below] {$\x$};}
+\draw[->] (0,0)--(6.68,0) node[right] {$r/R$};
+\node at (.5,.3) {core};\node at (3,.3) {common annulus};
+\draw[<-] (5.25,.52)--(5.6,1) node[right] {retained};
+\draw[thick,ink] (3,.68)--(4,.68) node[midway,above] {$Q_0$};
+\draw[dashed] (2.9,.68)--(.5,1.65) (4.1,.68)--(6,1.65);
+\fill[ink!12] (.5,1.65) rectangle (6,2.1);
+\foreach \x in {.78,1.55,4.7,5.47}{\fill[rust!70] (\x,1.65) rectangle +( .24,.45);}
+\node at (3.25,1.875) {$Q_{l-2}$};
+\foreach \x/\t in {.9/{S_l^-},1.67/{S_{l-1}^-},4.82/{S_{l-1}^+},5.59/{S_l^+}}{\node at (\x,2.42) {$\t$};}
+\end{tikzpicture}
+\caption{Radial coordinates in the lattice basis. The first exchange
+uses the outermost strip on the right. The second uses the two inner
+strips and transfers the whole central region. Strip widths are exaggerated.}
+\end{figure}
+
+\paragraph{Old selection.}
+Let $f_i$ be the single-star gate with tolerances $a_i,a_i'$.
+Set $d_i(x)=1$ if a bit through $m_i$ is one and $d_i(x)=1-f_i(x)$
+otherwise. Thus $d_i(x)>0$ implies a current failure or a one, by the
+outer gap. A star failing at a later step has $d_i(x)=1$ by
+\eqref{drift}, since a positive gate would imply a passing later star.
+For each assignment multiply the following tests.
+\begin{enumerate}
+\item On $3R/4\le r\le25R/4$ require prescribed stars at tolerances
+$\tau/2,\tau$, zero bits, and the necessary extra endpoints, agreeing
+with the retained labels. Require an embedded surface, correct sides
+and no extra points in complete unit cubes of the patch.
+\item Include the retained distance and $F$ tests. Test
+$|X_v-T(v)|\le C_1\lambda R^\rho$ on the patch and
+$|\nabla_e(X-T)|\le c_1\tau$ on unit steps in $.9R\le r\le6.1R$.
+Choose $c_1$ so the doubled edge bound implies star error $<\tau/100$.
+\item For $2R\le r\le23R/4$ impose ascending steps from $1/R$ to
+$2/R$ on every wall margin $1-|s^\alpha C_\nu X/b|$. On each
+level-$l$ rectangle $D'$ test
+\begin{equation}\label{means}
+ |\avg{X-T}{D'}|\le C_1\lambda h_l^{-1/2}(R/h_l)^\rho.
+\end{equation}
+\item Test $|t_c-z|\le c_zR$ and multiply by
+$1-\prod_x(1-\chi(|x-t_c|/(c_zR))d_i(x))$,
+where $\chi=1$ through one and zero from two onwards. Take $c_z$ so
+small that a triggering point and its star are inside the $r=R/4$
+surface in the fitted coordinates.
+\end{enumerate}
+\paragraph{New selection.}
+For $v_C(D')$ require prescribed stars and zero bits on the entire
+disk $r\le5R+\lfloor R/2\rfloor$ at tolerances $\tau/10,\tau/8$,
+the retained distance cutoff with $2K_0R$ in place of $K_0R$, and
+exactly the assigned particles inside the surface. There is no
+trigger or displacement test.
+
+Here and below labels include the prescribed extra star endpoints only
+where needed. A single surface vertex and its star orientation determine
+all connected labels, hence at most $CR^3$ positive choices per center.
+Near either side of the surface a complete fixed patch is a small
+Lipschitz perturbation after rotation. The old displacement and edge
+bounds separate distant parts of the surface; for the new selection
+use \eqref{rig} inside the larger disk. A nonassigned point cannot cross
+the surface: the covering estimate on the surrounding fixed patch would
+violate separation. Nor can distinct extra endpoints coalesce. Thus
+the side and multiplicity requirements are locally constant wherever
+the smooth tests are positive. Elsewhere the terms extend by zero
+through the flat star cutoffs. This also justifies using a fixed
+integration domain with the incorrect sides assigned zero weight.
+For positive old selection the retained layer is full, so points in
+$C\setminus I_C$ are at distance $\ge cR$ from the interior; their
+bit probabilities do not change under filling. All choices at $z$
+are determined in $B(z,L_0R)$ for fixed $L_0$. Choose $L_*$ large
+compared with that radius factor, and $B_0$ large enough that previous
+support radii are small compared with the gaps between the end regions
+and the middle of the annulus.
+
+\paragraph{Empty channel.}
+With $u_x=|x-z|/(\ell R)$ take smooth steps $a_g$ equal to zero on
+$[2,6]$, one on $[0,1]\cup[7,\infty)$, and $f_g$ equal to one through
+$1/8$, zero from $1/4$ onwards. Use the old product
+\begin{equation}\label{gasrule}
+ p^g_{i,z}(X)=\prod_x a_g(u_x)\left[1-\prod_x(1-f_g(u_x))\right].
+\end{equation}
+Retain $C=\{x:u_x\ge4\}$ and set $I_C=\varnothing$.
+On the positive set the discarded part is nonempty, lies at $u_x<2$,
+and every retained point has $u_x>6$. The new interior is the empty
+atom of $\pi$ with selection $v_C(\varnothing)=1$. A point crossing
+the cut passes through a whole band where the old product is zero.
+
+\paragraph{Total exit.}
+Let $p_{i,z}$ sum all enabled old products. Write $u_C(A')$ for
+the corresponding product at $C\cup A'$ divided by
+$1+p_{i,z}(C\cup A')$, with the choice of channel and assignment
+implicit. Put
+\begin{equation}\label{exit}
+ S_i(X)=\int\kappa\beta\frac{p_{i,z}(X)}{1+p_{i,z}(X)}
+                        \frac{dz}{R_i^3}.
+\end{equation}
+The integrand vanishes both in an empty neighborhood and in a full
+patch passing the current star tests with zero bits: the latter has
+no crystalline trigger and contains points in $2\le u_x\le6$.
+Here the neighborhood includes all dependencies and a fixed margin.
+One product equal to one gives an integrand at least $\kappa\beta/2$.
+Inversion of space accompanied by $v\mapsto-v$ preserves the
+triangulations, the paired rectangle tests and both selections.

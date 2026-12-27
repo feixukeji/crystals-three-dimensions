@@ -1,0 +1,500 @@
+\section{Analyticity and correlations in the gas}\label{analytic}
+
+Fix $\mu<\mu_c$. By \eqref{sign} choose a sufficiently large $j$
+satisfying \eqref{negative} and keep it fixed. All spacings, gates,
+channel choices and rate coefficients below are computed at this
+real parameter and held fixed. We vary the initial weight. After
+the first $j$ steps one more integration will account for every
+remaining connected component.
+
+\subsection{Components on a torus}
+Use $\Gamma=M\ell_j\Lambda$, $M\ge M_j$. Divide each period direction
+into $\lfloor M/R_j\rfloor$ equal parts, obtaining half-open blocks
+in the lattice basis. Two distinct blocks are adjacent at periodic
+index distance one in the maximum norm. The blocks have diameter
+$O(R_j)$ and volume comparable to $R_j^3$. Nonadjacent blocks are
+separated by at least $cR_j$, with $c>1/4$ by the smallest singular
+value $1/\sqrt2$ of the basis matrix and $\ell_j>.98$.
+For a nonempty connected block set $P'$ of size $k$ let
+$\nu_{P'}$ be $W_j\,d\pi$ restricted to configurations with occupied
+blocks exactly $P'$, retaining the bits.
+
+\begin{lemma}\label{toruscomponent}
+For a fixed $c_6>0$, independent of the size of the period,
+\begin{equation}\label{torusbound}
+ \|\nu_{P'}\|\le e^{-c_6\beta(j+1)k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $kR_j<c'M$ for a sufficiently small fixed $c'$, lift along a
+spanning tree. All blocks lie in a ball of diameter $CkR_j$, with
+no inconsistent adjacency across a cut since the whole walk is
+short compared with the period. Put the lift in an auxiliary torus
+of side $M'\asymp(k+1)M_j$ in lattice units, with a sufficiently
+large constant. In both tori there is margin comparable to the
+smaller period in a common ball as in \eqref{ind}. Bits, pairs and
+exits agree. Since both $U_j$ vanish at the empty set, insertion
+gives a log error $\le CkR_j^3\min(M,M')^{-197}$. If $kR_j\ge c'M$,
+work directly on the original torus with $M'=M$. This includes all
+components winding around a period. In either case
+$M'\le C(k+1)R_j$.
+
+On $H_j$ apply \eqref{large}. The walk of length $O(kR_j)$ gives
+$\B_>\le C(k+\log(2+k))$ as in Lemma~\ref{cluster}, also in periodic
+distance. The proof of \eqref{charge} uses only bounded block diameter
+in $R_j$ units and bounded overlap of the enlarged blocks. Thus the
+remaining deduction is at least
+\[
+ c\beta(W_++I')+\tfrac12|h_j^*|J
+ \ge c'\beta(j+1)(n_j+J/R_j^3)\ge c''\beta(j+1)k
+\]
+by \eqref{nets}, \eqref{negative} and \eqref{charge}. This absorbs
+$C(1+\log M'+\B_>)$ with room to spare since
+$\log R_j=O(1+\log\beta+j\log B_0)$. A nonempty configuration off
+$H_j$ tiles the whole period and must occupy every block, so this
+case occurs only on the original torus, with $k\asymp M^3/R_j^3$.
+Use \eqref{largeclean}, keeping the negative term $M^3h_j^*$.
+By \eqref{negative} it pays the entire error and leaves a deduction
+of order $\beta(j+1)k$. Adding the two bounds proves the lemma.
+\end{proof}
+
+\subsection{One equation for the successive integrations}
+We keep all common log weights. In an ordinary step $i<j$ put
+\[
+ B_{i,t}(X)=\exp\{\beta\mu n-\textstyle\sum_{l<i}S_l-tS_i\}
+           \prod h\prod w
+\]
+with the products of \eqref{density} for the bits then installed.
+Write the density as $B_{i,t}e^{\mathscr H_t}$ and solve
+\begin{equation}\label{logflow}
+ \dot{\mathscr H}_t(X)=\int q_t(X,dY)e^{\Delta\mathscr H_t},
+ \qquad \Delta\mathscr H_t=\mathscr H_t(Y)-\mathscr H_t(X).
+\end{equation}
+Here $q_t$ is the coefficient $a_{z,t}$ of \eqref{flow} with the
+indicated sums, integrations and center measure. With initial value
+$J_0$ the real solution $\mathscr H^b$ at step $i$ is
+$Ac_{i,\Gamma}+J_0+U_t$. At each installation $\mathscr H$ passes
+unchanged to the new space, ignoring the new bits.
+
+For any changed initial exponent, multiplication by $B_{i,t}e^{\mathscr H_t}$
+gives the outgoing term $-S_i B_{i,t}e^{\mathscr H_t}$ and the
+incoming term $B_{i,t}\int q_t e^{\mathscr H_t(Y)}$. The common
+retained factor in Section~\ref{exchange} and the unordered integral
+identity of Section~\ref{evolution} give exactly the same linear
+forward equation for this density. Hence its total integral is
+preserved. This argument works for complex numbers and coefficient
+by coefficient for polynomials in commuting variables of square zero.
+
+At input $j$ set $H^0=J_0+U_j$, so
+$\mathscr H_{\rm in}^b=Ac_{j,\Gamma}+H^0$ for the last integration.
+Write $P'\sim X$ when the blocks of $P'$ and all their neighbors
+are empty in $X$. For $D'$ with occupied blocks exactly $P'$,
+write $X+D'$ for union. Under this compatibility condition
+\begin{align}
+ B_{j,0}(X+D')&=B_{j,0}(X)B_{j,0}(D'),\nonumber\\
+ |H^0(X+D')-H^0(X)-H^0(D')|
+ &\le C(1+\beta)k R_j^3 R_j^{-197} .\label{comperror}
+\end{align}
+Indeed the earlier exit dependencies have diameter $<R_j/4$ and
+their integrands vanish on empty neighborhoods. The bit radii and
+pair range are smaller than the gap. For the second line telescope
+over the points of $D'$ and sum the mixed insertion bound
+\eqref{ind} over points of $X$ at distance at least $cR_j$.
+
+Use a last time interval $0\le t\le1$ with equation
+\begin{equation}\label{lastflow}
+ \dot{\mathscr H}_t(X)=
+ \sum_{P'\sim X}\int \nu_{P'}(dD')\,e^{-H^0(D')}
+           e^{\mathscr H_t(X+D')-\mathscr H_t(X)} .
+\end{equation}
+It has the form \eqref{logflow}. On multiplication by $e^{\mathscr H_t(X)}$
+the resulting linear operator adds one compatible component.
+Its exponential series terminates in finite volume. Evaluated at
+the empty set, the term of order $l$ integrates $l$ ordered mutually
+compatible components with factor $t^l/l!$. Their unordered
+decomposition is unique, so the orders cancel the factorial.
+Restriction of the unordered reference measure to disjoint regions
+is a product, and $\nu_{P'}(dD')e^{-H^0(D')}$ is precisely
+$B_{j,0}(D')\,d\pi(D')$ on the indicated sector. Thus by
+\eqref{comperror} at $t=1$ the value of $e^{\mathscr H_1(\varnothing)}$
+is the original partition function with its changed initial weight.
+The factor $e^{Ac_{j,\Gamma}}$ in the real input was kept throughout.
+
+\subsection{Rates and insertion norms}
+We give estimates uniform in the period for solving these equations.
+For an ordinary interval use $R=R_i$, $k=1$, center measure $dz/R^3$
+and group all choices at one center. For the last interval use
+$R=R_j$ and designate one root block of each $P'$, with counting
+measure on the root centers. At a given root there are at most
+$26^{2k}$ shapes of size $k$ by a traversal of a spanning tree.
+Both center measures have bounded mass on unit balls.
+
+The real rate $b^b=q_t e^{\Delta\mathscr H^b}$ per ordinary center
+has total mass at most $\lambda_1=\varepsilon_i$ by \eqref{rate}.
+For the last interval work initially while
+\begin{equation}\label{laststop}
+ \sup_x\|D_x(\mathscr H_t^b-\mathscr H_{\rm in}^b)\|_\infty
+                 \le R_j^{-3}.
+\end{equation}
+At most $CkR_j^3$ points are added. By \eqref{torusbound} and
+\eqref{comperror} the real rate for each shape is bounded in mass
+by $\exp[-c_6\beta(j+1)k+Ck+C(1+\beta)kR_j^{-194}]$.
+Summing these uniform upper bounds over shapes at a center costs at
+most $\lambda_k=e^{-c_7\beta(j+1)k}$ for some $c_7>0$.
+Write $d\bar\lambda_k$ for center measure times the corresponding
+mass bounds, summing over shapes. These bounds are taken before
+choosing any background configuration.
+
+Subdivide the torus in the lattice basis into small cells of diameter
+$<\eta/3$ and volume bounded below, hence with at most one point each.
+For every center and shape choose a set $U$ of near cells containing
+all local dependencies of $q_t$ and all possible changes, with a
+margin larger than the core. An insertion outside $U$ leaves the
+coefficient, update variables and their feasibility unchanged, and
+is retained. For ordinary steps use a fixed multiple of the $R$-ball.
+For \eqref{lastflow} use the blocks of $P'$ and their neighbors with
+a cell margin: the factor $e^{-H^0(D')}$ depends only on the added
+points. With torus distance from the center $z$ we have
+\begin{equation}\label{nearcount}
+ |U|\le v_k=\lceil CkR^3\rceil,\qquad
+ U\subset B(z,D_k),\qquad D_k=CkR .
+\end{equation}
+Enlarge $C$ so $v_k$ also bounds the total number of deletions and
+insertions. Counting the blocks themselves here is essential, since
+the volume of the enclosing ball could grow cubically in $k$.
+
+We use the following three initial conditions:
+\begin{enumerate}
+\item the real reference $J_0$;
+\item $J_0+w n$ for complex $w$ near zero;
+\item $J_0$ plus a polynomial of zero constant term in $u_1,\ldots,u_q$
+with $u_a^2=0$. Each label $a$ has a prescribed location $x_a$.
+These labels are external to the configurations and never participate
+in the jumps. The choices of polynomial are given below.
+\end{enumerate}
+In the third case write $\mathscr H=\sum_S u_S\mathscr H_S$,
+$u_S=\prod_{a\in S}u_a$, with $\mathscr H_\varnothing=\mathscr H^b$.
+The first two cases have only the empty coefficient. Set
+$\omega=(1+R_j)^{-1}$. For a set $I=I_o\sqcup S$ of distinct small
+cells and distinct external labels put
+\begin{equation}\label{inorm}
+\begin{aligned}
+ d_I&=e^{\omega\diam I}\sup|D_{I_o}\mathscr H_S|,\qquad
+ A_p=\max_a\sum_{\substack{|I|=p\\a\in I}}d_I,\qquad
+ B(r)=\sum_{p\ge2} A_p r^{p-2},\\
+ e_1&=\sup_x\|D_x(\mathscr H_\varnothing-\mathscr H^b)\|_\infty .
+\end{aligned}
+\end{equation}
+Use cell centers and label locations for the diameter. A root $a$
+can be a cell or a label. The supremum is inside the sum, over
+backgrounds and all legal insertion cubes with one point of arbitrary
+position and bit string per indicated cell. An empty difference is
+the value, and infeasible cubes contribute zero. The sums are finite
+in each period. Only the complex case has a possibly nonzero $e_1$.
+Choose $B_*=C_*(1+\beta)$ so that $B(1)\le B_*/8$ initially for
+the first two cases: $J_0$ is a bounded finite-range pair sum per
+particle with no differences of order above two, and $wn$ has none
+above one. In the third case we will arrange $B(1)\le B_*/4$.
+
+\subsection{Counting the terms of each order}
+Work while $B(r)\le B_*$, $R^3r(1+B_*)\le1$, $R^3e_1\le1$ and
+the real reference satisfies \eqref{laststop} on the last interval.
+Expand all near cell differences into two values each. Call all
+remaining cells and \emph{all} external labels far, regardless of
+the label locations. For any nonempty set $Q'$ of far indices,
+telescoping the change by single deletions and insertions gives
+\begin{equation}\label{groupbound}
+ |D_{Q'_o}\Delta\mathscr H_{S_{Q'}}|
+ \le 2\sum_{b\in U} e^{-\omega\diam(Q'\cup\{b\})}d_{Q'\cup\{b\}} .
+\end{equation}
+Here $S_{Q'}$ denotes its labels. Each cell has at most one deletion
+and one insertion; first delete to the retained set and then insert,
+so every intermediate far cube is legal. Denote the right side
+without the exponentials by $g_U(Q')$.
+
+For any partition of the far indices into groups $Q'$ and any choices
+$b_{Q'}\in U$,
+\begin{equation}\label{once}
+ \diam I\le 2D_k+\sum_{Q'}\diam(Q'\cup\{b_{Q'}\}) .
+\end{equation}
+Indeed two endpoints in one group use just its diameter. Otherwise
+join each far endpoint to its chosen near cell; the remaining
+distance is at most $2D_k$. Consequently the exponential weight
+for a whole term costs at most $e^{2\omega D_k}\le e^{Ck}$,
+independently of the number of groups.
+
+For $g\ge1$ we will use
+\begin{align}
+ \sum_{\substack{Q'\ {\rm far}\\|Q'|=g}}g_U(Q')
+   &\le 2v_k A_{g+1},\label{unrootgroup}\\
+ \int\sum_{\substack{Q'\ {\rm far},\ a\in Q'\\|Q'|=g}}g_U(Q')
+       \,d\bar\lambda_k
+   &\le C\lambda_k(1+D_k)^3 g A_{g+1}.\label{rootgroup}
+\end{align}
+For the first inequality root the sum at $b$. For the second, fix
+$b$ first. All eligible centers are within $D_k$ of $b$, so their
+mass is bounded by $C\lambda_k(1+D_k)^3$. Given $Q'\cup\{b\}$
+containing $a$, there are at most $g$ possibilities for $b\ne a$.
+When $a$ itself is near the same center mass bound applies directly.
+
+\begin{lemma}\label{diffnorm}
+With a sufficiently large constant $C$, set
+$\sigma=C\sum_k e^{Ck}\lambda_k(1+k+R)^{20}$ on each interval.
+The upper right derivatives at fixed $r>0$ satisfy
+\begin{align}
+ \partial_t^+ B&\le
+ \sigma\big\{(1+B)^2+[(1+B)r+e_1]\partial_r B\big\},\label{bdot}\\
+ \partial_t^+ e_1&\le \sigma(1+B+B_*)e_1 .\label{edot}
+\end{align}
+In \eqref{edot} assume the real reference has $B^b(r)\le B_*$.
+On the last interval it satisfies
+\begin{equation}\label{lastincrement}
+ \sup_x\|D_x\dot{\mathscr H}^b\|_\infty\le\sigma(1+B^b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each vertex of the near differences interpolate every coefficient
+of $\Delta\mathscr H$ multi-affinely on the far ordinary insertion
+cube. Integrate the mixed derivative of the exponential of this
+interpolation over the unit cube to take the far differences. On
+extracting the label coefficient $u_S$ the terms are indexed by
+unordered partitions of the far cells and labels together. Indeed
+expanding the exponential in the nonempty label sets cancels their
+ordering factorial, and the product rule assigns the ordinary
+derivatives to these groups or to new groups from the constant
+coefficient exponential. Each group gives a convex average of the
+differences on the left of \eqref{groupbound} over the other
+vertices. The factor left over is the exponential of the interpolated
+constant coefficient. Its modulus is at most $e^{v_ke_1}$ times a
+\emph{convex average} of real reference exponentials at the vertices,
+by telescoping and Jensen's inequality. The interpolation weights do
+not depend on the update variables. Integration thus costs the real
+rate bound, with no factor exponential in the number of far cells.
+
+\paragraph{A single group with no near indices.}
+Separate the exponential of the interpolated real reference. The
+derivative of the full multi-affine term in this case is the full
+difference, independent of the interpolation parameters. The
+resulting contribution to the evolution of $D_{I_o}\mathscr H_S$ is
+\begin{equation}\label{contractall}
+ \int b_I(X,dY)
+       \big[D_{I_o}\mathscr H_S(Y)-D_{I_o}\mathscr H_S(X)\big],
+ \qquad b_I\ge0 ,
+\end{equation}
+where $b_I$ integrates the coefficient times this real exponential
+over the interpolation parameters and the centers for which the
+whole set is far. It acts on backgrounds for the same insertion
+points and strings. The rate is bounded in fixed volume; an Euler
+step shorter than the reciprocal rate bound is a convex average.
+Hence it cannot increase the supremum norm, also for complex
+functions. The factor $e^{\omega\diam I}$ is unchanged. This argument
+applies to each $I$ before summing and maximizing: the Euler
+remainder is uniformly $o(dt)$ in the finite-volume supremum norm.
+It requires no maximizing configuration.
+
+Only in the complex case is there a remainder from this separation.
+The difference of exponentials is bounded by the same real vertex
+average times $v_ke_1 e^{v_ke_1}$. Use \eqref{groupbound},
+\eqref{once} and \eqref{rootgroup} at $g=p$. The order sum is bounded
+using
+\[
+ \sum_{p\ge2}p A_{p+1}r^{p-2}\le 2\partial_r B(r),
+\]
+so this contributes at most $\sigma e_1\partial_r B$.
+
+\paragraph{All other terms.}
+Give the root weight one and every other index a formal weight $z'$.
+Define the series with nonnegative coefficients
+\[
+ U_k(z')=(1+2z')^{v_k}\exp\{2v_k z' B(z')\},\qquad
+ T(z')=B(z')+z'B'(z')=\sum_{g\ge1}g A_{g+1}(z')^{g-1}.
+\]
+The binomial counts the remaining near choices, each with two values.
+An unrooted far group costs at most $2v_k z'B(z')$ by
+\eqref{unrootgroup}. For $l$ such groups, drop the disjointness
+constraint after ordering the groups and divide by $l!$. Summation
+gives exactly the exponential majorant. If the root is near, it has
+two values and the center mass bound above applies. Since $p\ge2$
+there must be at least one more index. If the root is far, its group
+costs the series $T$ times the center mass bound by
+\eqref{rootgroup}. There must still be a near cell or another group,
+since the single far group was removed. Thus in both cases the
+remaining factor is $U_k-1$.
+
+More precisely, for each $p$ and each root the sum of the remaining
+weighted source bounds of order $p$ at size $k$ is at most
+\[
+ C e^{Ck}\lambda_k(1+D_k)^3
+ [ (z')^{p-1}]\big\{(1+T(z'))(U_k(z')-1)\big\}.
+\]
+Here $e^{Ck}$ covers \eqref{once} and $e^{v_ke_1}$. The bound is
+coefficient by coefficient, so the maximizing root in $A_p$ may
+depend on $p$. Multiply by $r^{p-2}$ and sum, giving the product
+at $r$ divided by $r$. Since
+\[
+ \frac{U_k(r)-1}{r}\le 2v_k(1+B(r))e^{2v_kr(1+B(r))},
+ \qquad v_kr(1+B(r))\le Ck ,
+\]
+this proves \eqref{bdot}. The polynomial in $\sigma$ covers even
+$v_k^2(1+D_k)^3$ by \eqref{nearcount}.
+
+\paragraph{One ordinary insertion.}
+Put $E'=\mathscr H-\mathscr H^b$ in the complex case. Then
+$\dot E'=\int b^b(e^{\Delta E'}-1)$. For near centers bound both
+vertices by the real rates times $v_ke_1e^{v_ke_1}$. For a far
+insertion $x$ denote the inserted vertex by a superscript $+$.
+The integrand difference on the common update variables is
+\begin{align*}
+ &((b^b)^+-b^b)(e^{\Delta E'^+}-1)\\
+ &\quad+b^b\int_0^1
+   e^{(1-u)\Delta E'+u\Delta E'^+}\,du\ \Delta D_x E'.
+\end{align*}
+The first rate difference is bounded by the sum of the endpoint
+rates times $|D_x\Delta\mathscr H^b|$. Apply \eqref{groupbound}
+and \eqref{rootgroup} with $g=1$ and $A_2^b\le B_*$. In the second
+line subtract one from the integral; the separated real generator
+contracts as in \eqref{contractall}. The remainder costs
+$v_ke_1e^{v_ke_1}$ and the same two bounds with
+$A_2(E')\le B+B_*$. This gives \eqref{edot}. For
+\eqref{lastincrement} bound the two near rates directly and the
+far rate difference by the same calculation at $g=1$ for the real
+reference.
+\end{proof}
+
+\subsection{Continuation and complex activity}
+In finite volume use the Banach space of bounded measurable functions
+with supremum norm, or the finite product of these spaces for the
+label coefficients. The kernels $q_t$ are bounded there: for ordinary
+steps this follows from \eqref{rate} and the bounded real exponent
+increments in fixed volume; for the last step it follows directly
+from the finite component integrals. The right sides are locally
+Lipschitz and in the complex case holomorphic, giving local solutions
+by Picard iteration.
+
+Choose $0<r(0)\le1$ with $R_j^3r(0)(1+B_*)\le1$ and on successive
+unit intervals solve
+\[
+ r'=-\sigma(2+B_*)r .
+\]
+The minimum $r_{\rm end}$ is positive independently of the period.
+While $e_1\le r$ the derivative along this curve in \eqref{bdot}
+is at most $\sigma(1+B_*)^2$. Installation cannot increase the
+norms since new bits are ignored. The ordinary $\sigma$ sum is
+$O(e^{-c\beta})$ by \eqref{summable}. On the last interval the
+exponential in $\lambda_k$ gives
+$\sigma\le C(1+R_j)^{20}e^{-c\beta(j+1)}$. Since
+$\log R_j=O(1+\log\beta+j\log B_0)$, increasing $\beta_0$ once gives
+\[
+ (1+B_*)^2\int\sigma\,dt<B_*/4,\qquad
+ (1+B_*)\sigma_{\rm last}<R_j^{-3}/2 .
+\]
+First apply this argument to the real solution. Equation
+\eqref{lastincrement} strictly improves \eqref{laststop} and
+$B^b<B_*$ throughout. Next use $e_1(0)=|w|$ and \eqref{edot} to
+keep $e_1<r$ on all intervals by taking $|w|$ sufficiently small
+independently of $M$. This closes \eqref{bdot} for the complex
+solution. For polynomial coefficients $e_1=0$, so the same estimate
+applies whenever the initial bound holds.
+
+For the real and complex solutions the absolute time derivative
+is bounded by integrating the rate bounds times $e^{v_ke_1}$,
+hence by $C_{\beta,\mu,j}A$. The initial value satisfies the same
+volume bound. This excludes blowup and yields a common disk of
+holomorphic dependence by continuation of the local Picard solutions.
+For the polynomial case solve in order of increasing label count.
+At each positive order the equation is linear with bounded coefficients
+in fixed volume and a source involving only lower orders, so continuation
+also holds for single labels without ordinary differences, which
+are absent from $B$.
+
+The linear identities for \eqref{logflow} and \eqref{lastflow} now
+show that the terminal $\mathscr H_1(\varnothing)/A$ for initial
+$J_0+wn$ is a uniformly bounded holomorphic branch of
+\[
+ A^{-1}\log\Xi_\Gamma(\beta,\mu+w/\beta).
+\]
+For real $w$ it is real. Section~\ref{balance} gives convergence
+on the real interval to $\beta p(\beta,\mu+w/\beta)$. Normality
+and the identity theorem give locally uniform convergence on the
+disk, also of all derivatives. In particular the pressure is real
+analytic at every strict gas parameter.
+
+\subsection{Local functions and factorial densities}
+Let $F_a$ be functions of norm at most one supported in balls
+$B(x_a,d)$, $1\le a\le q$. Multiply the original integrand by
+$\prod_a(1+\theta u_a F_a)$, adding $\theta\sum_a u_a F_a$ to
+$J_0$. Only cells meeting the corresponding ball can contribute
+ordinary differences of $F_a$, and an order $l$ difference is
+bounded by $2^l$. There are at most $C_d$ such cells per label,
+and the diameters including that label are bounded by $2d+C$.
+Thus a sufficiently small $\theta>0$ depending on $q,d,\beta,\mu$
+gives the initial bound $B(1)\le B_*/4$ uniformly in positions
+and period. The coefficient of $u_1\cdots u_q$ in the terminal log
+at the empty set is $\theta^q$ times the joint cumulant, by the
+logarithm of the moment polynomial. For $q\ge2$ its absolute value
+is bounded by
+\begin{equation}\label{onlylabels}
+ B_* r_{\rm end}^{\,2-q}
+        \exp[-\omega\diam\{x_1,\ldots,x_q\}]
+\end{equation}
+by taking only labels in \eqref{inorm}.
+
+For a pointwise bound let the $x_a$ be distinct. Write
+$L(x,X)=e^{\beta\mu}\prod_{y\in X}e^{-\beta V(|x-y|)}$ as in
+Section~\ref{mixing}, with periodic distances. Use the initial
+multiplier
+\begin{equation}\label{insertions}
+ \sum_{S\subset\{1,\ldots,q\}}\theta^{|S|}u_S
+      \prod_{a\in S}L(x_a,X)
+      \prod_{\{a,b\}\subset S} e^{-\beta V(|x_a-x_b|)} .
+\end{equation}
+Core violations give zero. The constant term is one, so its formal
+logarithm exists. For nonempty $S$ the log coefficient is
+\[
+ \theta^{|S|}\prod_{a\in S}L(x_a,X)
+ \sum_{\mathcal G\ {\rm connected\ on}\ S}
+       \prod_{ab\in E(\mathcal G)}(e^{-\beta V(|x_a-x_b|)}-1).
+\]
+Indeed expand each pair factor as one plus its difference from one
+and group graphs by connected components. Exponentiating the connected
+sum reconstructs \eqref{insertions}, with the single-vertex graph
+of weight one. Nonzero terms have label diameter at most $2.1(q-1)$
+and read only the interaction balls of these labels. The coefficient
+is bounded by $C_{q,\beta,\mu}\theta^{|S|}$ by packing and the bound
+on negative interactions. At most $Cq$ cells can supply ordinary
+differences. Summing their subsets and the label subsets in
+\eqref{inorm}, including the bounded exponential weight, again
+gives $B(1)\le B_*/4$ for sufficiently small $\theta$. No change
+of the temperature threshold depends on $q$.
+
+Extracting ordered points in the unordered integral cancels the
+factorial ratio. Thus after integration and division by $\Xi_\Gamma$
+the coefficients of \eqref{insertions} are the factorial moment
+densities times $\theta^{|S|}$. Taking the log gives the truncated
+factorial densities by partition inversion. The terminal estimate
+\eqref{onlylabels} divided by $\theta^q$ proves the periodic version
+of \eqref{clustering}.
+
+Let $M\to\infty$ with fixed locations. By Section~\ref{states} and
+uniqueness in Section~\ref{unique}, the original periodic laws
+converge to $P_g$. The factors $L$ and their finite products are
+bounded continuous local functions, since the pair Boltzmann factor
+extends continuously by zero at the core and equals one beyond the
+range. Extracting the points inside a box in \eqref{DLR} gives the
+same insertion formula in the limit. This yields continuous versions
+off the diagonals and passes the estimate pointwise. For local
+functions first pass to the limit for continuous tests, then approximate
+bounded measurable tests in $L^1(P_g)$ with the same norm bound in
+balls enlarged by one. Such approximation follows by regularity of
+the local law and density of continuous functions of integrals against
+compactly supported tests in the enlarged balls. All moments in the
+finite cumulant formula pass by telescoping. This proves the last
+assertions of Theorem~\ref{classification}, completing
+Theorem~\ref{general} and its application by Section~\ref{static}.
+
+\paragraph{Finite checks.}
+In the \texttt{code} directory the scripts \texttt{fcc\_check.py},
+\texttt{well\_check.py} and \texttt{coexistence\_check.py}
+verify the cell ranks, shell and layer counts, parameter inequalities,
+geometric margins and scale powers by integer and rational arithmetic.
+The curves in Figure~1 are tabulated by \texttt{code/figures.py}.

@@ -1,0 +1,19 @@
+name = "crystals"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[require]]
+name = "kepler"
+git = "https://github.com/lispc/kepler-lean4"
+rev = "4bd3f46f003db3ce6f634c06333988375ddad082"
+subDir = "lean"
+
+[[lean_lib]]
+name = "Ground"
+
+[[lean_lib]]
+name = "Audit"
