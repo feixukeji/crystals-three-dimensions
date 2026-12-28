@@ -5,6 +5,7 @@ Xulei Sun · Yale University · xulei.sun@yale.edu
 - [Twelve neighbors in a sphere packing and FCC ground states in Lean](twelve-neighbors/main.pdf) gives a proof of the local classification, the passage to hexagonal layers, and the ground-state application. [LaTeX source](twelve-neighbors/main.tex) · [Source archive](twelve-neighbors/source.zip).
 - [A first-order gas–crystal transition for a radial pair potential in three dimensions](gas-crystal-transition/main.pdf) treats the finite-temperature problem as well. The [paper directory](gas-crystal-transition/) includes the sources, figure data and exact arithmetic checks. [Zenodo record](https://doi.org/10.5281/zenodo.25692425).
 - [lean/](lean/) contains the proofs in Lean 4.37.0, including the finite certificates. The energy theorems cover the unperturbed potentials at zero pressure and zero temperature in Section 3 of the gas–crystal paper. The finite-temperature transition is outside the formalization.
+- [lean/Mie](lean/Mie/) proves that slightly compressed hexagonal close packing is the ground state of steep Lennard–Jones potentials. This is the zero-temperature result for periodic configurations in the paper *Selection of close-packed crystals at low temperature*.
 
 ## Theorems
 
@@ -23,6 +24,21 @@ The contact distance is one. See [Statement.lean](lean/Ground/Statement.lean) fo
 
 The [layer proof](lean/Ground/Layers.lean) constructs parallel layers at successive heights using [Sheet.next](lean/Ground/Stack.lean) and `Sheet.levels`. The final proposition allows a separate isometry for each layer. The local classification can be checked independently of the annulus bound.
 
+### Hexagonal close packing for steep Lennard–Jones potentials
+
+For real exponents $m>n\ge 200$ with $m\ge 2n$ or $n\ge 1000$, let
+
+$$V(r)=\frac{n r^{-m}-m r^{-n}}{m-n}.$$
+
+[Mie.statement](lean/Mie/Conclusion.lean) proves `Mie.Statement`, defined in [Mie/Statement.lean](lean/Mie/Statement.lean). For every such pair of exponents there is a hexagonal close packing $P$ with these properties.
+
+- The distance between neighboring layers of $P$ is less than $\sqrt{2/3}$ times the spacing within a layer.
+- Every nonempty finite set of $N$ points has energy at least $N e(P)$, where $e(P)$ is the energy per particle of $P$. No minimum distance is assumed.
+- Every full-rank periodic configuration has energy per particle at least $e(P)$, with equality exactly for the images of $P$ under Euclidean isometries. The number of points in a period cell is arbitrary, and the energy sums converge absolutely.
+- The bound is attained in the limit along an increasing finite exhaustion of $P$.
+
+[Mie.global_defect](lean/Mie/Conclusion.lean) strengthens the finite bound for sets with distances at least 0.99. It adds $0.38\,(8/3)^{-n/2}$ times the total defect. A site contributes one if it does not have exactly twelve neighbors within distance 1.03, all at distance one up to $0.0002/n$, and one if it is a cubic site in a regular neighborhood. A site far from both contributes the squared deviations of its squared nearest-neighbor lengths from those of $P$. The proof uses `Ground.l12`, the star certificates below and Mathlib.
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Git. From the repository root, with network access for missing dependencies, run
@@ -35,11 +51,11 @@ lake build
 
 The [toolchain](lean/lean-toolchain) and [manifest](lean/lake-manifest.json) pin Lean and Mathlib v4.37.0 and the [Lean subdirectory of kepler-lean4](https://github.com/lispc/kepler-lean4/tree/4bd3f46f003db3ce6f634c06333988375ddad082/lean) at `4bd3f46f003db3ce6f634c06333988375ddad082`. For a fresh installation, `lake exe cache get` before the build can save time by fetching Mathlib artifacts. Lake builds the imported Kepler modules as needed. All generated Lean data are included.
 
-The default target runs [Audit.lean](lean/Audit.lean), which displays the six declarations and checks the transitive axioms of each against `propext`, `Classical.choice` and `Quot.sound`. To display the audit again, run `lake env lean Audit.lean`. To build just the local classification and its imports, run `lake build +Ground.Complete`.
+The default target runs [Audit.lean](lean/Audit.lean), which displays the eight main declarations and checks the transitive axioms of each against `propext`, `Classical.choice` and `Quot.sound`. To display the audit again, run `lake env lean Audit.lean`. To build just the local classification and its imports, run `lake build +Ground.Complete`. For the hexagonal ground states, run `lake build Mie`.
 
 ### Measured build
 
-On a shared x86-64 Linux host with `LEAN_NUM_THREADS=1`, a clean `lake build` compiled all 104 project modules and passed all six axiom checks. The test used Lake package overrides in the test directory to reuse prebuilt Mathlib, its dependencies and kepler-lean4. It started with no build products from this project. The measurements exclude downloading and compiling dependencies.
+On a shared x86-64 Linux host with `LEAN_NUM_THREADS=1`, a clean `lake build` without `Mie` compiled 104 modules and passed the six `Ground` axiom checks. The test used Lake package overrides in the test directory to reuse prebuilt Mathlib, its dependencies and kepler-lean4. It started with no build products from this project. The measurements exclude downloading and compiling dependencies.
 
 | Measurement | Result |
 | --- | ---: |
@@ -47,6 +63,8 @@ On a shared x86-64 Linux host with `LEAN_NUM_THREADS=1`, a clean `lake build` co
 | User + system CPU time | 448 s |
 | Maximum resident set size reported by GNU time | 4,304,976 KiB (4.11 GiB) |
 | Project build directory | 400 MiB |
+
+With `LEAN_NUM_THREADS=2`, the 114 modules of `Mie` then took 8 min 37 s of wall time and 280 s of CPU time, with a maximum resident set size of 3.0 GiB. This run also passed all eight axiom checks. The complete build directory takes 780 MiB.
 
 The build can report an exponentiation threshold warning in `Ground/Union.lean` for a 19,080-bit mask. The proof uses a bit identity and completes with the default threshold. Lake can also replay warnings from dependencies.
 
